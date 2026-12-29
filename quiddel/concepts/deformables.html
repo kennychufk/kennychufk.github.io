@@ -1,0 +1,604 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Reference" href="../reference/index.html"><link rel="prev" title="Contacts" href="contacts.html">
+        <link rel="canonical" href="https://kennychufk.github.io/quiddel/concepts/deformables.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Deformables - Quiddel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/quiddel.css?v=0a2a5a8f" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Quiddel</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Quiddel</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">Start</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/rl-environments.html">Build a batched RL environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/joints-and-drives.html">Joints and drives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/deformable-scenes.html">Cloth, ropes and soft bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/path-planning.html">Plan and execute a robot path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/viewing.html">View and share a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/env-snapshots.html">Save and load envs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/tuning.html">Tune and debug a scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/use-from-cpp.html">Use quiddel from C++</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Concepts</a><input aria-label="Toggle navigation of Concepts" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="contacts.html">Contacts</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Deformables</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidBoxSimulator.html">C++: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidCompoundSimulator.html">C++: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidSDFSimulator.html">C++: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-Simulator.html">C++: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidBoxSimulator.html">Python: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidCompoundSimulator.html">Python: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidSDFSimulator.html">Python: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-Simulator.html">Python: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-env-state.html">Python: env snapshots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-io.html">Python: mesh files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-planning.html">Python: path planning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-utils.html">Python: scene helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-vis.html">Python: viewer and recorder</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../internals/index.html">Internals</a><input aria-label="Toggle navigation of Internals" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../internals/narrow-phase.html">Narrow phase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/joint-rows.html">Joint rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/multi-env.html">Multi-env layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/articulation-solve.html">Joint residual and articulation solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/deformable-solver.html">Deformable solver</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../decisions/index.html">Decisions</a><input aria-label="Toggle navigation of Decisions" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0001-thread-per-pair.html">1. GJK and EPA use one thread per pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0002-hinge-lock.html">2. The hinge lock compares axes, not rotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0003-all-pairs-broad-phase.html">3. The compound broad phase tests all pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0004-no-general-n-body-row.html">4. No general n-body constraint row</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0005-hinge-angle-cache.html">5. Hinge angles are recomputed, not cached</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0006-maximal-coordinates.html">6. Robots use maximal coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0007-ogc-contact-filters.html">7. Cloth contacts use simple filters</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../literature/index.html">Literature</a><input aria-label="Toggle navigation of Literature" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../literature/AVBD.html">Augmented Vertex Block Descent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/VBD.html">Vertex Block Descent (VBD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/OGC.html">Offset Geometric Contact (OGC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/ERLEBEN_2018.html">A Methodology for Assessing Mesh-Based Contact Point Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/IPC.html">Incremental Potential Contact (IPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/GIPC.html">GPU Incremental Potential Contact (GIPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/RIGID_IPC.html">Intersection-free Rigid Body Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/paper_summaries.html">Physics Simulation Papers Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../agents.html">Quiddel for coding agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Writing documentation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="deformables">
+<h1>Deformables<a class="headerlink" href="#deformables" title="Link to this heading">¶</a></h1>
+<p>How <code class="docutils literal notranslate"><span class="pre">Simulator</span></code> moves cloth, ropes and soft bodies, and keeps them apart. The solver is
+Vertex Block Descent (<a class="reference external" href="https://doi.org/10.1145/3658179">paper</a>), and the contacts are Offset
+Geometric Contact (<a class="reference external" href="https://doi.org/10.1145/3731205">paper</a>). To build a scene, see
+<a class="reference internal" href="../guides/deformable-scenes.html"><span class="std std-doc">Cloth, ropes and soft bodies</span></a>.</p>
+<section id="in-short">
+<h2>In short<a class="headerlink" href="#in-short" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>A mesh is a set of vertices with mass, held together by <strong>elements</strong> that act like
+springs.</p></li>
+<li><p>Each step looks for the positions with the lowest energy. It moves <strong>one vertex at a
+time</strong>, and many vertices that do not affect each other in parallel.</p></li>
+<li><p>Surfaces push each other away from a distance <code class="docutils literal notranslate"><span class="pre">contact_radius</span></code> on. The closer they get, the
+harder they push.</p></li>
+<li><p>No vertex may move further than about half the gap to the next surface before distances are
+measured again. This keeps surfaces from passing through each other.</p></li>
+<li><p>Contacts have no friction.</p></li>
+</ul>
+</section>
+<section id="elements">
+<h2>Elements<a class="headerlink" href="#elements" title="Link to this heading">¶</a></h2>
+<p><svg class="diagram" role="img" aria-label="An edge resists stretch, a triangle stretch and shear, a hinge bending, a tetrahedron any strain" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" font-family="sans-serif" font-size="13" fill="var(--diagram-ink)">
+<title>The four elements that resist deformation: edge, triangle, hinge and tetrahedron</title>
+<style>
+/* In a page the colors come from quiddel.css. Opened by itself, the file is its own root and brings them. */
+svg:root{--diagram-ink:#222;--diagram-line:#5b6b7c;--diagram-box:#e6ecf2;--diagram-blue:#2a78d6;--diagram-orange:#b3541e}
+@media (prefers-color-scheme:dark){svg:root{--diagram-ink:#e5e9f0;--diagram-line:#8a97a6;--diagram-box:#262b32;--diagram-blue:#6ea8ee;--diagram-orange:#ec9a6a;background:#131416}}
+</style>
+<path d="M40 110L70 85L105 98L150 60" fill="none" stroke="var(--diagram-line)" stroke-width="1.5"/>
+<path d="M70 85L105 98" stroke="var(--diagram-blue)" stroke-width="4"/>
+<g stroke="var(--diagram-line)" fill="none"><path d="M235 120L285 45L345 115ZM285 45L360 60L345 115"/></g>
+<path d="M235 120L285 45L345 115Z" fill="var(--diagram-blue)" fill-opacity=".25" stroke="var(--diagram-blue)" stroke-width="2"/>
+<g fill="var(--diagram-box)" stroke="var(--diagram-line)"><path d="M430 100L475 45L505 125Z"/><path d="M475 45L550 75L505 125Z"/></g>
+<path d="M475 45L505 125" stroke="var(--diagram-blue)" stroke-width="4"/>
+<path d="M462 88A30 30 0 0 1 517 90" fill="none" stroke="var(--diagram-orange)" stroke-width="2"/>
+<path d="M620 115L670 40L735 105L675 130Z" fill="var(--diagram-blue)" fill-opacity=".25" stroke="var(--diagram-blue)" stroke-width="2"/>
+<path d="M670 40L675 130" stroke="var(--diagram-blue)" stroke-width="2"/><path d="M620 115L735 105" stroke="var(--diagram-blue)" stroke-dasharray="4 4"/>
+<g fill="var(--diagram-ink)"><circle cx="40" cy="110" r="4"/><circle cx="70" cy="85" r="4"/><circle cx="105" cy="98" r="4"/><circle cx="150" cy="60" r="4"/><circle cx="235" cy="120" r="4"/><circle cx="285" cy="45" r="4"/><circle cx="345" cy="115" r="4"/><circle cx="360" cy="60" r="4"/><circle cx="430" cy="100" r="4"/><circle cx="475" cy="45" r="4"/><circle cx="505" cy="125" r="4"/><circle cx="550" cy="75" r="4"/><circle cx="620" cy="115" r="4"/><circle cx="670" cy="40" r="4"/><circle cx="735" cy="105" r="4"/><circle cx="675" cy="130" r="4"/></g>
+<g text-anchor="middle"><g font-weight="bold"><text x="95" y="164">Edge</text><text x="295" y="164">Triangle</text><text x="490" y="164">Hinge</text><text x="677" y="164">Tetrahedron</text></g>
+<text x="95" y="184">stretch</text><text x="295" y="184">stretch and shear</text><text x="490" y="184">bending</text><text x="677" y="184">any strain</text>
+<text x="95" y="202">ropes, rods</text><text x="295" y="202">cloth</text><text x="490" y="202">cloth</text><text x="677" y="202">soft bodies</text></g>
+</svg>
+</p>
+<p>Every element stores its rest shape and has an energy that grows as it deforms:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Energy</p></th>
+<th class="head"><p>Parameters</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Edge</p></td>
+<td><p><span class="math notranslate nohighlight">\(\tfrac12 k\,(l - l_0)^2\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(k\)</span> [N/m] per edge</p></td>
+</tr>
+<tr class="row-odd"><td><p>Triangle</p></td>
+<td><p><span class="math notranslate nohighlight">\(A\left(\mu\,\lVert G\rVert^2 + \tfrac{\lambda}{2}\operatorname{tr}(G)^2\right)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mu, \lambda\)</span> [N/m]</p></td>
+</tr>
+<tr class="row-even"><td><p>Hinge</p></td>
+<td><p><span class="math notranslate nohighlight">\(\tfrac12 k_{bend} \sum_{xyz} x^T Q\, x\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(k_{bend}\)</span> [N·m]</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tetrahedron</p></td>
+<td><p><span class="math notranslate nohighlight">\(V\left(\mu\,\lVert G\rVert^2 + \tfrac{\lambda}{2}\operatorname{tr}(G)^2\right)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mu, \lambda\)</span> [Pa]</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math notranslate nohighlight">\(G = \tfrac12(F^T F - I)\)</span> is the Green strain, from the deformation gradient <span class="math notranslate nohighlight">\(F\)</span>. It is zero
+for any rotated rest shape, so turning a mesh costs nothing. This is the St.
+Venant-Kirchhoff (StVK) material: <span class="math notranslate nohighlight">\(\mu\)</span> resists shear and <span class="math notranslate nohighlight">\(\lambda\)</span> a change of area or
+volume. StVK gets softer under strong compression, so a soft body that is squashed flat can
+turn inside out.</p>
+<p>A hinge is a pair of triangles that share an edge. <span class="math notranslate nohighlight">\(Q\)</span> is a fixed 4×4 matrix from the rest
+shape, and the energy measures curvature. It assumes that the cloth is flat at rest: a mesh
+that starts bent tries to flatten.</p>
+</section>
+<section id="one-step">
+<h2>One step<a class="headerlink" href="#one-step" title="Link to this heading">¶</a></h2>
+<ol class="arabic">
+<li><p><strong>Predict.</strong> Where would each vertex go with only its velocity, gravity and external
+forces? Call that <span class="math notranslate nohighlight">\(\tilde x\)</span>.</p></li>
+<li><p><strong>Detect.</strong> Find all surfaces that are close, and how far each vertex may move.</p></li>
+<li><p><strong>Solve.</strong> Find the positions that minimize</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[ \sum_v \frac{m_v}{2\,dt^2}\,\lVert x_v - \tilde x_v \rVert^2 + E_{elastic}(x) + E_{contact}(x) \]</div>
+</div>
+<p>Each iteration visits every vertex. It takes the force <span class="math notranslate nohighlight">\(f\)</span> and the 3×3 stiffness <span class="math notranslate nohighlight">\(H\)</span>
+from inertia and all elements and contacts of that vertex, with the others fixed, and
+moves it by <span class="math notranslate nohighlight">\(H^{-1} f\)</span>.</p>
+</li>
+<li><p><strong>Velocity.</strong> Take it from the change in position.</p></li>
+</ol>
+<p>Vertices that share an element or a contact must not move at the same time. The solver
+gives them different <strong>colors</strong> and visits one color after the other. Contacts change, so
+the colors are computed again after each detection.</p>
+<p>Each update of a vertex is built to lower the energy, so the method tolerates large time
+steps and high stiffness. With too few iterations it is <strong>soft</strong> rather than unstable: stiff cloth stretches,
+because each iteration carries a force only to the neighbors. More iterations or a smaller
+step make it stiffer.</p>
+</section>
+<section id="contacts">
+<h2>Contacts<a class="headerlink" href="#contacts" title="Link to this heading">¶</a></h2>
+<p>Three pairs are checked: vertex against triangle, edge against edge, and vertex against the
+edge of a rope. Each surface is as if wrapped in a layer of thickness <span class="math notranslate nohighlight">\(r\)</span>, the
+<code class="docutils literal notranslate"><span class="pre">contact_radius</span></code>.</p>
+<p><svg class="diagram" role="img" aria-label="The force is a straight line from r down to half of r, and then grows without limit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" font-family="sans-serif" font-size="13" fill="var(--diagram-ink)">
+<title>Contact force against distance: a straight line down to half the radius, then growing without limit</title>
+<style>
+/* In a page the colors come from quiddel.css. Opened by itself, the file is its own root and brings them. */
+svg:root{--diagram-ink:#222;--diagram-line:#5b6b7c;--diagram-box:#e6ecf2;--diagram-blue:#2a78d6;--diagram-orange:#b3541e}
+@media (prefers-color-scheme:dark){svg:root{--diagram-ink:#e5e9f0;--diagram-line:#8a97a6;--diagram-box:#262b32;--diagram-blue:#6ea8ee;--diagram-orange:#ec9a6a;background:#131416}}
+</style>
+<defs><marker id="contact-barrier-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<g stroke="var(--diagram-ink)" stroke-width="1.5" marker-end="url(#contact-barrier-arrow)"><path d="M90 230H725"/><path d="M90 230V25"/></g>
+<g stroke="var(--diagram-line)" stroke-dasharray="4 4" fill="none"><path d="M370 230V60"/><path d="M650 230V60"/><path d="M90 170L370 200"/></g>
+<path d="M134.8 42.5L146.0 80.0L157.2 105.0L168.4 122.9L179.6 136.2L190.8 146.7L202.0 155.0L213.2 161.8L224.4 167.5L235.6 172.3L246.8 176.4L258.0 180.0L269.2 183.1L280.4 185.9L291.6 188.3L302.8 190.5L314.0 192.5L325.2 194.3L336.4 195.9L347.6 197.4L358.8 198.8L370.0 200.0" fill="none" stroke="var(--diagram-orange)" stroke-width="3"/>
+<path d="M370 200L650 230" fill="none" stroke="var(--diagram-blue)" stroke-width="3"/><path d="M650 230H700" stroke="var(--diagram-blue)" stroke-width="3"/>
+<g text-anchor="middle"><text x="370" y="250">r / 2</text><text x="650" y="250">r</text><text x="90" y="250">0</text><text x="370" y="276">distance d between the surfaces</text>
+<text x="510" y="130" fill="var(--diagram-blue)">spring: k (r − d)</text><text x="275" y="95" fill="var(--diagram-orange)">barrier: k r² / 4d</text></g>
+<text x="102" y="36">force</text><text x="82" y="204" text-anchor="end">k r / 2</text><path d="M86 200H370" stroke="var(--diagram-line)" stroke-dasharray="2 4"/>
+</svg>
+</p>
+<p>With <span class="math notranslate nohighlight">\(k\)</span> the <code class="docutils literal notranslate"><span class="pre">barrier_stiffness</span></code> and <span class="math notranslate nohighlight">\(d\)</span> the distance, the force is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}F(d) = \begin{cases} k\,(r - d) &amp; r/2 \le d &lt; r \\ k\,r^2 / 4d &amp; d &lt; r/2 \end{cases}\end{split}\]</div>
+</div>
+<ul class="simple">
+<li><p><strong>Between <span class="math notranslate nohighlight">\(r/2\)</span> and <span class="math notranslate nohighlight">\(r\)</span></strong> it is a plain spring. Most contacts rest here: a vertex that
+carries the weight <span class="math notranslate nohighlight">\(w\)</span> stays at <span class="math notranslate nohighlight">\(d = r - w/k\)</span>.</p></li>
+<li><p><strong>Below <span class="math notranslate nohighlight">\(r/2\)</span></strong> it is a barrier. It grows without limit, so no finite load closes the gap.</p></li>
+<li><p>The two parts meet with the same force and the same slope.</p></li>
+</ul>
+<p>The force points along the shortest connection of the two surfaces. There is none along the
+surface, so nothing holds a cloth on a slope.</p>
+<section id="why-nothing-passes-through">
+<h3>Why nothing passes through<a class="headerlink" href="#why-nothing-passes-through" title="Link to this heading">¶</a></h3>
+<p>A force alone is not enough: a fast vertex can jump over a thin cloth within one step. So
+every vertex has a <strong>bound</strong>, the distance it may move.</p>
+<p><svg class="diagram" role="img" aria-label="Two surfaces, each allowed to move 0.45 of the gap between them" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="sans-serif" font-size="13" fill="var(--diagram-ink)">
+<title>Each vertex may move by less than half the gap to the nearest surface, so two surfaces cannot cross</title>
+<style>
+/* In a page the colors come from quiddel.css. Opened by itself, the file is its own root and brings them. */
+svg:root{--diagram-ink:#222;--diagram-line:#5b6b7c;--diagram-box:#e6ecf2;--diagram-blue:#2a78d6;--diagram-orange:#b3541e}
+@media (prefers-color-scheme:dark){svg:root{--diagram-ink:#e5e9f0;--diagram-line:#8a97a6;--diagram-box:#262b32;--diagram-blue:#6ea8ee;--diagram-orange:#ec9a6a;background:#131416}}
+</style>
+<defs><marker id="motion-bounds-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<g fill="var(--diagram-blue)" fill-opacity=".14" stroke="var(--diagram-blue)" stroke-dasharray="5 4"><circle cx="200" cy="55" r="45"/></g>
+<g fill="var(--diagram-orange)" fill-opacity=".14" stroke="var(--diagram-orange)" stroke-dasharray="5 4"><circle cx="110" cy="155" r="45"/><circle cx="290" cy="155" r="45"/></g>
+<path d="M60 30L200 55L340 25" fill="none" stroke="var(--diagram-blue)" stroke-width="3"/>
+<path d="M20 165L110 155L290 155L380 168" fill="none" stroke="var(--diagram-orange)" stroke-width="3"/>
+<g fill="var(--diagram-ink)"><circle cx="200" cy="55" r="4"/><circle cx="110" cy="155" r="4"/><circle cx="290" cy="155" r="4"/></g>
+<path d="M200 62V148" stroke="var(--diagram-ink)" stroke-width="1.5" marker-end="url(#motion-bounds-arrow)" marker-start="url(#motion-bounds-arrow)"/>
+<text x="210" y="125">gap d</text><text x="258" y="70" fill="var(--diagram-blue)">0.45 d</text><text x="16" y="215" fill="var(--diagram-orange)">0.45 d</text><path d="M60 208L82 190" stroke="var(--diagram-orange)"/>
+<g><text x="430" y="60" font-weight="bold">A step may not cross a gap</text><text x="430" y="84">Both surfaces move at most 0.45 of the gap,</text><text x="430" y="102">so at least a tenth of it is left.</text><text x="430" y="132">When 1 % of the vertices reach their bound,</text><text x="430" y="150">distances are measured again, and the</text><text x="430" y="168">vertices get new room to move.</text></g>
+</svg>
+</p>
+<p>The bound is 0.45 (<code class="docutils literal notranslate"><span class="pre">gamma_p</span></code>) of the distance to the nearest surface. Even if both sides
+move toward each other as far as they may, a tenth of the gap is left. A vertex that wants
+to go further is stopped there. When at least 1 % (<code class="docutils literal notranslate"><span class="pre">gamma_e</span></code>) of the vertices were
+stopped, distances are measured again and the iterations go on with new bounds.</p>
+<p>Bounds do not cover everything:</p>
+<ul class="simple">
+<li><p><strong>Rigid bodies</strong> in a <code class="docutils literal notranslate"><span class="pre">Simulator</span></code> have none. A fast, thin one can pass through cloth.</p></li>
+<li><p><strong>Surfaces closer than 0.002 r</strong> get a small bound anyway, so that they do not freeze.
+They can cross.</p></li>
+<li><p><strong>Meshes that cross at the start</strong> stay crossed.</p></li>
+</ul>
+</section>
+<section id="moving-obstacles">
+<h3>Moving obstacles<a class="headerlink" href="#moving-obstacles" title="Link to this heading">¶</a></h3>
+<p>Pinned vertices go where you write them, but they have the same bounds. A step that has to
+move them far is divided into up to 32 smaller ones, in which the free vertices get out of
+the way. If the limit is reached, the obstacle stops short and goes on in the next step.
+<code class="docutils literal notranslate"><span class="pre">kinematic_lag</span></code> is the distance that is left.</p>
+<div class="media docutils container">
+<rillfacet-clip src="https://raw.githubusercontent.com/kennychufk/public-assets/main/quiddel/cloth-twist.rfclip" label="A cloth cylinder is twisted by its two ends until it wrinkles and folds onto itself."><img src="https://media.githubusercontent.com/media/kennychufk/public-assets/main/quiddel/cloth-twist.webp" alt="A cloth cylinder is twisted by its two ends until it wrinkles and folds onto itself." loading="lazy"></rillfacet-clip><script type="module" src="../_static/rillfacet-embed.js"></script><div class="media-caption docutils container">
+<p>The two ends of a cylinder turn against each other. The cloth folds onto itself and does
+not pass through. Triangles turn red as they grow and blue as they shrink. Scene “Twisted
+Cylinder” of
+<code class="docutils literal notranslate"><span class="pre">examples/cloth_demo.py</span></code>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="in-the-code">
+<h2>In the code<a class="headerlink" href="#in-the-code" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>What</p></th>
+<th class="head"><p>Where</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Step</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Simulator::step</span></code>, <code class="docutils literal notranslate"><span class="pre">substep</span></code> in <code class="docutils literal notranslate"><span class="pre">src/core/simulator.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Elements</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">accumulate_*</span></code> in <code class="docutils literal notranslate"><span class="pre">src/core/simulator_kernels.cu</span></code>, <code class="docutils literal notranslate"><span class="pre">tet_material.cuh</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Rest shapes, <span class="math notranslate nohighlight">\(Q\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/core/cloth_init.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">tet_init.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact force</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/collision/ogc_barrier.cuh</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Detection and bounds</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/collision/ogc_contact.cu</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference internal" href="../internals/deformable-solver.html"><span class="std std-doc">Deformable solver</span></a> describes the kernels and data. Lean
+proofs of the element formulas, the contact force and the bounds are in <code class="docutils literal notranslate"><span class="pre">lean/</span></code>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../reference/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Reference</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="contacts.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Contacts</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Deformables</a><ul>
+<li><a class="reference internal" href="#in-short">In short</a></li>
+<li><a class="reference internal" href="#elements">Elements</a></li>
+<li><a class="reference internal" href="#one-step">One step</a></li>
+<li><a class="reference internal" href="#contacts">Contacts</a><ul>
+<li><a class="reference internal" href="#why-nothing-passes-through">Why nothing passes through</a></li>
+<li><a class="reference internal" href="#moving-obstacles">Moving obstacles</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#in-the-code">In the code</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

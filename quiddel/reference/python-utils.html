@@ -1,0 +1,1219 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Python: viewer and recorder" href="python-vis.html"><link rel="prev" title="Python: path planning" href="python-planning.html">
+        <link rel="canonical" href="https://kennychufk.github.io/quiddel/reference/python-utils.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Python: scene helpers - Quiddel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/quiddel.css?v=0a2a5a8f" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Quiddel</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Quiddel</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">Start</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/rl-environments.html">Build a batched RL environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/joints-and-drives.html">Joints and drives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/deformable-scenes.html">Cloth, ropes and soft bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/path-planning.html">Plan and execute a robot path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/viewing.html">View and share a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/env-snapshots.html">Save and load envs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/tuning.html">Tune and debug a scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/use-from-cpp.html">Use quiddel from C++</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../concepts/index.html">Concepts</a><input aria-label="Toggle navigation of Concepts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/contacts.html">Contacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/deformables.html">Deformables</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidBoxSimulator.html">C++: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidCompoundSimulator.html">C++: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidSDFSimulator.html">C++: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-Simulator.html">C++: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidBoxSimulator.html">Python: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidCompoundSimulator.html">Python: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidSDFSimulator.html">Python: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-Simulator.html">Python: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-env-state.html">Python: env snapshots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-io.html">Python: mesh files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-planning.html">Python: path planning</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Python: scene helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-vis.html">Python: viewer and recorder</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../internals/index.html">Internals</a><input aria-label="Toggle navigation of Internals" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../internals/narrow-phase.html">Narrow phase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/joint-rows.html">Joint rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/multi-env.html">Multi-env layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/articulation-solve.html">Joint residual and articulation solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/deformable-solver.html">Deformable solver</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../decisions/index.html">Decisions</a><input aria-label="Toggle navigation of Decisions" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0001-thread-per-pair.html">1. GJK and EPA use one thread per pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0002-hinge-lock.html">2. The hinge lock compares axes, not rotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0003-all-pairs-broad-phase.html">3. The compound broad phase tests all pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0004-no-general-n-body-row.html">4. No general n-body constraint row</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0005-hinge-angle-cache.html">5. Hinge angles are recomputed, not cached</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0006-maximal-coordinates.html">6. Robots use maximal coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0007-ogc-contact-filters.html">7. Cloth contacts use simple filters</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../literature/index.html">Literature</a><input aria-label="Toggle navigation of Literature" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../literature/AVBD.html">Augmented Vertex Block Descent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/VBD.html">Vertex Block Descent (VBD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/OGC.html">Offset Geometric Contact (OGC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/ERLEBEN_2018.html">A Methodology for Assessing Mesh-Based Contact Point Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/IPC.html">Incremental Potential Contact (IPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/GIPC.html">GPU Incremental Potential Contact (GIPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/RIGID_IPC.html">Intersection-free Rigid Body Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/paper_summaries.html">Physics Simulation Papers Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../agents.html">Quiddel for coding agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Writing documentation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="module-quiddel.utils">
+<span id="python-scene-helpers"></span><h1>Python: scene helpers<a class="headerlink" href="#module-quiddel.utils" title="Link to this heading">¶</a></h1>
+<p>Helpers for building and checking scenes. Everything takes and returns NumPy arrays.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">geometry</span></code>: ropes, cloth, cylinders, spheres, boxes, downloaded <code class="docutils literal notranslate"><span class="pre">preset</span></code> meshes, and
+<code class="docutils literal notranslate"><span class="pre">tetrahedralize</span></code> for soft bodies</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">collision</span></code>: <code class="docutils literal notranslate"><span class="pre">check_penetration</span></code> and the triangle intersection tests under it</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">forces</span></code>: <code class="docutils literal notranslate"><span class="pre">compute_wind_forces</span></code> on a cloth</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">animation</span></code>: paths for pinned vertices</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">visualization</span></code>: colors for scalar values</p></li>
+</ul>
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.utils.MeshGroup">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">MeshGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.utils.MeshGroup" title="Link to this definition">¶</a></dt>
+<dd><p>Mesh group for collision detection.</p>
+<p>Represents a single mesh entity (cloth, ground, obstacle, rod) for
+penetration checking. At least one of triangles or edges must be provided.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quiddel.utils.MeshGroup.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#quiddel.utils.MeshGroup.name" title="Link to this definition">¶</a></dt>
+<dd><p>Unique identifier for this mesh</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quiddel.utils.MeshGroup.positions">
+<span class="sig-name descname"><span class="pre">positions</span></span><a class="headerlink" href="#quiddel.utils.MeshGroup.positions" title="Link to this definition">¶</a></dt>
+<dd><p>[N, 3] vertex positions</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quiddel.utils.MeshGroup.triangles">
+<span class="sig-name descname"><span class="pre">triangles</span></span><a class="headerlink" href="#quiddel.utils.MeshGroup.triangles" title="Link to this definition">¶</a></dt>
+<dd><p>Optional [T, 3] triangle vertex indices</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quiddel.utils.MeshGroup.edges">
+<span class="sig-name descname"><span class="pre">edges</span></span><a class="headerlink" href="#quiddel.utils.MeshGroup.edges" title="Link to this definition">¶</a></dt>
+<dd><p>Optional [E, 2] edge vertex indices (for rods/codim edges)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quiddel.utils.MeshGroup.metadata">
+<span class="sig-name descname"><span class="pre">metadata</span></span><a class="headerlink" href="#quiddel.utils.MeshGroup.metadata" title="Link to this definition">¶</a></dt>
+<dd><p>Optional dictionary for storing additional information</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dict[str, Any] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.utils.PenetrationResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">PenetrationResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">has_penetration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mesh_intersections</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mesh_diagnostics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.utils.PenetrationResult" title="Link to this definition">¶</a></dt>
+<dd><p>Penetration detection results.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quiddel.utils.PenetrationResult.has_penetration">
+<span class="sig-name descname"><span class="pre">has_penetration</span></span><a class="headerlink" href="#quiddel.utils.PenetrationResult.has_penetration" title="Link to this definition">¶</a></dt>
+<dd><p>True if any mesh pair has intersecting triangles</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quiddel.utils.PenetrationResult.mesh_intersections">
+<span class="sig-name descname"><span class="pre">mesh_intersections</span></span><a class="headerlink" href="#quiddel.utils.PenetrationResult.mesh_intersections" title="Link to this definition">¶</a></dt>
+<dd><p>List of (mesh_a_name, mesh_b_name, n_intersections,
+n_broad_phase) for each checked pair</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List[Tuple[str, str, int, int]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quiddel.utils.PenetrationResult.mesh_diagnostics">
+<span class="sig-name descname"><span class="pre">mesh_diagnostics</span></span><a class="headerlink" href="#quiddel.utils.PenetrationResult.mesh_diagnostics" title="Link to this definition">¶</a></dt>
+<dd><p>Optional dictionary with per-mesh diagnostic info</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dict[str, Any] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.animate_rotation">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">animate_rotation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rest_positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'y'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angular_velocity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.utils.animate_rotation" title="Link to this definition">¶</a></dt>
+<dd><p>Animate vertices by rotating around an axis.</p>
+<p>Modifies the positions tensor in-place (zero-copy CUDA tensor write).
+Typically used to twist cylinder ends or rotate boundary conditions.</p>
+<p>Extracted from twisted_cylinder.py for reuse in other rotation scenarios.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>positions</strong> – [N, 3] torch tensor of current positions (modified in-place)</p></li>
+<li><p><strong>indices</strong> – [M,] indices of vertices to rotate</p></li>
+<li><p><strong>rest_positions</strong> – [M, 3] numpy array of rest positions for ONLY the rotating
+vertices (i.e., rest_positions[i] corresponds to the rest
+position of vertex indices[i])</p></li>
+<li><p><strong>time</strong> – Current simulation time in seconds</p></li>
+<li><p><strong>axis</strong> – Rotation axis (‘x’, ‘y’, or ‘z’)</p></li>
+<li><p><strong>angular_velocity</strong> – Angular velocity in degrees/second (positive = CCW)</p></li>
+<li><p><strong>center</strong> – [3,] rotation center (default: origin)</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Rotate top cap of cylinder counter-clockwise around y-axis</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">top_cap_rest</span> <span class="o">=</span> <span class="n">full_rest_positions</span><span class="p">[</span><span class="n">top_cap_indices</span><span class="p">]</span>  <span class="c1"># Extract rest positions</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">animate_rotation</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">positions</span><span class="o">=</span><span class="n">sim</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">indices</span><span class="o">=</span><span class="n">top_cap_indices</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">rest_positions</span><span class="o">=</span><span class="n">top_cap_rest</span><span class="p">,</span>  <span class="c1"># Only the cap vertices' rest positions</span>
+<span class="gp">... </span>    <span class="n">time</span><span class="o">=</span><span class="n">sim_time</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">axis</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">angular_velocity</span><span class="o">=</span><span class="mf">72.0</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">center</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.animate_wave">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">animate_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pinned_indices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rest_positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">amplitude</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wave_speed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">propagation_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.utils.animate_wave" title="Link to this definition">¶</a></dt>
+<dd><p>Animate vertices in a sinusoidal wave pattern.</p>
+<p>Modifies the positions tensor in-place (zero-copy CUDA tensor write).
+Typically used to create wave motion on pinned vertices (e.g., flag waving).</p>
+<p>Extracted from cloth_wave.py for reuse in other wave animation scenarios.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>positions</strong> – [N, 3] torch tensor of current positions (modified in-place)</p></li>
+<li><p><strong>pinned_indices</strong> – [M,] indices of vertices to animate</p></li>
+<li><p><strong>rest_positions</strong> – [N, 3] numpy array of rest positions</p></li>
+<li><p><strong>time</strong> – Current simulation time in seconds</p></li>
+<li><p><strong>amplitude</strong> – Wave amplitude in meters</p></li>
+<li><p><strong>frequency</strong> – Wave frequency in Hz</p></li>
+<li><p><strong>wave_speed</strong> – Wave propagation speed in m/s</p></li>
+<li><p><strong>propagation_axis</strong> – Axis along which wave propagates (0=x, 1=y, 2=z)</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Create a flag waving effect on pinned edge</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">animate_wave</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">positions</span><span class="o">=</span><span class="n">sim</span><span class="o">.</span><span class="n">positions</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">pinned_indices</span><span class="o">=</span><span class="n">left_edge_indices</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">rest_positions</span><span class="o">=</span><span class="n">rest_pos</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">time</span><span class="o">=</span><span class="n">sim_time</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">amplitude</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">frequency</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">wave_speed</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">propagation_axis</span><span class="o">=</span><span class="mi">2</span>  <span class="c1"># Wave travels along z</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.check_edge_triangle_intersection">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">check_edge_triangle_intersection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">edge_verts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tri_verts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_broad_pairs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000000</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.check_edge_triangle_intersection" title="Link to this definition">¶</a></dt>
+<dd><p>Check if any edges cross through any triangles.</p>
+<p>Uses AABB broad phase followed by vectorized edge-triangle crossing tests.
+Useful for detecting rod-vs-cloth penetration where one mesh has only edges
+(no triangles) and the other has triangles.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>edge_verts</strong> – [V_E, 3] vertex positions for the edge mesh</p></li>
+<li><p><strong>edges</strong> – [E, 2] edge vertex indices</p></li>
+<li><p><strong>tri_verts</strong> – [V_T, 3] vertex positions for the triangle mesh</p></li>
+<li><p><strong>triangles</strong> – [T, 3] triangle vertex indices</p></li>
+<li><p><strong>max_broad_pairs</strong> – Memory cap for broad-phase matrix</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>has_intersection: True if any edge-triangle crossing detected</p></li>
+<li><p>num_intersecting: Count of edge-triangle pairs with crossings</p></li>
+<li><p>num_broad_phase: Count of AABB overlapping pairs</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.check_mesh_intersection">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">check_mesh_intersection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verts_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tris_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verts_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tris_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_broad_pairs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000000</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.check_mesh_intersection" title="Link to this definition">¶</a></dt>
+<dd><p>Check if two triangle meshes have intersecting triangles.</p>
+<p>Uses AABB broad phase followed by vectorized edge-triangle crossing tests.
+An edge from mesh A crossing through a face of mesh B (or vice versa) is
+definitive proof of interpenetration. Surfaces that are close but not
+crossing will NOT be flagged.</p>
+<p>This is a low-level utility function. For higher-level batch checking,
+use check_penetration() instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>verts_a</strong> – [V_A, 3] vertex positions of mesh A</p></li>
+<li><p><strong>tris_a</strong> – [T_A, 3] triangle vertex indices of mesh A</p></li>
+<li><p><strong>verts_b</strong> – [V_B, 3] vertex positions of mesh B</p></li>
+<li><p><strong>tris_b</strong> – [T_B, 3] triangle vertex indices of mesh B</p></li>
+<li><p><strong>max_broad_pairs</strong> – Memory cap for broad-phase matrix (subsamples if exceeded)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>has_intersection: True if any edge-face crossing detected</p></li>
+<li><p>num_intersecting_pairs: Count of triangle pairs with crossings</p></li>
+<li><p>num_broad_phase_candidates: Count of AABB overlapping pairs</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Check if two meshes intersect</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">has_int</span><span class="p">,</span> <span class="n">n_int</span><span class="p">,</span> <span class="n">n_broad</span> <span class="o">=</span> <span class="n">check_mesh_intersection</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">verts_a</span><span class="p">,</span> <span class="n">tris_a</span><span class="p">,</span> <span class="n">verts_b</span><span class="p">,</span> <span class="n">tris_b</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">if</span> <span class="n">has_int</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Detected </span><span class="si">{</span><span class="n">n_int</span><span class="si">}</span><span class="s2"> intersecting triangle pairs"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.check_penetration">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">check_penetration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mesh_groups</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#quiddel.utils.MeshGroup" title="quiddel.utils.collision.MeshGroup"><span class="pre">MeshGroup</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">collision_pairs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_sequential</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_self_penetration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sim_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#quiddel.utils.PenetrationResult" title="quiddel.utils.collision.PenetrationResult"><span class="pre">PenetrationResult</span></a></span></span><a class="headerlink" href="#quiddel.utils.check_penetration" title="Link to this definition">¶</a></dt>
+<dd><p>Check for penetration between multiple mesh groups.</p>
+<p>This is a generalized penetration checker that supports three modes:
+1. Sequential pairs (check_sequential=True): Check mesh[i] vs mesh[i+1]
+2. Explicit pairs (collision_pairs provided): Check specified pairs
+3. All pairs (default): Check all combinations</p>
+<p>Optionally also checks each mesh for self-penetration when
+check_self_penetration=True. Self-penetration entries in mesh_intersections
+are identified by having the same name in both fields (name_a == name_b).</p>
+<p>All meshes are treated uniformly - no special handling for ground planes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mesh_groups</strong> – List of MeshGroup objects to check</p></li>
+<li><p><strong>collision_pairs</strong> – Optional list of (name_a, name_b) pairs to check.
+If None, determined by check_sequential or all-pairs.</p></li>
+<li><p><strong>check_sequential</strong> – If True, check adjacent pairs only (mesh[i] vs mesh[i+1]).
+Useful for stacking scenarios. Ignored if collision_pairs
+is provided.</p></li>
+<li><p><strong>check_self_penetration</strong> – If True, additionally check each mesh that has
+triangles for self-intersection. Allows calling
+with a single mesh. Self-pairs appear in
+mesh_intersections with name_a == name_b.</p></li>
+<li><p><strong>verbose</strong> – If True, print detailed diagnostic information</p></li>
+<li><p><strong>step</strong> – Optional step number for verbose output</p></li>
+<li><p><strong>sim_time</strong> – Optional simulation time for verbose output</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>PenetrationResult with detected intersections and diagnostics</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Check sequential pairs (stacking)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">check_penetration</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="n">ground</span><span class="p">,</span> <span class="n">cloth1</span><span class="p">,</span> <span class="n">cloth2</span><span class="p">,</span> <span class="n">cloth3</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">check_sequential</span><span class="o">=</span><span class="kc">True</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Check specific pairs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">check_penetration</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="n">ground</span><span class="p">,</span> <span class="n">cloth1</span><span class="p">,</span> <span class="n">cloth2</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">collision_pairs</span><span class="o">=</span><span class="p">[(</span><span class="s1">'ground'</span><span class="p">,</span> <span class="s1">'cloth1'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'ground'</span><span class="p">,</span> <span class="s1">'cloth2'</span><span class="p">)]</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Check all pairs (self-collision + inter-collision)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">check_penetration</span><span class="p">([</span><span class="n">cloth1</span><span class="p">,</span> <span class="n">cloth2</span><span class="p">,</span> <span class="n">cloth3</span><span class="p">])</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Self-penetration only (single mesh)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">check_penetration</span><span class="p">([</span><span class="n">cylinder</span><span class="p">],</span> <span class="n">check_self_penetration</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.check_self_penetration_mesh">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">check_self_penetration_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_broad_pairs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000000</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.check_self_penetration_mesh" title="Link to this definition">¶</a></dt>
+<dd><p>Check if a single triangle mesh self-intersects.</p>
+<p>Tests each unique mesh edge against all non-adjacent triangles using an
+AABB broad phase followed by vectorized edge-triangle crossing tests.
+An edge is adjacent to a triangle when it shares at least one vertex.</p>
+<p>This is a low-level utility. For higher-level batch checking (including
+mixed inter-mesh and self-penetration), use check_penetration() instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>verts</strong> – [N, 3] vertex positions</p></li>
+<li><p><strong>triangles</strong> – [T, 3] triangle vertex indices</p></li>
+<li><p><strong>max_broad_pairs</strong> – Memory cap for broad-phase matrix (subsamples if exceeded)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>has_penetration: True if any edge-face self-crossing detected</p></li>
+<li><p>num_intersections: Count of edge-triangle pairs that cross</p></li>
+<li><p>num_broad_phase: Count of AABB-overlapping, non-adjacent pairs</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">has_pen</span><span class="p">,</span> <span class="n">n_int</span><span class="p">,</span> <span class="n">n_broad</span> <span class="o">=</span> <span class="n">check_self_penetration_mesh</span><span class="p">(</span><span class="n">verts</span><span class="p">,</span> <span class="n">tris</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">if</span> <span class="n">has_pen</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Self-penetration: </span><span class="si">{</span><span class="n">n_int</span><span class="si">}</span><span class="s2"> crossings"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.compute_wind_forces">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">compute_wind_forces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wind_velocity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">air_density</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.225</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag_coefficient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.utils.compute_wind_forces" title="Link to this definition">¶</a></dt>
+<dd><p>Compute per-vertex aerodynamic drag forces from wind.</p>
+<dl class="simple">
+<dt>Uses a simplified aerodynamic model where drag force on each triangle is:</dt><dd><p>F = 0.5 * rho * Cd * A * dot(V_wind, n) * |dot(V_wind, n)| * n</p>
+</dd>
+<dt>where:</dt><dd><p>rho = air density
+Cd = drag coefficient
+A = triangle area
+V_wind = wind velocity vector
+n = face normal (outward pointing)</p>
+</dd>
+</dl>
+<p>The force is distributed equally (1/3) to each vertex of the triangle.</p>
+<p>Extracted from cloth_curtain.py for reuse in other wind-driven simulations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>positions</strong> – [N, 3] numpy array of vertex positions</p></li>
+<li><p><strong>triangles</strong> – [T, 3] numpy array of triangle indices</p></li>
+<li><p><strong>wind_velocity</strong> – (vx, vy, vz) wind velocity vector in m/s</p></li>
+<li><p><strong>air_density</strong> – Air density in kg/m^3 (default: 1.225 at sea level)</p></li>
+<li><p><strong>drag_coefficient</strong> – Dimensionless drag coefficient (default: 1.2 for cloth)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>[N, 3] numpy array of per-vertex forces in Newtons</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>forces</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Wind blowing in +z direction at 5 m/s</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">forces</span> <span class="o">=</span> <span class="n">compute_wind_forces</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">positions</span><span class="p">,</span> <span class="n">triangles</span><span class="p">,</span> <span class="n">wind_velocity</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">forces</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(961, 3)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.create_box">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">create_box</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.create_box" title="Link to this definition">¶</a></dt>
+<dd><p>Create an axis-aligned box mesh centred at the origin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> – Extent along the X axis (metres).</p></li>
+<li><p><strong>height</strong> – Extent along the Y axis (metres).</p></li>
+<li><p><strong>depth</strong> – Extent along the Z axis (metres).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>positions:  <code class="docutils literal notranslate"><span class="pre">[8,</span> <span class="pre">3]</span></code> float32 vertex positions</p></li>
+<li><p>triangles:  <code class="docutils literal notranslate"><span class="pre">[12,</span> <span class="pre">3]</span></code> int32 triangle indices</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span> <span class="o">=</span> <span class="n">create_box</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">tri</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">((8, 3), (12, 3))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.create_cloth_mesh">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">create_cloth_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ny</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">plane</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'xy'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elevation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.create_cloth_mesh" title="Link to this definition">¶</a></dt>
+<dd><p>Create a rectangular cloth mesh with flexible plane and centering options.</p>
+<p>This function consolidates cloth mesh creation from multiple examples
+(cloth_curtain.py, cloth_stack.py, cloth_wave.py) with unified API.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> – Mesh width along first axis (meters)</p></li>
+<li><p><strong>height</strong> – Mesh height along second axis (meters)</p></li>
+<li><p><strong>nx</strong> – Number of vertices along width</p></li>
+<li><p><strong>ny</strong> – Number of vertices along height</p></li>
+<li><p><strong>plane</strong> – Orientation plane, one of:
+- ‘xy’: Curtain configuration (width=x, height=y, perpendicular=z)
+- ‘xz’: Ground/flag configuration (width=x, height=z, perpendicular=y)</p></li>
+<li><p><strong>center</strong> – If True, center mesh at origin in its plane</p></li>
+<li><p><strong>elevation</strong> – Offset along perpendicular axis</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>positions: [nx*ny, 3] float32 vertex positions</p></li>
+<li><p>triangles: [2*(nx-1)*(ny-1), 3] int32 triangle indices</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Curtain hanging in XY plane</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span> <span class="o">=</span> <span class="n">create_cloth_mesh</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s1">'xy'</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">tri</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">((961, 3), (1800, 3))</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Square on ground (XZ plane)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span> <span class="o">=</span> <span class="n">create_cloth_mesh</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s1">'xz'</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Flag waving in XZ plane, elevated 1m</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span> <span class="o">=</span> <span class="n">create_cloth_mesh</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="n">plane</span><span class="o">=</span><span class="s1">'xz'</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.create_cylinder_mesh">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">create_cylinder_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_circ</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_axial</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_caps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.create_cylinder_mesh" title="Link to this definition">¶</a></dt>
+<dd><p>Create a closed cylinder mesh (tube + end caps) aligned along Y axis.</p>
+<p>Extracted from twisted_cylinder.py for reuse in other simulations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>radius</strong> – Cylinder radius (meters)</p></li>
+<li><p><strong>height</strong> – Total cylinder height (meters)</p></li>
+<li><p><strong>n_circ</strong> – Number of vertices around circumference</p></li>
+<li><p><strong>n_axial</strong> – Number of vertex rings along axis (including end rings)</p></li>
+<li><p><strong>exclude_caps</strong> – If True, omit the bottom and top cap fan triangles so
+only the tube body triangles are returned.  The cap center vertices
+and cap index arrays are still included (useful for pinning).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>positions: [n_circ*n_axial+2, 3] float32 vertex positions</p></li>
+<li><p>triangles: [T, 3] int32 triangle indices</p></li>
+<li><p>bot_indices: [n_circ+1,] int64 bottom cap vertex indices</p></li>
+<li><p>top_indices: [n_circ+1,] int64 top cap vertex indices</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+<dl class="simple">
+<dt>Vertex layout:</dt><dd><p>[0, n_axial*n_circ): Tube body (n_axial rings of n_circ verts each)
+n_axial*n_circ:      Bottom cap center
+n_axial*n_circ + 1:  Top cap center</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span><span class="p">,</span> <span class="n">bot</span><span class="p">,</span> <span class="n">top</span> <span class="o">=</span> <span class="n">create_cylinder_mesh</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(1442, 3)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">bot</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">top</span><span class="p">)</span>
+<span class="go">(49, 49)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.create_icosphere">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">create_icosphere</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subdiv_count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.create_icosphere" title="Link to this definition">¶</a></dt>
+<dd><p>Create an icosphere mesh centred at the origin.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>radius</strong> – Sphere radius (metres).</p></li>
+<li><p><strong>subdiv_count</strong> – Number of subdivision iterations applied to the base
+icosahedron.  Higher values give a smoother sphere at the cost of
+more vertices and triangles.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>positions:  <code class="docutils literal notranslate"><span class="pre">[N,</span> <span class="pre">3]</span></code> float32 vertex positions</p></li>
+<li><p>triangles:  <code class="docutils literal notranslate"><span class="pre">[T,</span> <span class="pre">3]</span></code> int32 triangle indices</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+<dl class="simple">
+<dt>Vertex / triangle counts by subdiv_count:</dt><dd><p>0 →  12 verts,   20 tris
+1 →  42 verts,   80 tris
+2 → 162 verts,  320 tris
+3 → 642 verts, 1280 tris</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span> <span class="o">=</span> <span class="n">create_icosphere</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">subdiv_count</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tri</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">(3, 3)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.create_rope">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">create_rope</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">orientation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'vertical'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mass_distribution</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ndarray</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pinned_indices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.create_rope" title="Link to this definition">¶</a></dt>
+<dd><p>Create a rope configuration with flexible parameters.</p>
+<p>This function consolidates the rope creation from hanging_rope.py and
+hanging_rope_viewer.py with configurable orientation and mass distribution.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_vertices</strong> – Number of vertices in the rope</p></li>
+<li><p><strong>length</strong> – Total length of the rope (meters)</p></li>
+<li><p><strong>orientation</strong> – Rope orientation, one of:
+- ‘vertical’: Hanging vertically downward from origin (default)
+- ‘tilted’: TinyVBD configuration at 30 degrees from horizontal
+- Custom direction vector as np.ndarray [3,] (will be normalized)</p></li>
+<li><p><strong>mass_distribution</strong> – Mass distribution pattern, one of:
+- float: Uniform total mass distributed across all vertices
+- ‘heterogeneous’: Light vertices (1.0) with heavy end (1000.0)
+- np.ndarray [num_vertices,]: Custom per-vertex masses</p></li>
+<li><p><strong>pinned_indices</strong> – Indices to pin (constrain), one of:
+- int: Single vertex index to pin
+- List[int]: Multiple vertex indices to pin
+- None: No pinned vertices</p></li>
+<li><p><strong>stiffness</strong> – Spring stiffness for edge constraints (N/m)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>positions: [num_vertices, 3] float32 vertex positions</p></li>
+<li><p>masses: [num_vertices,] float32 per-vertex masses</p></li>
+<li><p>pinned: [num_vertices,] bool pinned vertex mask</p></li>
+<li><p>edges: [num_vertices-1, 2] int32 edge connectivity</p></li>
+<li><p>stiffnesses: [num_vertices-1,] float32 per-edge stiffnesses</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Simple vertical rope</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">pinned</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">stiff</span> <span class="o">=</span> <span class="n">create_rope</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(100, 3)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># TinyVBD tilted rope with heterogeneous mass</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">pinned</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">stiff</span> <span class="o">=</span> <span class="n">create_rope</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="mi">20</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="s1">'tilted'</span><span class="p">,</span> <span class="n">mass_distribution</span><span class="o">=</span><span class="s1">'heterogeneous'</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mass</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">mass</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">(1.0, 1000.0)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Custom orientation and mass</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">direction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>  <span class="c1"># Diagonal</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">custom_masses</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">pinned</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">stiff</span> <span class="o">=</span> <span class="n">create_rope</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="mi">50</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">orientation</span><span class="o">=</span><span class="n">direction</span><span class="p">,</span> <span class="n">mass_distribution</span><span class="o">=</span><span class="n">custom_masses</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.preset">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">preset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.preset" title="Link to this definition">¶</a></dt>
+<dd><p>Load a preset triangle mesh by name, downloading and caching it on first use.</p>
+<p>Available meshes: <code class="docutils literal notranslate"><span class="pre">armadillo</span></code>, <code class="docutils literal notranslate"><span class="pre">knot</span></code>, <code class="docutils literal notranslate"><span class="pre">bunny</span></code>.</p>
+<p>The mesh is optionally normalised so that its longest bounding-box side is
+<code class="docutils literal notranslate"><span class="pre">scale</span></code> metres and it is centred at the origin.  Pass <code class="docutils literal notranslate"><span class="pre">normalize=False</span></code>
+to get the raw downloaded geometry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> – Preset mesh name, one of <code class="docutils literal notranslate"><span class="pre">&quot;armadillo&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;knot&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bunny&quot;</span></code>.</p></li>
+<li><p><strong>scale</strong> – Desired size of the longest bounding-box side after normalisation
+(metres).  Ignored when <code class="docutils literal notranslate"><span class="pre">normalize=False</span></code>.</p></li>
+<li><p><strong>normalize</strong> – If <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), centre the mesh at the origin and
+rescale so its longest bounding-box side equals <code class="docutils literal notranslate"><span class="pre">scale</span></code>.</p></li>
+<li><p><strong>cache_dir</strong> – Directory used to cache downloaded and processed meshes.
+Defaults to <code class="docutils literal notranslate"><span class="pre">{cwd}/.quiddel_cache/presets</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>positions:  <code class="docutils literal notranslate"><span class="pre">[N,</span> <span class="pre">3]</span></code> float32 vertex positions</p></li>
+<li><p>triangles:  <code class="docutils literal notranslate"><span class="pre">[T,</span> <span class="pre">3]</span></code> int32 triangle indices</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span> <span class="o">=</span> <span class="n">preset</span><span class="p">(</span><span class="s2">"bunny"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">tri</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="go">(3, 3)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Fit armadillo into a 0.5 m bounding box</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span> <span class="o">=</span> <span class="n">preset</span><span class="p">(</span><span class="s2">"armadillo"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Raw geometry without normalisation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span> <span class="o">=</span> <span class="n">preset</span><span class="p">(</span><span class="s2">"knot"</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.rotate_y">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">rotate_y</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.utils.rotate_y" title="Link to this definition">¶</a></dt>
+<dd><p>Rotate positions around the Y axis by angle_deg degrees.</p>
+<p>Extracted from cloth_stack.py for rotating cloth layers.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>positions</strong> – [N, 3] vertex positions to rotate</p></li>
+<li><p><strong>angle_deg</strong> – Rotation angle in degrees (positive = counter-clockwise
+when looking down the +Y axis)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>[N, 3] rotated vertex positions</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>rotated_positions</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rotated</span> <span class="o">=</span> <span class="n">rotate_y</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">rotated</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">],</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.strain_colormap">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">strain_colormap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.utils.strain_colormap" title="Link to this definition">¶</a></dt>
+<dd><p>Map scalar values to viridis-like colors (dark -&gt; green -&gt; yellow -&gt; red).</p>
+<p>Useful for visualizing strain, displacement, or other scalar fields where
+low values should appear dark/cool and high values should appear bright/warm.</p>
+<p>Extracted from cloth_curtain.py for reuse in other visualization scenarios.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>values</strong> – [N,] scalar values to map to colors</p></li>
+<li><p><strong>vmin</strong> – Minimum value for color scale (default: 0.0)</p></li>
+<li><p><strong>vmax</strong> – Maximum value for color scale (default: auto from data)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>[N, 3] float32 RGB colors in range [0, 1]</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>colors</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Visualize displacement from rest configuration</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">disp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">positions</span> <span class="o">-</span> <span class="n">rest_positions</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">colors</span> <span class="o">=</span> <span class="n">strain_colormap</span><span class="p">(</span><span class="n">disp</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">colors</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(961, 3)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.tetrahedralize">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">tetrahedralize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">edge_length_fac</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.utils.tetrahedralize" title="Link to this definition">¶</a></dt>
+<dd><p>Tetrahedralize a closed surface triangle mesh using fTetWild.</p>
+<p>The returned arrays plug directly into <code class="docutils literal notranslate"><span class="pre">Simulator.add_tetmesh()</span></code>.
+The simulator extracts contact-detection surface triangles internally,
+so only vertex positions and tetrahedron indices are returned here.</p>
+<p>Requires the <code class="docutils literal notranslate"><span class="pre">pytetwild</span></code> package (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pytetwild</span></code>).
+fTetWild’s verbose C++ output is suppressed automatically on POSIX.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>positions</strong> – Surface vertex positions, <code class="docutils literal notranslate"><span class="pre">float32[N,</span> <span class="pre">3]</span></code>.</p></li>
+<li><p><strong>triangles</strong> – Surface triangle indices, <code class="docutils literal notranslate"><span class="pre">int32[T,</span> <span class="pre">3]</span></code>.</p></li>
+<li><p><strong>edge_length_fac</strong> – Tetrahedral edge length as a fraction of the
+bounding-box diagonal.  Smaller values give finer meshes
+(default: <code class="docutils literal notranslate"><span class="pre">0.05</span></code>).</p></li>
+<li><p><strong>optimize</strong> – Whether fTetWild should run its mesh-quality
+optimisation pass (default: <code class="docutils literal notranslate"><span class="pre">True</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><p>positions:   <code class="docutils literal notranslate"><span class="pre">float32[N_tet,</span> <span class="pre">3]</span></code> — tet-mesh vertex positions.</p></li>
+<li><p>tet_indices: <code class="docutils literal notranslate"><span class="pre">int32[T_tet,</span> <span class="pre">4]</span></code>  — tetrahedron vertex indices.</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span> <span class="o">=</span> <span class="n">preset</span><span class="p">(</span><span class="s2">"armadillo"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">tet_pos</span><span class="p">,</span> <span class="n">tet_idx</span> <span class="o">=</span> <span class="n">tetrahedralize</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">tri</span><span class="p">,</span> <span class="n">edge_length_fac</span><span class="o">=</span><span class="mf">0.04</span><span class="p">)</span>
+
+<span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tet_pos</span><span class="p">)</span>
+<span class="n">sim</span> <span class="o">=</span> <span class="n">Simulator</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+<span class="n">mass</span>   <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">N</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">pinned</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">add_tetmesh</span><span class="p">(</span><span class="n">tet_pos</span><span class="p">,</span> <span class="n">mass</span><span class="p">,</span> <span class="n">pinned</span><span class="p">,</span> <span class="n">tet_idx</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">1e4</span><span class="p">,</span> <span class="n">lambda_</span><span class="o">=</span><span class="mf">1e4</span><span class="p">)</span>
+<span class="n">sim</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.utils.velocity_colormap">
+<span class="sig-prename descclassname"><span class="pre">quiddel.utils.</span></span><span class="sig-name descname"><span class="pre">velocity_colormap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">velocities</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.utils.velocity_colormap" title="Link to this definition">¶</a></dt>
+<dd><p>Map velocity magnitudes to coolwarm colors (blue=slow, red=fast).</p>
+<p>Useful for visualizing velocity fields where slow motion should appear
+cool (blue) and fast motion should appear warm (red).</p>
+<p>Extracted from cloth_curtain.py for reuse in other visualization scenarios.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>velocities</strong> – [N,] or [N, 3] velocity magnitudes or vectors.
+If [N, 3], magnitudes are computed automatically.</p></li>
+<li><p><strong>vmax</strong> – Maximum velocity for color scale (default: auto from data)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>[N, 3] float32 RGB colors in range [0, 1]</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>colors</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Visualize velocity field</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">velocities</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">velocities</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>  <span class="c1"># [N, 3]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">colors</span> <span class="o">=</span> <span class="n">velocity_colormap</span><span class="p">(</span><span class="n">velocities</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">colors</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(961, 3)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="python-vis.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Python: viewer and recorder</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="python-planning.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Python: path planning</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Python: scene helpers</a><ul>
+<li><a class="reference internal" href="#quiddel.utils.MeshGroup"><code class="docutils literal notranslate"><span class="pre">MeshGroup</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.utils.MeshGroup.name"><code class="docutils literal notranslate"><span class="pre">MeshGroup.name</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.MeshGroup.positions"><code class="docutils literal notranslate"><span class="pre">MeshGroup.positions</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.MeshGroup.triangles"><code class="docutils literal notranslate"><span class="pre">MeshGroup.triangles</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.MeshGroup.edges"><code class="docutils literal notranslate"><span class="pre">MeshGroup.edges</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.MeshGroup.metadata"><code class="docutils literal notranslate"><span class="pre">MeshGroup.metadata</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.utils.PenetrationResult"><code class="docutils literal notranslate"><span class="pre">PenetrationResult</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.utils.PenetrationResult.has_penetration"><code class="docutils literal notranslate"><span class="pre">PenetrationResult.has_penetration</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.PenetrationResult.mesh_intersections"><code class="docutils literal notranslate"><span class="pre">PenetrationResult.mesh_intersections</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.PenetrationResult.mesh_diagnostics"><code class="docutils literal notranslate"><span class="pre">PenetrationResult.mesh_diagnostics</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.utils.animate_rotation"><code class="docutils literal notranslate"><span class="pre">animate_rotation()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.animate_wave"><code class="docutils literal notranslate"><span class="pre">animate_wave()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.check_edge_triangle_intersection"><code class="docutils literal notranslate"><span class="pre">check_edge_triangle_intersection()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.check_mesh_intersection"><code class="docutils literal notranslate"><span class="pre">check_mesh_intersection()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.check_penetration"><code class="docutils literal notranslate"><span class="pre">check_penetration()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.check_self_penetration_mesh"><code class="docutils literal notranslate"><span class="pre">check_self_penetration_mesh()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.compute_wind_forces"><code class="docutils literal notranslate"><span class="pre">compute_wind_forces()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.create_box"><code class="docutils literal notranslate"><span class="pre">create_box()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.create_cloth_mesh"><code class="docutils literal notranslate"><span class="pre">create_cloth_mesh()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.create_cylinder_mesh"><code class="docutils literal notranslate"><span class="pre">create_cylinder_mesh()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.create_icosphere"><code class="docutils literal notranslate"><span class="pre">create_icosphere()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.create_rope"><code class="docutils literal notranslate"><span class="pre">create_rope()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.preset"><code class="docutils literal notranslate"><span class="pre">preset()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.rotate_y"><code class="docutils literal notranslate"><span class="pre">rotate_y()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.strain_colormap"><code class="docutils literal notranslate"><span class="pre">strain_colormap()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.tetrahedralize"><code class="docutils literal notranslate"><span class="pre">tetrahedralize()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.utils.velocity_colormap"><code class="docutils literal notranslate"><span class="pre">velocity_colormap()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

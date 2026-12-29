@@ -1,0 +1,44 @@
+.contact-row-demo {
+  --row-line: #2a78d6;
+  border: 1px solid var(--color-background-border);
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+body[data-theme="dark"] .contact-row-demo { --row-line: #6ea8ee; }
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) .contact-row-demo { --row-line: #6ea8ee; }
+}
+.contact-row-demo .row-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+.contact-row-demo label { display: block; font-size: 0.85rem; }
+.contact-row-demo input[type="range"] { width: 100%; }
+.contact-row-demo .row-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+.contact-row-demo canvas {
+  width: 100%;
+  height: 200px;
+  color: var(--color-foreground-primary);
+}
+.contact-row-demo .row-result { margin: 0.5rem 0 0; font-variant-numeric: tabular-nums; }
+
+/* Diagrams (concepts/img/*.svg) are part of the page, so they follow its light and dark theme. */
+svg.diagram {
+  display: block; width: 100%; height: auto; margin: 1rem 0;
+  --diagram-ink: var(--color-foreground-primary); --diagram-line: var(--color-foreground-muted);
+  --diagram-box: var(--color-background-secondary); --diagram-blue: #2a78d6; --diagram-orange: #b3541e;
+}
+body[data-theme="dark"] svg.diagram { --diagram-blue: #6ea8ee; --diagram-orange: #ec9a6a; }
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) svg.diagram { --diagram-blue: #6ea8ee; --diagram-orange: #ec9a6a; }
+}
+rillfacet-clip { display: block; aspect-ratio: 16 / 9; margin: 1rem 0 0.5rem; }
+rillfacet-clip img { width: 100%; border-radius: 6px; }
+.media { margin-bottom: 1.5rem; }
+.media-caption { font-size: 0.9rem; color: var(--color-foreground-secondary); }

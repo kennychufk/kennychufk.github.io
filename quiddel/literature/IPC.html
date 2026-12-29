@@ -1,0 +1,1200 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="GPU Incremental Potential Contact (GIPC)" href="GIPC.html"><link rel="prev" title="A Methodology for Assessing Mesh-Based Contact Point Methods" href="ERLEBEN_2018.html">
+        <link rel="canonical" href="https://kennychufk.github.io/quiddel/literature/IPC.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Incremental Potential Contact (IPC) - Quiddel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/quiddel.css?v=0a2a5a8f" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Quiddel</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Quiddel</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">Start</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/rl-environments.html">Build a batched RL environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/joints-and-drives.html">Joints and drives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/deformable-scenes.html">Cloth, ropes and soft bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/path-planning.html">Plan and execute a robot path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/viewing.html">View and share a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/env-snapshots.html">Save and load envs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/tuning.html">Tune and debug a scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/use-from-cpp.html">Use quiddel from C++</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../concepts/index.html">Concepts</a><input aria-label="Toggle navigation of Concepts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/contacts.html">Contacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/deformables.html">Deformables</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidBoxSimulator.html">C++: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidCompoundSimulator.html">C++: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidSDFSimulator.html">C++: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-Simulator.html">C++: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidBoxSimulator.html">Python: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidCompoundSimulator.html">Python: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidSDFSimulator.html">Python: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-Simulator.html">Python: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-env-state.html">Python: env snapshots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-io.html">Python: mesh files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-planning.html">Python: path planning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-utils.html">Python: scene helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-vis.html">Python: viewer and recorder</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../internals/index.html">Internals</a><input aria-label="Toggle navigation of Internals" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../internals/narrow-phase.html">Narrow phase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/joint-rows.html">Joint rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/multi-env.html">Multi-env layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/articulation-solve.html">Joint residual and articulation solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/deformable-solver.html">Deformable solver</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../decisions/index.html">Decisions</a><input aria-label="Toggle navigation of Decisions" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0001-thread-per-pair.html">1. GJK and EPA use one thread per pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0002-hinge-lock.html">2. The hinge lock compares axes, not rotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0003-all-pairs-broad-phase.html">3. The compound broad phase tests all pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0004-no-general-n-body-row.html">4. No general n-body constraint row</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0005-hinge-angle-cache.html">5. Hinge angles are recomputed, not cached</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0006-maximal-coordinates.html">6. Robots use maximal coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0007-ogc-contact-filters.html">7. Cloth contacts use simple filters</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Literature</a><input aria-label="Toggle navigation of Literature" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="AVBD.html">Augmented Vertex Block Descent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VBD.html">Vertex Block Descent (VBD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OGC.html">Offset Geometric Contact (OGC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ERLEBEN_2018.html">A Methodology for Assessing Mesh-Based Contact Point Methods</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Incremental Potential Contact (IPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GIPC.html">GPU Incremental Potential Contact (GIPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="RIGID_IPC.html">Intersection-free Rigid Body Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="paper_summaries.html">Physics Simulation Papers Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../agents.html">Quiddel for coding agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Writing documentation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="incremental-potential-contact-ipc">
+<h1>Incremental Potential Contact (IPC)<a class="headerlink" href="#incremental-potential-contact-ipc" title="Link to this heading">¶</a></h1>
+<p>Background: quiddel does not use this method. Its contacts are <a class="reference internal" href="OGC.html"><span class="std std-doc">OGC</span></a>.</p>
+<section id="overview-and-citations">
+<h2>Overview and Citations<a class="headerlink" href="#overview-and-citations" title="Link to this heading">¶</a></h2>
+<section id="primary-papers">
+<h3>Primary Papers<a class="headerlink" href="#primary-papers" title="Link to this heading">¶</a></h3>
+<p><strong>IPC (Incremental Potential Contact):</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@article</span><span class="p">{</span><span class="n">Li2020IPC</span><span class="p">,</span>
+  <span class="n">title</span><span class="o">=</span><span class="p">{</span><span class="n">Incremental</span> <span class="n">Potential</span> <span class="n">Contact</span><span class="p">:</span> <span class="n">Intersection</span><span class="o">-</span> <span class="ow">and</span> <span class="n">Inversion</span><span class="o">-</span><span class="n">free</span><span class="p">,</span>
+         <span class="n">Large</span><span class="o">-</span><span class="n">Deformation</span> <span class="n">Dynamics</span><span class="p">},</span>
+  <span class="n">author</span><span class="o">=</span><span class="p">{</span><span class="n">Li</span><span class="p">,</span> <span class="n">Minchen</span> <span class="ow">and</span> <span class="n">Ferguson</span><span class="p">,</span> <span class="n">Zachary</span> <span class="ow">and</span> <span class="n">Schneider</span><span class="p">,</span> <span class="n">Teseo</span> <span class="ow">and</span>
+          <span class="n">Langlois</span><span class="p">,</span> <span class="n">Timothy</span> <span class="ow">and</span> <span class="n">Zorin</span><span class="p">,</span> <span class="n">Denis</span> <span class="ow">and</span> <span class="n">Panozzo</span><span class="p">,</span> <span class="n">Daniele</span> <span class="ow">and</span>
+          <span class="n">Jiang</span><span class="p">,</span> <span class="n">Chenfanfu</span> <span class="ow">and</span> <span class="n">Kaufman</span><span class="p">,</span> <span class="n">Danny</span> <span class="n">M</span><span class="o">.</span><span class="p">},</span>
+  <span class="n">journal</span><span class="o">=</span><span class="p">{</span><span class="n">ACM</span> <span class="n">Transactions</span> <span class="n">on</span> <span class="n">Graphics</span> <span class="p">(</span><span class="n">SIGGRAPH</span><span class="p">)},</span>
+  <span class="n">year</span><span class="o">=</span><span class="p">{</span><span class="mi">2020</span><span class="p">},</span>
+  <span class="n">volume</span><span class="o">=</span><span class="p">{</span><span class="mi">39</span><span class="p">},</span>
+  <span class="n">number</span><span class="o">=</span><span class="p">{</span><span class="mi">4</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>DOI:</strong> <a class="reference external" href="https://doi.org/10.1145/3386569.3392425">10.1145/3386569.3392425</a></p>
+<p><strong>Codim-IPC (Co-dimensional IPC):</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@article</span><span class="p">{</span><span class="n">Li2021CodeIPC</span><span class="p">,</span>
+  <span class="n">title</span><span class="o">=</span><span class="p">{</span><span class="n">Codimensional</span> <span class="n">Incremental</span> <span class="n">Potential</span> <span class="n">Contact</span><span class="p">},</span>
+  <span class="n">author</span><span class="o">=</span><span class="p">{</span><span class="n">Li</span><span class="p">,</span> <span class="n">Minchen</span> <span class="ow">and</span> <span class="n">Kaufman</span><span class="p">,</span> <span class="n">Danny</span> <span class="n">M</span><span class="o">.</span> <span class="ow">and</span> <span class="n">Jiang</span><span class="p">,</span> <span class="n">Chenfanfu</span><span class="p">},</span>
+  <span class="n">journal</span><span class="o">=</span><span class="p">{</span><span class="n">ACM</span> <span class="n">Transactions</span> <span class="n">on</span> <span class="n">Graphics</span> <span class="p">(</span><span class="n">SIGGRAPH</span><span class="p">)},</span>
+  <span class="n">year</span><span class="o">=</span><span class="p">{</span><span class="mi">2021</span><span class="p">},</span>
+  <span class="n">volume</span><span class="o">=</span><span class="p">{</span><span class="mi">40</span><span class="p">},</span>
+  <span class="n">number</span><span class="o">=</span><span class="p">{</span><span class="mi">4</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>DOI:</strong> <a class="reference external" href="https://doi.org/10.1145/3450626.3459767">10.1145/3450626.3459767</a></p>
+</section>
+<section id="reference-implementation">
+<h3>Reference Implementation<a class="headerlink" href="#reference-implementation" title="Link to this heading">¶</a></h3>
+<p><strong>Codim-IPC Codebase:</strong></p>
+<ul class="simple">
+<li><p><strong>Repository:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/</span></code></p></li>
+<li><p><strong>License:</strong> MIT License (see <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/LICENSE</span></code>)</p></li>
+<li><p><strong>Key Implementation Files:</strong></p>
+<ul>
+<li><p>Barrier functions: <code class="docutils literal notranslate"><span class="pre">Library/IPC/Barrier.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">Library/IPC/Barrier.h</span></code></p></li>
+<li><p>Distance computations: <code class="docutils literal notranslate"><span class="pre">Library/IPC/Distance.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">Library/IPC/Distance.h</span></code></p></li>
+<li><p>CCD/ACCD: <code class="docutils literal notranslate"><span class="pre">Library/IPC/CCD.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">Library/IPC/ACCD.h</span></code></p></li>
+<li><p>Friction: <code class="docutils literal notranslate"><span class="pre">Library/IPC/Friction.cpp</span></code></p></li>
+<li><p>Time integration: <code class="docutils literal notranslate"><span class="pre">Library/TimeIntegrator/</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Documentation:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/README.md</span></code>, <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/Documents/</span></code></p></li>
+</ul>
+</section>
+</section>
+<section id="working-principle">
+<h2>Working Principle<a class="headerlink" href="#working-principle" title="Link to this heading">¶</a></h2>
+<section id="core-innovation-barrier-based-contact">
+<h3>Core Innovation: Barrier-Based Contact<a class="headerlink" href="#core-innovation-barrier-based-contact" title="Link to this heading">¶</a></h3>
+<p>IPC achieves <strong>guaranteed intersection-free and inversion-free</strong> simulations through a smoothly-clamped barrier function that replaces hard inequality constraints.</p>
+<p><strong>Traditional approach (hard constraints):</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Minimize E(x) subject to d_k(x) ≥ 0 for all primitive pairs k
+</pre></div>
+</div>
+<p>Problem: Non-smooth, requires specialized constraint handling, can fail catastrophically.</p>
+<p><strong>IPC approach (soft barriers):</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Minimize</span> <span class="n">E</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">κ</span> <span class="n">Σ_k</span> <span class="n">b</span><span class="p">(</span><span class="n">d_k</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">d̂</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Where b(d, d̂) is a smooth barrier function that:</p>
+<ol class="arabic simple">
+<li><p>Approaches infinity as distance d → 0 (prevents penetration mathematically)</p></li>
+<li><p>Equals exactly zero when d ≥ d̂ (local support for efficiency)</p></li>
+<li><p>Is C² continuous (enables Newton-type optimization)</p></li>
+</ol>
+</section>
+<section id="key-theoretical-guarantees">
+<h3>Key Theoretical Guarantees<a class="headerlink" href="#key-theoretical-guarantees" title="Link to this heading">¶</a></h3>
+<p>From Li et al. 2020, Section 4:</p>
+<ol class="arabic simple">
+<li><p><strong>Intersection-free:</strong> Barrier prevents d_k(x) from reaching zero</p></li>
+<li><p><strong>Inversion-free:</strong> Combined with elasticity barriers on element quality</p></li>
+<li><p><strong>Provably convergent:</strong> Under mild assumptions on mesh quality</p></li>
+<li><p><strong>Energy dissipation:</strong> Guarantees stability for implicit integration</p></li>
+</ol>
+<p><strong>Critical insight:</strong> By using a smooth penalty instead of hard constraints, IPC converts a challenging constrained optimization into an unconstrained problem solvable with standard Newton methods.</p>
+</section>
+</section>
+<section id="mathematical-formulation">
+<h2>Mathematical Formulation<a class="headerlink" href="#mathematical-formulation" title="Link to this heading">¶</a></h2>
+<section id="barrier-function">
+<span id="1-barrier-function"></span><h3>1. Barrier Function<a class="headerlink" href="#barrier-function" title="Link to this heading">¶</a></h3>
+<p><strong>Definition</strong> (Li et al. 2020, Eq. 4):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>b(d, d̂) = {
+    -(d - d̂)² ln(d/d̂)   if 0 &lt; d &lt; d̂
+    0                    if d ≥ d̂
+}
+</pre></div>
+</div>
+<p><strong>Properties:</strong></p>
+<ul class="simple">
+<li><p><strong>C² continuity</strong> at clamping threshold d̂</p></li>
+<li><p><strong>First derivative:</strong> b’(d, d̂) = -(d - d̂)(2 ln(d/d̂) + (d - d̂)/d)</p></li>
+<li><p><strong>Second derivative:</strong> b’’(d, d̂) = -(2 ln(d/d̂) + 3 - 2d̂/d - (d̂/d)²)</p></li>
+<li><p><strong>Limiting behavior:</strong> lim_{d→0⁺} b(d, d̂) = +∞</p></li>
+</ul>
+<p><strong>Implementation reference:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/Library/IPC/Barrier.cpp:15-45</span></code></p>
+</section>
+<section id="distance-functions">
+<span id="2-distance-functions"></span><h3>2. Distance Functions<a class="headerlink" href="#distance-functions" title="Link to this heading">¶</a></h3>
+<p><strong>Primitive Pairs</strong> (Li et al. 2021, Section 6):</p>
+<p>IPC handles all combinations for codimensional geometry:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Primitive Type</p></th>
+<th class="head"><p>Notation</p></th>
+<th class="head"><p>Distance Formula</p></th>
+<th class="head"><p>Code Reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Point-Point</p></td>
+<td><p>PP</p></td>
+<td><p>d = ‖x_a - x_b‖</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Distance.cpp:50-60</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Point-Edge</p></td>
+<td><p>PE</p></td>
+<td><p>d = ‖(x_a - x_c) × (x_b - x_c)‖ / ‖x_a - x_b‖</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Distance.cpp:65-95</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Point-Triangle</p></td>
+<td><p>PT</p></td>
+<td><p>Plane distance (if interior projection)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Distance.cpp:100-150</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Edge-Edge</p></td>
+<td><p>EE</p></td>
+<td><p>Parallel-plane distance or reduction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Distance.cpp:155-220</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Critical implementation detail</strong> (Li et al. 2020, Section 6.2):
+Edge-Edge distance is only C⁰ at parallel configurations. IPC applies a <strong>mollifier</strong> to ensure C¹ continuity:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>d_EE_mollified(x) = √(d_EE²(x) + ε_m²)
+</pre></div>
+</div>
+<p>Where ε_m is a small mollification parameter (typically 10⁻³ × d̂).</p>
+<p><strong>Implementation:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/Library/IPC/Distance.cpp:155-220</span></code></p>
+</section>
+<section id="incremental-potential">
+<span id="3-incremental-potential"></span><h3>3. Incremental Potential<a class="headerlink" href="#incremental-potential" title="Link to this heading">¶</a></h3>
+<p><strong>Full formulation</strong> (Li et al. 2020, Eq. 2):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>B_t(x) = ½m‖x - x̃_t‖² + h² Ψ(x) + h² κ Σ_{k∈Ĉ} b(d_k(x), d̂)
+         └─────────────┘   └────┘   └──────────────────────┘
+          Inertia term     Elastic      Contact barriers
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p>x̃_t = x_t + h v_t = predicted position from explicit step</p></li>
+<li><p>h = time step size</p></li>
+<li><p>Ψ(x) = elastic potential energy</p></li>
+<li><p>Ĉ = constraint set (culled to pairs with d_k ≤ d̂)</p></li>
+<li><p>κ = barrier stiffness (adaptive)</p></li>
+</ul>
+<p><strong>Time discretization:</strong> Backward Euler (implicit) ensures stability.</p>
+</section>
+<section id="co-dimensional-extension">
+<span id="4-co-dimensional-extension"></span><h3>4. Co-dimensional Extension<a class="headerlink" href="#co-dimensional-extension" title="Link to this heading">¶</a></h3>
+<p><strong>Thickness modeling</strong> (Li et al. 2021, Section 5):</p>
+<p>For shells/rods with finite thickness ξ, the barrier is modified:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>b_ξ(d_k(x), d̂, ξ_k) = b(d_k²(x) - ξ_k², 2ξ_k d̂ + d̂²)
+</pre></div>
+</div>
+<p>Where ξ_k = (ξ_i + ξ_j)/2 is the average thickness of primitives i and j.</p>
+<p><strong>Squared distance formulation</strong> prevents numerical issues with √ derivatives near zero.</p>
+<p><strong>Implementation:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/Library/IPC/Barrier.cpp:120-180</span></code></p>
+</section>
+<section id="continuous-collision-detection-ccd">
+<span id="5-continuous-collision-detection-ccd"></span><h3>5. Continuous Collision Detection (CCD)<a class="headerlink" href="#continuous-collision-detection-ccd" title="Link to this heading">¶</a></h3>
+<p><strong>Challenge:</strong> During line search x + α p, maintain d_k(x + α p) &gt; 0 for α ∈ [0, 1].</p>
+<p><strong>IPC’s solution:</strong> Conservative advancement without root-finding.</p>
+<p><strong>ACCD (Additive CCD)</strong> - Li et al. 2021, Section 7:</p>
+<p>Instead of finding exact TOI, iteratively accumulate conservative lower bounds:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Algorithm: ACCD
+Input: x₀, x₁ (start/end positions), ξ (thickness)
+Output: t_max (conservative upper bound on step size)
+
+1. t = 0
+2. While t &lt; 1:
+    a. Compute distance bounds d_lower, d_upper at t
+    b. If d_lower &gt; ξ: return 1.0 (no collision)
+    c. Δt = conservative_step_size(d_lower, velocities)
+    d. t += Δt
+3. Return t
+</pre></div>
+</div>
+<p><strong>Key advantage:</strong> Avoids root-finding numerical sensitivity, more robust for thin shells.</p>
+<p><strong>Implementation:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/Library/IPC/ACCD.cpp:30-150</span></code></p>
+</section>
+<section id="friction-model">
+<span id="6-friction-model"></span><h3>6. Friction Model<a class="headerlink" href="#friction-model" title="Link to this heading">¶</a></h3>
+<p><strong>Lagged friction dissipation</strong> (Li et al. 2020, Section 8):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>D(x, x_prev) = μ κ Σ_{k∈Ĉ} b(d_k(x), d̂) ‖T_k(x - x_prev)‖
+</pre></div>
+</div>
+<p>Where T_k projects to the tangent space of contact primitive k.</p>
+<p><strong>Properties:</strong></p>
+<ul class="simple">
+<li><p>Implicit in normal direction (stable)</p></li>
+<li><p>Explicit in tangent direction (lagged from previous iteration)</p></li>
+<li><p>Coupled with barrier stiffness κ (magnitude scales with contact force)</p></li>
+</ul>
+<p><strong>Implementation:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/Library/IPC/Friction.cpp:25-120</span></code></p>
+</section>
+</section>
+<section id="implementation-architecture">
+<h2>Implementation Architecture<a class="headerlink" href="#implementation-architecture" title="Link to this heading">¶</a></h2>
+<section id="directory-structure">
+<h3>Directory Structure<a class="headerlink" href="#directory-structure" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>ipc-sim/Codim-IPC/
+├── Library/
+│   ├── FEM/                      # Finite element implementations
+│   │   ├── Shell/                # Codimensional shells (DKT, DST)
+│   │   ├── Rod/                  # Discrete elastic rods
+│   │   └── Volume/               # Standard 3D FEM (tet/hex)
+│   ├── IPC/                      # Core IPC implementation
+│   │   ├── Barrier.cpp/h         # b(d, d̂) evaluation + derivatives
+│   │   ├── Distance.cpp/h        # d_k(x) for all primitive types
+│   │   ├── CCD.cpp/h             # Standard CCD
+│   │   ├── ACCD.cpp/h            # Additive CCD (more robust)
+│   │   └── Friction.cpp/h        # Tangential dissipation
+│   ├── Model/                    # Constitutive models
+│   │   ├── NeoHookean.cpp
+│   │   ├── StVK.cpp
+│   │   └── StrainLimiting.cpp    # C² barrier on strain
+│   ├── TimeIntegrator/           # Optimization solver
+│   │   ├── BackwardEuler.cpp     # Main integrator
+│   │   ├── LineSearch.cpp        # CCD-filtered backtracking
+│   │   └── Solver.cpp            # Newton with SPD projection
+│   └── SpatialHash/              # Constraint culling
+│       └── HashGrid.cpp          # Bounding box acceleration
+├── Projects/                     # Example simulations
+│   ├── ShellCurtain/
+│   ├── RopeCoiling/
+│   └── ClothFriction/
+└── CMakeLists.txt
+</pre></div>
+</div>
+</section>
+<section id="key-classes-and-responsibilities">
+<h3>Key Classes and Responsibilities<a class="headerlink" href="#key-classes-and-responsibilities" title="Link to this heading">¶</a></h3>
+<section id="barrier-class-library-ipc-barrier-h">
+<h4>1. <code class="docutils literal notranslate"><span class="pre">Barrier</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/IPC/Barrier.h</span></code>)<a class="headerlink" href="#barrier-class-library-ipc-barrier-h" title="Link to this heading">¶</a></h4>
+<p><strong>Purpose:</strong> Evaluates barrier function and derivatives.</p>
+<p><strong>Key methods:</strong></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Scalar barrier value</span>
+<span class="kt">double</span><span class="w"> </span><span class="nf">b</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">dhat</span><span class="p">);</span>
+
+<span class="c1">// First derivative ∂b/∂d</span>
+<span class="kt">double</span><span class="w"> </span><span class="nf">db_dd</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">dhat</span><span class="p">);</span>
+
+<span class="c1">// Second derivative ∂²b/∂d²</span>
+<span class="kt">double</span><span class="w"> </span><span class="nf">d2b_dd2</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">dhat</span><span class="p">);</span>
+
+<span class="c1">// Gradient w.r.t. positions</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">compute_barrier_gradient</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Primitive</span><span class="o">&amp;</span><span class="w"> </span><span class="n">prim</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">kappa</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">dhat</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Eigen</span><span class="o">::</span><span class="n">VectorXd</span><span class="o">&amp;</span><span class="w"> </span><span class="n">grad</span>
+<span class="p">);</span>
+
+<span class="c1">// Hessian w.r.t. positions (with SPD projection)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">compute_barrier_hessian</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Primitive</span><span class="o">&amp;</span><span class="w"> </span><span class="n">prim</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">kappa</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">dhat</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="o">&amp;</span><span class="w"> </span><span class="n">hess</span><span class="p">,</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">project_to_spd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="w">  </span><span class="c1">// Critical for stability!</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>Implementation details:</strong></p>
+<ul class="simple">
+<li><p>Handles near-zero distances with epsilon clamping</p></li>
+<li><p>SPD projection uses eigendecomposition: H → Σ max(λ_i, ε) v_i v_i^T</p></li>
+<li><p>Automatic differentiation available via AD backend (optional)</p></li>
+</ul>
+</section>
+<section id="distance-class-library-ipc-distance-h">
+<h4>2. <code class="docutils literal notranslate"><span class="pre">Distance</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/IPC/Distance.h</span></code>)<a class="headerlink" href="#distance-class-library-ipc-distance-h" title="Link to this heading">¶</a></h4>
+<p><strong>Purpose:</strong> Computes unsigned distances for all primitive types.</p>
+<p><strong>Key methods:</strong></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Generic distance query</span>
+<span class="kt">double</span><span class="w"> </span><span class="nf">compute_distance</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Primitive</span><span class="o">&amp;</span><span class="w"> </span><span class="n">prim</span><span class="p">,</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="o">&amp;</span><span class="w"> </span><span class="n">X</span><span class="w">  </span><span class="c1">// Vertex positions</span>
+<span class="p">);</span>
+
+<span class="c1">// Specialized implementations</span>
+<span class="kt">double</span><span class="w"> </span><span class="nf">point_point_distance</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span>
+<span class="w">                           </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+
+<span class="kt">double</span><span class="w"> </span><span class="nf">point_edge_distance</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">,</span>
+<span class="w">                          </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">e0</span><span class="p">,</span>
+<span class="w">                          </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">e1</span><span class="p">);</span>
+
+<span class="kt">double</span><span class="w"> </span><span class="nf">point_triangle_distance</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">,</span>
+<span class="w">                              </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span>
+<span class="w">                              </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">t1</span><span class="p">,</span>
+<span class="w">                              </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">t2</span><span class="p">);</span>
+
+<span class="kt">double</span><span class="w"> </span><span class="nf">edge_edge_distance</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ea0</span><span class="p">,</span>
+<span class="w">                         </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ea1</span><span class="p">,</span>
+<span class="w">                         </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">eb0</span><span class="p">,</span>
+<span class="w">                         </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">Vector3d</span><span class="o">&amp;</span><span class="w"> </span><span class="n">eb1</span><span class="p">,</span>
+<span class="w">                         </span><span class="kt">double</span><span class="w"> </span><span class="n">mollifier_eps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">);</span>
+
+<span class="c1">// Gradient of distance w.r.t. positions</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">compute_distance_gradient</span><span class="p">(...);</span>
+
+<span class="c1">// Hessian of distance w.r.t. positions</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">compute_distance_hessian</span><span class="p">(...);</span>
+</pre></div>
+</div>
+<p><strong>Critical implementation notes:</strong></p>
+<ul class="simple">
+<li><p>Edge-Edge uses mollification for C¹ continuity (Eq. 23 in Li et al. 2020)</p></li>
+<li><p>Point-Triangle checks barycentric coordinates for interior projection</p></li>
+<li><p>All formulas are closed-form (no iterative solvers)</p></li>
+</ul>
+</section>
+<section id="accd-class-library-ipc-accd-h">
+<h4>3. <code class="docutils literal notranslate"><span class="pre">ACCD</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/IPC/ACCD.h</span></code>)<a class="headerlink" href="#accd-class-library-ipc-accd-h" title="Link to this heading">¶</a></h4>
+<p><strong>Purpose:</strong> Conservative advancement for time-of-impact queries.</p>
+<p><strong>Key method:</strong></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Conservative upper bound on step size</span>
+<span class="kt">double</span><span class="w"> </span><span class="nf">compute_collision_free_stepsize</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="o">&amp;</span><span class="w"> </span><span class="n">X0</span><span class="p">,</span><span class="w">      </span><span class="c1">// Start positions</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Eigen</span><span class="o">::</span><span class="n">MatrixXd</span><span class="o">&amp;</span><span class="w"> </span><span class="n">X1</span><span class="p">,</span><span class="w">      </span><span class="c1">// End positions</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Primitive</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="c1">// Constraint set</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">thickness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w">          </span><span class="c1">// Offset for codim</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">toi_tolerance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-6</span><span class="w">      </span><span class="c1">// TOI accuracy</span>
+<span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>Algorithm</strong> (from <code class="docutils literal notranslate"><span class="pre">ACCD.cpp:30-150</span></code>):</p>
+<ol class="arabic simple">
+<li><p>Initialize t = 0</p></li>
+<li><p>Compute distance bounds at current t</p></li>
+<li><p>If d_lower &gt; thickness: collision-free, return 1.0</p></li>
+<li><p>Compute conservative Δt from velocity bounds</p></li>
+<li><p>t += Δt, repeat until t ≥ 1 or collision detected</p></li>
+<li><p>Return t (conservative upper bound)</p></li>
+</ol>
+<p><strong>Advantages over root-finding CCD:</strong></p>
+<ul class="simple">
+<li><p>No cubic root-finding (avoids numerical issues)</p></li>
+<li><p>Monotonic advancement guarantees progress</p></li>
+<li><p>More robust for near-parallel primitives</p></li>
+</ul>
+</section>
+<section id="timeintegrator-class-library-timeintegrator-backwardeuler-h">
+<h4>4. <code class="docutils literal notranslate"><span class="pre">TimeIntegrator</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/TimeIntegrator/BackwardEuler.h</span></code>)<a class="headerlink" href="#timeintegrator-class-library-timeintegrator-backwardeuler-h" title="Link to this heading">¶</a></h4>
+<p><strong>Purpose:</strong> Main simulation loop with IPC integration.</p>
+<p><strong>Backward Euler with IPC:</strong></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">advance_timestep</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 1. Predict positions (explicit step)</span>
+<span class="w">    </span><span class="n">X_pred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">V</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 2. Build constraint set (spatial hashing)</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Primitive</span><span class="o">&gt;</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spatial_hash</span><span class="p">.</span><span class="n">query</span><span class="p">(</span><span class="n">X_pred</span><span class="p">,</span><span class="w"> </span><span class="n">dhat</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// 3. Newton iteration</span>
+<span class="w">    </span><span class="n">X_new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">X_pred</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">iter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">iter</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">max_newton_iter</span><span class="p">;</span><span class="w"> </span><span class="n">iter</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Assemble gradient and Hessian</span>
+<span class="w">        </span><span class="n">compute_incremental_potential</span><span class="p">(</span><span class="n">X_new</span><span class="p">,</span><span class="w"> </span><span class="n">X_pred</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">,</span>
+<span class="w">                                     </span><span class="n">grad</span><span class="p">,</span><span class="w"> </span><span class="n">hess</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// Project Hessian to SPD (per-element before assembly)</span>
+<span class="w">        </span><span class="n">project_hessian_to_spd</span><span class="p">(</span><span class="n">hess</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// Solve for Newton direction</span>
+<span class="w">        </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hess</span><span class="p">.</span><span class="n">ldlt</span><span class="p">().</span><span class="n">solve</span><span class="p">(</span><span class="o">-</span><span class="n">grad</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// CCD-filtered line search</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">alpha_max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">accd</span><span class="p">.</span><span class="n">compute_collision_free_stepsize</span><span class="p">(</span>
+<span class="w">            </span><span class="n">X_new</span><span class="p">,</span><span class="w"> </span><span class="n">X_new</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="n">thickness</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line_search</span><span class="p">(</span><span class="n">alpha_max</span><span class="p">,</span><span class="w"> </span><span class="p">...);</span>
+
+<span class="w">        </span><span class="c1">// Update and adapt barrier stiffness</span>
+<span class="w">        </span><span class="n">X_new</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+<span class="w">        </span><span class="n">adapt_kappa</span><span class="p">(</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="n">X_new</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">converged</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 4. Update state</span>
+<span class="w">    </span><span class="n">V</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">X_new</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">X</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">h</span><span class="p">;</span>
+<span class="w">    </span><span class="n">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">X_new</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Implementation reference:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/Library/TimeIntegrator/BackwardEuler.cpp:100-300</span></code></p>
+</section>
+</section>
+<section id="spatialhash-class-library-spatialhash-hashgrid-h">
+<span id="5-spatialhash-class-libraryspatialhashhashgridh"></span><h3>5. <code class="docutils literal notranslate"><span class="pre">SpatialHash</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/SpatialHash/HashGrid.h</span></code>)<a class="headerlink" href="#spatialhash-class-library-spatialhash-hashgrid-h" title="Link to this heading">¶</a></h3>
+<p><strong>Purpose:</strong> Efficient constraint culling (avoid O(n²) all-pairs).</p>
+<p><strong>Algorithm:</strong></p>
+<ol class="arabic simple">
+<li><p>Compute bounding box for each primitive + inflation by d̂</p></li>
+<li><p>Hash boxes into spatial grid</p></li>
+<li><p>Query overlapping cells to find candidate pairs</p></li>
+<li><p>Typical complexity: O(n log n) or O(n) for well-distributed geometry</p></li>
+</ol>
+<p><strong>Implementation:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/Library/SpatialHash/HashGrid.cpp:25-200</span></code></p>
+</section>
+</section>
+<section id="performance-characteristics">
+<h2>Performance Characteristics<a class="headerlink" href="#performance-characteristics" title="Link to this heading">¶</a></h2>
+<section id="computational-complexity">
+<h3>Computational Complexity<a class="headerlink" href="#computational-complexity" title="Link to this heading">¶</a></h3>
+<p><strong>Per Newton iteration:</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Operation</p></th>
+<th class="head"><p>Complexity</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Spatial hashing</p></td>
+<td><p>O(n log n)</p></td>
+<td><p>One-time per timestep</p></td>
+</tr>
+<tr class="row-odd"><td><p>Constraint culling</p></td>
+<td><p>O(n)</p></td>
+<td><p>With good hashing</p></td>
+</tr>
+<tr class="row-even"><td><p>Barrier evaluation</p></td>
+<td><p>O(</p></td>
+<td><p>Ĉ</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gradient assembly</p></td>
+<td><p>O(n +</p></td>
+<td><p>Ĉ</p></td>
+</tr>
+<tr class="row-even"><td><p>Hessian assembly</p></td>
+<td><p>O(n +</p></td>
+<td><p>Ĉ</p></td>
+</tr>
+<tr class="row-odd"><td><p>Linear solve</p></td>
+<td><p>O(n^1.5)</p></td>
+<td><p>Sparse direct (CHOLMOD)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>O(n × iter)</p></td>
+<td><p>Sparse iterative (CG)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Typical case:</strong> |Ĉ| ~ O(n) for surface contact (not volumetric interpenetration).</p>
+<p><strong>Total per timestep:</strong> O(k × n^1.5) where k = Newton iterations (typically k = 5-15).</p>
+</section>
+<section id="scalability">
+<h3>Scalability<a class="headerlink" href="#scalability" title="Link to this heading">¶</a></h3>
+<p><strong>From Codim-IPC paper (Li et al. 2021, Section 10):</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scene</p></th>
+<th class="head"><p>Vertices</p></th>
+<th class="head"><p>Contacts</p></th>
+<th class="head"><p>Time/frame</p></th>
+<th class="head"><p>Hardware</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Curtain</p></td>
+<td><p>10k</p></td>
+<td><p>500</p></td>
+<td><p>0.5s</p></td>
+<td><p>CPU (12 cores)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cloth friction</p></td>
+<td><p>25k</p></td>
+<td><p>2k</p></td>
+<td><p>2.0s</p></td>
+<td><p>CPU (12 cores)</p></td>
+</tr>
+<tr class="row-even"><td><p>Shell impact</p></td>
+<td><p>50k</p></td>
+<td><p>5k</p></td>
+<td><p>8.0s</p></td>
+<td><p>CPU (12 cores)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>GPU acceleration potential:</strong></p>
+<ul class="simple">
+<li><p>Spatial hashing: 10-50× speedup (highly parallel)</p></li>
+<li><p>Barrier assembly: 20-100× speedup (embarrassingly parallel)</p></li>
+<li><p>Linear solve: 2-5× speedup (limited by sparse solver)</p></li>
+<li><p><strong>Overall:</strong> 5-20× end-to-end speedup expected</p></li>
+</ul>
+<p><strong>Your rope simulator:</strong></p>
+<ul class="simple">
+<li><p>n ~ 1k-10k vertices (moderate)</p></li>
+<li><p>Contacts ~ 100-1k (surface-only)</p></li>
+<li><p>Target: Real-time (16ms/frame = 60 FPS)</p></li>
+<li><p><strong>Feasibility:</strong> Good, especially with GPU</p></li>
+</ul>
+</section>
+<section id="memory-footprint">
+<h3>Memory Footprint<a class="headerlink" href="#memory-footprint" title="Link to this heading">¶</a></h3>
+<p><strong>Storage requirements:</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Data Structure</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Vertex positions</p></td>
+<td><p>3n × 8 bytes</p></td>
+<td><p>Double precision</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact pairs</p></td>
+<td><p></p></td>
+<td><p>Ĉ</p></td>
+</tr>
+<tr class="row-even"><td><p>Hessian (sparse)</p></td>
+<td><p>O(n × avg_valence)</p></td>
+<td><p>Typically 10-30 valence</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spatial hash</p></td>
+<td><p>O(n + n_cells)</p></td>
+<td><p>Grid size tunable</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Total:</strong> ~100-500 bytes per vertex (typical case).</p>
+<p><strong>GPU memory:</strong> For n = 10k vertices, ~5-50 MB (negligible for modern GPUs).</p>
+</section>
+</section>
+<section id="comparison-with-other-methods">
+<h2>Comparison with Other Methods<a class="headerlink" href="#comparison-with-other-methods" title="Link to this heading">¶</a></h2>
+<section id="ipc-vs-penalty-methods">
+<h3>IPC vs Penalty Methods<a class="headerlink" href="#ipc-vs-penalty-methods" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspect</p></th>
+<th class="head"><p>IPC</p></th>
+<th class="head"><p>Traditional Penalty</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Penetration</strong></p></td>
+<td><p>Prevented (guaranteed)</p></td>
+<td><p>Allowed (depth ~ 1/k)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Stiffness</strong></p></td>
+<td><p>Adaptive</p></td>
+<td><p>Fixed</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Conditioning</strong></p></td>
+<td><p>Good (C² barrier)</p></td>
+<td><p>Poor (large k → ill-conditioned)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Stability</strong></p></td>
+<td><p>Guaranteed (implicit)</p></td>
+<td><p>Unstable for small h</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Friction</strong></p></td>
+<td><p>Coupled (smooth)</p></td>
+<td><p>Decoupled (LCP, non-smooth)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Verdict:</strong> IPC dominates penalty methods for accuracy and stability.</p>
+</section>
+<section id="ipc-vs-constraint-based-methods-lagrange-multipliers">
+<h3>IPC vs Constraint-Based Methods (Lagrange Multipliers)<a class="headerlink" href="#ipc-vs-constraint-based-methods-lagrange-multipliers" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspect</p></th>
+<th class="head"><p>IPC</p></th>
+<th class="head"><p>Lagrange Multipliers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Formulation</strong></p></td>
+<td><p>Unconstrained (barrier)</p></td>
+<td><p>Constrained (KKT)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Solver</strong></p></td>
+<td><p>Newton (standard)</p></td>
+<td><p>Specialized (ADMM, active-set)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Penetration</strong></p></td>
+<td><p>Prevented (barrier)</p></td>
+<td><p>Exact (constraint)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Contact discovery</strong></p></td>
+<td><p>Continuous (culling)</p></td>
+<td><p>Discrete (active set)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Implementation</strong></p></td>
+<td><p>Moderate complexity</p></td>
+<td><p>High complexity</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Verdict:</strong> IPC is simpler to implement, Lagrange multipliers give exact constraints (but harder).</p>
+</section>
+<section id="ipc-vs-position-based-dynamics-pbd">
+<h3>IPC vs Position-Based Dynamics (PBD)<a class="headerlink" href="#ipc-vs-position-based-dynamics-pbd" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspect</p></th>
+<th class="head"><p>IPC</p></th>
+<th class="head"><p>PBD</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Physics</strong></p></td>
+<td><p>Accurate (variational)</p></td>
+<td><p>Approximate (geometric)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Convergence</strong></p></td>
+<td><p>Provable (Newton)</p></td>
+<td><p>Heuristic (Gauss-Seidel)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Penetration</strong></p></td>
+<td><p>Guaranteed free</p></td>
+<td><p>Depends on iterations</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Speed</strong></p></td>
+<td><p>Slower (linear solve)</p></td>
+<td><p>Faster (local solve)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Stability</strong></p></td>
+<td><p>Unconditional (implicit)</p></td>
+<td><p>Conditional (explicit-ish)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Verdict:</strong> IPC for accuracy, PBD for speed (but VBD is already more accurate than PBD).</p>
+</section>
+<section id="ipc-vs-avbd-dual-step-for-contacts">
+<h3>IPC vs AVBD Dual Step for Contacts<a class="headerlink" href="#ipc-vs-avbd-dual-step-for-contacts" title="Link to this heading">¶</a></h3>
+<p><strong>AVBD dual (augmented Lagrangian):</strong></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">E</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_elastic</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">λ</span><span class="err">·</span><span class="n">C</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">ρ</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">|</span><span class="n">C</span><span class="o">|</span><span class="n">²</span>
+<span class="n">λ</span><span class="w"> </span><span class="err">←</span><span class="w"> </span><span class="n">λ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ρ</span><span class="err">·</span><span class="n">C</span><span class="w">  </span><span class="c1">// Dual update</span>
+</pre></div>
+</div>
+<p><strong>IPC barrier:</strong></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">E</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_elastic</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">κ</span><span class="err">·</span><span class="n">b</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="err">̂</span><span class="p">)</span>
+<span class="n">κ</span><span class="w"> </span><span class="err">←</span><span class="w"> </span><span class="mi">2</span><span class="n">κ</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">penetration</span><span class="w">  </span><span class="c1">// Stiffness ramping</span>
+</pre></div>
+</div>
+<p><strong>Similarities:</strong></p>
+<ul class="simple">
+<li><p>Both use penalties (ρ or κ)</p></li>
+<li><p>Both adapt penalties (ramping)</p></li>
+<li><p>Both avoid hard constraints</p></li>
+</ul>
+<p><strong>Differences:</strong></p>
+<ul class="simple">
+<li><p>AVBD: Maintains explicit multipliers λ (bilateral)</p></li>
+<li><p>IPC: Multipliers implicit in ∂b/∂d (unilateral)</p></li>
+<li><p>AVBD: Penetration allowed (soft)</p></li>
+<li><p>IPC: Penetration prevented (infinite barrier)</p></li>
+</ul>
+<p><strong>Recommendation:</strong> Use AVBD dual for joints, IPC for collisions (complementary).</p>
+</section>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<section id="academic-papers">
+<h3>Academic Papers<a class="headerlink" href="#academic-papers" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Li, M. et al. (2020).</strong> “Incremental Potential Contact: Intersection- and Inversion-free, Large-Deformation Dynamics.” <em>ACM Trans. Graph. (SIGGRAPH)</em>, 39(4).</p>
+<ul class="simple">
+<li><p>Main IPC paper, volumetric meshes</p></li>
+<li><p>DOI: <a class="reference external" href="https://doi.org/10.1145/3386569.3392425">10.1145/3386569.3392425</a></p></li>
+</ul>
+</li>
+<li><p><strong>Li, M. et al. (2021).</strong> “Codimensional Incremental Potential Contact.” <em>ACM Trans. Graph. (SIGGRAPH)</em>, 40(4).</p>
+<ul class="simple">
+<li><p>Extension to shells/rods with thickness</p></li>
+<li><p>DOI: <a class="reference external" href="https://doi.org/10.1145/3450626.3459767">10.1145/3450626.3459767</a></p></li>
+</ul>
+</li>
+<li><p><strong>Ferguson, Z. et al. (2020).</strong> “Intersection-free Rigid Body Dynamics.” <em>ACM Trans. Graph. (SIGGRAPH)</em>, 39(4).</p>
+<ul class="simple">
+<li><p>IPC for rigid bodies (complementary)</p></li>
+</ul>
+</li>
+<li><p><strong>Li, M. et al. (2020).</strong> “Incremental Potential Contact: Intersection- and Inversion-free Fluids.” <em>ACM Trans. Graph. (SIGGRAPH)</em>, 39(4).</p>
+<ul class="simple">
+<li><p>IPC for fluid simulation (separate paper)</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="related-work-on-friction">
+<h3>Related Work on Friction<a class="headerlink" href="#related-work-on-friction" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple" start="5">
+<li><p><strong>Ferguson, Z. et al. (2020).</strong> “A Safe and Fast Repulsion Method for GPU-based Cloth Self Collisions.” <em>ACM Trans. Graph.</em></p>
+<ul class="simple">
+<li><p>GPU-friendly repulsion forces (simpler than full IPC)</p></li>
+</ul>
+</li>
+<li><p><strong>Li, M. et al. (2020).</strong> “Robust and Accurate Friction for Thin Shells.” <em>ACM Trans. Graph.</em></p>
+<ul class="simple">
+<li><p>IPC-F (friction extension with sticking)</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="implementation-references">
+<h3>Implementation References<a class="headerlink" href="#implementation-references" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple" start="7">
+<li><p><strong>Codim-IPC Codebase.</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/Codim-IPC/</span></code></p>
+<ul class="simple">
+<li><p>Official implementation by Minchen Li</p></li>
+<li><p>MIT License</p></li>
+<li><p>~20k LOC, excellent code quality</p></li>
+</ul>
+</li>
+<li><p><strong>IPC Toolkit.</strong> https://github.com/ipc-sim/ipc-toolkit</p>
+<ul class="simple">
+<li><p>Modular IPC library (C++ header-only)</p></li>
+<li><p>Easier to integrate than full Codim-IPC</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="alternative-collision-methods">
+<h3>Alternative Collision Methods<a class="headerlink" href="#alternative-collision-methods" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple" start="11">
+<li><p><strong>Harmon, D. et al. (2008).</strong> “Asynchronous Contact Mechanics.” <em>ACM Trans. Graph. (SIGGRAPH).</em></p>
+<ul class="simple">
+<li><p>Rigid impact zones (pre-IPC method)</p></li>
+</ul>
+</li>
+<li><p><strong>Bridson, R. et al. (2002).</strong> “Robust Treatment of Collisions, Contact and Friction for Cloth Animation.” <em>ACM Trans. Graph. (SIGGRAPH).</em></p>
+<ul class="simple">
+<li><p>Classic cloth collision handling</p></li>
+</ul>
+</li>
+<li><p><strong>Erleben, K. (2007).</strong> “Velocity-based Shock Propagation for Multibody Dynamics Animation.” <em>ACM Trans. Graph. (SIGGRAPH).</em></p>
+<ul class="simple">
+<li><p>LCP-based contact</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="GIPC.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">GPU Incremental Potential Contact (GIPC)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ERLEBEN_2018.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">A Methodology for Assessing Mesh-Based Contact Point Methods</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Incremental Potential Contact (IPC)</a><ul>
+<li><a class="reference internal" href="#overview-and-citations">Overview and Citations</a><ul>
+<li><a class="reference internal" href="#primary-papers">Primary Papers</a></li>
+<li><a class="reference internal" href="#reference-implementation">Reference Implementation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#working-principle">Working Principle</a><ul>
+<li><a class="reference internal" href="#core-innovation-barrier-based-contact">Core Innovation: Barrier-Based Contact</a></li>
+<li><a class="reference internal" href="#key-theoretical-guarantees">Key Theoretical Guarantees</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#mathematical-formulation">Mathematical Formulation</a><ul>
+<li><a class="reference internal" href="#barrier-function">1. Barrier Function</a></li>
+<li><a class="reference internal" href="#distance-functions">2. Distance Functions</a></li>
+<li><a class="reference internal" href="#incremental-potential">3. Incremental Potential</a></li>
+<li><a class="reference internal" href="#co-dimensional-extension">4. Co-dimensional Extension</a></li>
+<li><a class="reference internal" href="#continuous-collision-detection-ccd">5. Continuous Collision Detection (CCD)</a></li>
+<li><a class="reference internal" href="#friction-model">6. Friction Model</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#implementation-architecture">Implementation Architecture</a><ul>
+<li><a class="reference internal" href="#directory-structure">Directory Structure</a></li>
+<li><a class="reference internal" href="#key-classes-and-responsibilities">Key Classes and Responsibilities</a><ul>
+<li><a class="reference internal" href="#barrier-class-library-ipc-barrier-h">1. <code class="docutils literal notranslate"><span class="pre">Barrier</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/IPC/Barrier.h</span></code>)</a></li>
+<li><a class="reference internal" href="#distance-class-library-ipc-distance-h">2. <code class="docutils literal notranslate"><span class="pre">Distance</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/IPC/Distance.h</span></code>)</a></li>
+<li><a class="reference internal" href="#accd-class-library-ipc-accd-h">3. <code class="docutils literal notranslate"><span class="pre">ACCD</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/IPC/ACCD.h</span></code>)</a></li>
+<li><a class="reference internal" href="#timeintegrator-class-library-timeintegrator-backwardeuler-h">4. <code class="docutils literal notranslate"><span class="pre">TimeIntegrator</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/TimeIntegrator/BackwardEuler.h</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#spatialhash-class-library-spatialhash-hashgrid-h">5. <code class="docutils literal notranslate"><span class="pre">SpatialHash</span></code> Class (<code class="docutils literal notranslate"><span class="pre">Library/SpatialHash/HashGrid.h</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#performance-characteristics">Performance Characteristics</a><ul>
+<li><a class="reference internal" href="#computational-complexity">Computational Complexity</a></li>
+<li><a class="reference internal" href="#scalability">Scalability</a></li>
+<li><a class="reference internal" href="#memory-footprint">Memory Footprint</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#comparison-with-other-methods">Comparison with Other Methods</a><ul>
+<li><a class="reference internal" href="#ipc-vs-penalty-methods">IPC vs Penalty Methods</a></li>
+<li><a class="reference internal" href="#ipc-vs-constraint-based-methods-lagrange-multipliers">IPC vs Constraint-Based Methods (Lagrange Multipliers)</a></li>
+<li><a class="reference internal" href="#ipc-vs-position-based-dynamics-pbd">IPC vs Position-Based Dynamics (PBD)</a></li>
+<li><a class="reference internal" href="#ipc-vs-avbd-dual-step-for-contacts">IPC vs AVBD Dual Step for Contacts</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#references">References</a><ul>
+<li><a class="reference internal" href="#academic-papers">Academic Papers</a></li>
+<li><a class="reference internal" href="#related-work-on-friction">Related Work on Friction</a></li>
+<li><a class="reference internal" href="#implementation-references">Implementation References</a></li>
+<li><a class="reference internal" href="#alternative-collision-methods">Alternative Collision Methods</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

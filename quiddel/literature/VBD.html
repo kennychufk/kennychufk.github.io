@@ -1,0 +1,1040 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Offset Geometric Contact (OGC)" href="OGC.html"><link rel="prev" title="Augmented Vertex Block Descent" href="AVBD.html">
+        <link rel="canonical" href="https://kennychufk.github.io/quiddel/literature/VBD.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Vertex Block Descent (VBD) - Quiddel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/quiddel.css?v=0a2a5a8f" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Quiddel</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Quiddel</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">Start</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/rl-environments.html">Build a batched RL environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/joints-and-drives.html">Joints and drives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/deformable-scenes.html">Cloth, ropes and soft bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/path-planning.html">Plan and execute a robot path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/viewing.html">View and share a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/env-snapshots.html">Save and load envs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/tuning.html">Tune and debug a scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/use-from-cpp.html">Use quiddel from C++</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../concepts/index.html">Concepts</a><input aria-label="Toggle navigation of Concepts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/contacts.html">Contacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/deformables.html">Deformables</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidBoxSimulator.html">C++: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidCompoundSimulator.html">C++: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidSDFSimulator.html">C++: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-Simulator.html">C++: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidBoxSimulator.html">Python: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidCompoundSimulator.html">Python: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidSDFSimulator.html">Python: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-Simulator.html">Python: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-env-state.html">Python: env snapshots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-io.html">Python: mesh files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-planning.html">Python: path planning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-utils.html">Python: scene helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-vis.html">Python: viewer and recorder</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../internals/index.html">Internals</a><input aria-label="Toggle navigation of Internals" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../internals/narrow-phase.html">Narrow phase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/joint-rows.html">Joint rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/multi-env.html">Multi-env layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/articulation-solve.html">Joint residual and articulation solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/deformable-solver.html">Deformable solver</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../decisions/index.html">Decisions</a><input aria-label="Toggle navigation of Decisions" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0001-thread-per-pair.html">1. GJK and EPA use one thread per pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0002-hinge-lock.html">2. The hinge lock compares axes, not rotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0003-all-pairs-broad-phase.html">3. The compound broad phase tests all pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0004-no-general-n-body-row.html">4. No general n-body constraint row</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0005-hinge-angle-cache.html">5. Hinge angles are recomputed, not cached</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0006-maximal-coordinates.html">6. Robots use maximal coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0007-ogc-contact-filters.html">7. Cloth contacts use simple filters</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Literature</a><input aria-label="Toggle navigation of Literature" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="AVBD.html">Augmented Vertex Block Descent</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Vertex Block Descent (VBD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OGC.html">Offset Geometric Contact (OGC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ERLEBEN_2018.html">A Methodology for Assessing Mesh-Based Contact Point Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="IPC.html">Incremental Potential Contact (IPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GIPC.html">GPU Incremental Potential Contact (GIPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="RIGID_IPC.html">Intersection-free Rigid Body Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="paper_summaries.html">Physics Simulation Papers Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../agents.html">Quiddel for coding agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Writing documentation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="vertex-block-descent-vbd">
+<h1>Vertex Block Descent (VBD)<a class="headerlink" href="#vertex-block-descent-vbd" title="Link to this heading">¶</a></h1>
+<p><strong>Full citation:</strong>
+Anka He Chen, Ziheng Liu, Yin Yang, Cem Yuksel.
+“Vertex Block Descent.”
+arXiv:2403.06321v4 [cs.GR], 1 Jun 2024.
+ACM Transactions on Graphics (presented at SIGGRAPH 2024).</p>
+<p><strong>DOI:</strong> <a class="reference external" href="https://doi.org/10.1145/3658179">10.1145/3658179</a>
+<strong>Reference implementation:</strong> <code class="docutils literal notranslate"><span class="pre">AnkaChan/Gaia/</span></code></p>
+<hr class="docutils" />
+<section id="core-contribution">
+<h2>Core Contribution<a class="headerlink" href="#core-contribution" title="Link to this heading">¶</a></h2>
+<p>VBD is a block coordinate descent solver for the variational form of implicit Euler time
+integration. It operates by solving one vertex at a time — fixing all others — and minimizing
+the local variational energy around each vertex. This gives:</p>
+<ul class="simple">
+<li><p><strong>Unconditional stability</strong>: energy always decreases with each vertex update, even with a
+single iteration per timestep and large timesteps.</p></li>
+<li><p><strong>Superior GPU parallelism</strong>: coloring the vertex graph (not the element graph) yields an
+order of magnitude fewer colors than PBD/XPBD, meaning fewer sequential synchronization
+barriers.</p></li>
+<li><p><strong>Numerical convergence</strong>: with enough iterations, converges to the same result as backward
+Euler / full Newton.</p></li>
+<li><p><strong>Computation-budget control</strong>: simply limit the iteration count; quality degrades gracefully
+while stability is preserved.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="algorithm-inventory">
+<h2>Algorithm Inventory<a class="headerlink" href="#algorithm-inventory" title="Link to this heading">¶</a></h2>
+<section id="algorithm-1-vbd-simulation-for-one-time-step-paper-p-10">
+<h3>Algorithm 1: VBD simulation for one time step (paper p. 10)<a class="headerlink" href="#algorithm-1-vbd-simulation-for-one-time-step-paper-p-10" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Input</span><span class="p">:</span>  <span class="n">x</span><span class="o">^</span><span class="n">t</span><span class="p">,</span> <span class="n">v</span><span class="o">^</span><span class="n">t</span><span class="p">,</span> <span class="n">a_ext</span>
+<span class="n">Output</span><span class="p">:</span> <span class="n">x</span><span class="o">^</span><span class="p">{</span><span class="n">t</span><span class="o">+</span><span class="mi">1</span><span class="p">},</span> <span class="n">v</span><span class="o">^</span><span class="p">{</span><span class="n">t</span><span class="o">+</span><span class="mi">1</span><span class="p">}</span>
+
+<span class="mf">1.</span>  <span class="n">y</span>  <span class="o">&lt;-</span> <span class="n">x</span><span class="o">^</span><span class="n">t</span> <span class="o">+</span> <span class="n">h</span><span class="o">*</span><span class="n">v</span><span class="o">^</span><span class="n">t</span> <span class="o">+</span> <span class="n">h</span><span class="o">^</span><span class="mi">2</span> <span class="o">*</span> <span class="n">a_ext</span>           <span class="p">(</span><span class="n">inertial</span> <span class="n">target</span><span class="p">,</span> <span class="n">Eq</span><span class="o">.</span> <span class="mi">3</span><span class="p">)</span>
+<span class="mf">2.</span>  <span class="n">Initial</span> <span class="n">DCD</span> <span class="n">using</span> <span class="n">x</span><span class="o">^</span><span class="n">t</span>
+<span class="mf">3.</span>  <span class="n">x</span>  <span class="o">&lt;-</span> <span class="n">initial</span> <span class="n">guess</span> <span class="p">(</span><span class="n">adaptive</span> <span class="n">initialization</span><span class="p">,</span> <span class="n">Sec</span><span class="o">.</span> <span class="mf">3.7</span> <span class="o">/</span> <span class="n">Eq</span><span class="o">.</span> <span class="mi">17</span><span class="p">)</span>
+<span class="mf">4.</span>  <span class="k">for</span> <span class="n">n</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">.</span><span class="n">n_max</span> <span class="n">do</span>
+<span class="mf">5.</span>    <span class="k">if</span> <span class="n">n</span> <span class="n">mod</span> <span class="n">n_col</span> <span class="o">=</span> <span class="mi">1</span> <span class="n">then</span> <span class="n">CCD</span> <span class="n">using</span> <span class="n">x</span>
+<span class="mf">6.</span>    <span class="k">for</span> <span class="n">each</span> <span class="n">color</span> <span class="n">c</span> <span class="n">do</span>
+<span class="mf">7.</span>      <span class="n">parallel</span> <span class="k">for</span> <span class="n">each</span> <span class="n">vertex</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">color</span> <span class="n">c</span> <span class="n">do</span>    <span class="o">//</span> <span class="n">Block</span><span class="o">-</span><span class="n">level</span> <span class="n">parallelism</span>
+<span class="mf">8.</span>        <span class="n">parallel</span> <span class="k">for</span> <span class="n">each</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">F_i</span> <span class="n">do</span>             <span class="o">//</span> <span class="n">Thread</span><span class="o">-</span><span class="n">level</span> <span class="n">parallelism</span>
+<span class="mf">9.</span>          <span class="n">f_</span><span class="p">{</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">}</span> <span class="o">=</span> <span class="o">-</span><span class="n">dE_j</span><span class="o">/</span><span class="n">dx_i</span>
+<span class="mf">10.</span>         <span class="n">H_</span><span class="p">{</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">}</span> <span class="o">=</span> <span class="n">d</span><span class="o">^</span><span class="mi">2</span><span class="n">E_j</span> <span class="o">/</span> <span class="p">(</span><span class="n">dx_i</span> <span class="n">dx_i</span><span class="p">)</span>
+<span class="mf">11.</span>       <span class="n">end</span>
+<span class="mf">12.</span>       <span class="n">f_i</span>  <span class="o">=</span> <span class="n">sum_</span><span class="p">{</span><span class="n">j</span> <span class="ow">in</span> <span class="n">F_i</span><span class="p">}</span> <span class="n">f_</span><span class="p">{</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">}</span>             <span class="o">//</span> <span class="n">Reduction</span> <span class="p">(</span><span class="n">Eq</span><span class="o">.</span> <span class="mi">8</span><span class="p">)</span>
+<span class="mf">13.</span>       <span class="n">H_i</span>  <span class="o">=</span> <span class="n">sum_</span><span class="p">{</span><span class="n">j</span> <span class="ow">in</span> <span class="n">F_i</span><span class="p">}</span> <span class="n">H_</span><span class="p">{</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">}</span>             <span class="o">//</span> <span class="n">Reduction</span> <span class="p">(</span><span class="n">Eq</span><span class="o">.</span> <span class="mi">9</span><span class="p">)</span>
+<span class="mf">14.</span>       <span class="n">dx_i</span> <span class="o">=</span> <span class="n">H_i</span><span class="o">^</span><span class="p">{</span><span class="o">-</span><span class="mi">1</span><span class="p">}</span> <span class="n">f_i</span>                       <span class="p">(</span><span class="n">Eq</span><span class="o">.</span> <span class="mi">7</span><span class="p">)</span>
+<span class="mf">15.</span>       <span class="n">dx_i</span> <span class="o">&lt;-</span> <span class="n">optional</span> <span class="n">line</span> <span class="n">search</span>
+<span class="mf">16.</span>       <span class="n">x_i</span><span class="o">^</span><span class="p">{</span><span class="n">new</span><span class="p">}</span> <span class="o">=</span> <span class="n">x_i</span> <span class="o">+</span> <span class="n">dx_i</span>
+<span class="mf">17.</span>     <span class="n">end</span>
+<span class="mf">18.</span>     <span class="n">parallel</span> <span class="k">for</span> <span class="n">each</span> <span class="n">vertex</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">color</span> <span class="n">c</span> <span class="n">do</span>
+<span class="mf">19.</span>       <span class="n">x_i</span> <span class="o">=</span> <span class="n">x_i</span><span class="o">^</span><span class="p">{</span><span class="n">new</span><span class="p">}</span>                           <span class="o">//</span> <span class="n">Copy</span> <span class="n">new</span> <span class="n">positions</span> <span class="n">back</span>
+<span class="mf">20.</span>     <span class="n">end</span>
+<span class="mf">21.</span>   <span class="n">end</span>
+<span class="mf">22.</span>   <span class="p">(</span><span class="n">Optional</span><span class="p">)</span> <span class="n">x</span><span class="o">^</span><span class="p">{(</span><span class="n">n</span><span class="p">)}</span> <span class="o">&lt;-</span> <span class="n">accelerated</span> <span class="n">iteration</span> <span class="p">(</span><span class="n">Eq</span><span class="o">.</span> <span class="mi">18</span><span class="p">)</span>
+<span class="mf">23.</span> <span class="n">end</span>
+<span class="mf">24.</span> <span class="n">v</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x</span><span class="o">^</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="n">h</span>                              <span class="p">(</span><span class="n">Eq</span><span class="o">.</span> <span class="mi">6</span><span class="p">)</span>
+<span class="mf">25.</span> <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">v</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="notation-map">
+<h2>Notation Map<a class="headerlink" href="#notation-map" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Paper Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Code identifier</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>x^t, v^t</p></td>
+<td><p>positions / velocities at step t</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">positions()</span></code>, <code class="docutils literal notranslate"><span class="pre">velocities()</span></code>, <code class="docutils literal notranslate"><span class="pre">vertPos</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>h</p></td>
+<td><p>time step size</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pPhysicsParams-&gt;dt</span></code>, <code class="docutils literal notranslate"><span class="pre">pPhysicsData-&gt;dt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>y</p></td>
+<td><p>inertial target (x^t + h<em>v^t + h^2</em>a_ext)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inertia</span></code> (CPU: <code class="docutils literal notranslate"><span class="pre">VBDBaseTetMesh::inertia</span></code>; GPU: <code class="docutils literal notranslate"><span class="pre">pTetMeshGPU-&gt;inertia</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>a_ext</p></td>
+<td><p>external acceleration (gravity)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pPhysicsParams-&gt;gravity</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>G(x)</p></td>
+<td><p>global variational energy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">evaluatedMeritEnergy()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>E(x)</p></td>
+<td><p>total potential energy</p></td>
+<td><p>sum over tet elastic energies</p></td>
+</tr>
+<tr class="row-even"><td><p>G_i(x)</p></td>
+<td><p>local variational energy around vertex i</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">evaluateVertexMeritEnergy()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>F_i</p></td>
+<td><p>set of force elements incident to vertex i</p></td>
+<td><p>neighbor tets / collision relations for vertex i</p></td>
+</tr>
+<tr class="row-even"><td><p>E_j(x)</p></td>
+<td><p>energy of force element j</p></td>
+<td><p>tet elastic energy, collision energy</p></td>
+</tr>
+<tr class="row-odd"><td><p>m_i</p></td>
+<td><p>vertex mass</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pTetMeshGPU-&gt;vertexMass[i]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>f_i</p></td>
+<td><p>total force on vertex i (= -dG_i/dx_i)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">force[0..2]</span></code> in kernel</p></td>
+</tr>
+<tr class="row-odd"><td><p>H_i</p></td>
+<td><p>3x3 Hessian of G_i w.r.t. x_i</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hessian[0..8]</span></code> / <code class="docutils literal notranslate"><span class="pre">h[0..8]</span></code> in kernel</p></td>
+</tr>
+<tr class="row-even"><td><p>dx_i</p></td>
+<td><p>Newton step for vertex i</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">descentDirection[3]</span></code> in <code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_allInOne_kernel_V2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>k_d</p></td>
+<td><p>Rayleigh damping coefficient</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pTetMeshGPU-&gt;dampingDeviatoric</span></code>, <code class="docutils literal notranslate"><span class="pre">dampingHydrostatic</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>k_c</p></td>
+<td><p>collision stiffness</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pPhysicsData-&gt;collisionStiffness</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>mu_c</p></td>
+<td><p>friction coefficient</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pTetMeshGPU-&gt;frictionDynamic</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>n_max</p></td>
+<td><p>max iterations per timestep</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">physicsParams().iterations</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>n_col</p></td>
+<td><p>CCD interval (every n_col iterations)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">physicsParams().intermediateCollisionIterations</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>rho</p></td>
+<td><p>Chebyshev spectral radius estimate</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">physicsParams().acceleratorRho</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>omega_n</p></td>
+<td><p>Chebyshev acceleration weight</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">acceleratorOmega</span></code> in <code class="docutils literal notranslate"><span class="pre">runStepGPU()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>F</p></td>
+<td><p>deformation gradient (3x3 matrix)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">F[9]</span></code> in <code class="docutils literal notranslate"><span class="pre">evaluateNeoHookeanMaterialForceAndHessian</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>D_m^{-1}</p></td>
+<td><p>inverse rest-shape matrix</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pTetMeshGPU-&gt;DmInvs</span></code>, <code class="docutils literal notranslate"><span class="pre">DmInv[9]</span></code> per tet</p></td>
+</tr>
+<tr class="row-even"><td><p>A</p></td>
+<td><p>tet rest volume</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pTetMeshGPU-&gt;tetRestVolume[tetId]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>mu, lambda</p></td>
+<td><p>Lame parameters (NeoHookean)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pTetMeshGPU-&gt;miu</span></code>, <code class="docutils literal notranslate"><span class="pre">pTetMeshGPU-&gt;lmbd</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>d</p></td>
+<td><p>penetration depth (collision)</p></td>
+<td><p>computed in <code class="docutils literal notranslate"><span class="pre">accumlateCollisionForceAndHessianPerCollision_v2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>T_c</p></td>
+<td><p>3x2 tangential projection matrix (friction)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">T_3x2[6]</span></code> in <code class="docutils literal notranslate"><span class="pre">accumulateVertexFrictionGPU</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>u_c</p></td>
+<td><p>2D relative displacement (friction)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u_2x1[2]</span></code> in <code class="docutils literal notranslate"><span class="pre">accumulateVertexFrictionGPU</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>epsilon_v</p></td>
+<td><p>friction velocity threshold</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pPhysicsData-&gt;boundaryFrictionEpsV</span></code>, <code class="docutils literal notranslate"><span class="pre">frictionEpsV</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="equation-catalog">
+<h2>Equation Catalog<a class="headerlink" href="#equation-catalog" title="Link to this heading">¶</a></h2>
+<p>All equations reference the arXiv:2403.06321v4 numbering.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Eq.</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Code location</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(1)</p></td>
+<td><p>Global optimization: x^{t+1} = argmin G(x)</p></td>
+<td><p>conceptual goal; not coded directly</p></td>
+</tr>
+<tr class="row-odd"><td><p>(2)</p></td>
+<td><p>Variational energy G(x) = (1/2h^2)|x-y|_M^2 + E(x)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">computeInertiaEnergy()</span></code> + elastic sum</p></td>
+</tr>
+<tr class="row-even"><td><p>(3)</p></td>
+<td><p>Inertial target y = x^t + h<em>v^t + h^2</em>a_ext</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VBDBaseTetMesh::computeInertia()</span></code> ~line 201 in <code class="docutils literal notranslate"><span class="pre">VBD_BaseMaterial.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>(4)</p></td>
+<td><p>Local variational energy G_i(x) = (m_i/2h^2)|x_i-y_i|^2 + sum E_j</p></td>
+<td><p>conceptual; expanded in Eqs. 8-9</p></td>
+</tr>
+<tr class="row-even"><td><p>(5)</p></td>
+<td><p>Local minimization x_i &lt;- argmin G_i(x)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_allInOne_kernel_V2</span></code> ~line 803 in <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>(6)</p></td>
+<td><p>Velocity update v^{t+1} = (x^{t+1} - x^t)/h</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VBDUpdateVelocity_kernel</span></code> ~line 190 in <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu</span></code>; also <code class="docutils literal notranslate"><span class="pre">VBDBaseTetMesh::updateVelocity()</span></code> ~line 282 in <code class="docutils literal notranslate"><span class="pre">VBD_BaseMaterial.h</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>(7)</p></td>
+<td><p>Newton step: H_i * dx_i = f_i</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CuMatrix::solve3x3_psd_stable(hessian,</span> <span class="pre">forceAndHessian,</span> <span class="pre">descentDirection)</span></code> ~line 896 in <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>(8)</p></td>
+<td><p>Force: f_i = -(m_i/h^2)(x_i-y_i) - sum dE_j/dx_i</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">accumulateInertiaForceAndHessian()</span></code> + <code class="docutils literal notranslate"><span class="pre">evaluateNeoHookeanMaterialForceAndHessian()</span></code> → <code class="docutils literal notranslate"><span class="pre">force[]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>(9)</p></td>
+<td><p>Hessian: H_i = (m_i/h^2)*I + sum d^2E_j/(dx_i dx_i)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">accumulateInertiaForceAndHessian()</span></code> + material hessian → <code class="docutils literal notranslate"><span class="pre">h[]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>(10)</p></td>
+<td><p>Damped Hessian: adds k_d/h * d^2E_j/(dx_i dx_i)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dampingHydrostatic</span></code>, <code class="docutils literal notranslate"><span class="pre">dampingDeviatoric</span></code> terms ~line 2198 in <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>(11)</p></td>
+<td><p>Damped force: adds -(k_d/h * d^2E_j/(dx_i dx_i))(x_i - x_i^t)</p></td>
+<td><p>same damping block, displacement from <code class="docutils literal notranslate"><span class="pre">vPrev</span></code> ~line 2214</p></td>
+</tr>
+<tr class="row-odd"><td><p>(12)</p></td>
+<td><p>Collision energy E_c = (1/2)<em>k_c</em>d^2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">accumlateCollisionForceAndHessianPerCollision_v2</span></code> ~line 1812; penalty formulation</p></td>
+</tr>
+<tr class="row-even"><td><p>(13)</p></td>
+<td><p>Friction relative displacement delta_x_c = (x_a - x_a^t) - (x_b - x_b^t)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dx[3]</span></code> computed as <code class="docutils literal notranslate"><span class="pre">vec3Minus(getVert(iV),</span> <span class="pre">getVertPrevPos(iV),</span> <span class="pre">dx)</span></code> in <code class="docutils literal notranslate"><span class="pre">accumulateBoundaryForceAndHessianGPU</span></code> ~line 111 in <code class="docutils literal notranslate"><span class="pre">VBD_GeneralCompute.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>(14)</p></td>
+<td><p>Friction force f_{c,i} = -mu_c * lambda_{c,i} * T_c * f1(</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>(15)</p></td>
+<td><p>f1(u) smooth transition static/dynamic friction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f1_SF_over_x</span></code> branching on <code class="docutils literal notranslate"><span class="pre">uNorm</span> <span class="pre">&gt;</span> <span class="pre">epsU</span></code> ~line 22 in <code class="docutils literal notranslate"><span class="pre">VBD_GeneralCompute.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>(16)</p></td>
+<td><p>Friction Hessian approximation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f1_SF_over_x_I2</span></code> + <code class="docutils literal notranslate"><span class="pre">matMulMxN</span></code> product ~line 37 in <code class="docutils literal notranslate"><span class="pre">VBD_GeneralCompute.h</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>(17)</p></td>
+<td><p>Adaptive initialization: ã = clamp(a_ext^t /</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>(18)</p></td>
+<td><p>Chebyshev position recompute: x^{(n)} = omega_n*(x^{(n)}_GS - x^{(n-2)}) + x^{(n-2)}</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_applyAcceleration_kernel</span></code> ~line 910 in <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>(19)</p></td>
+<td><p>Chebyshev omega: omega_1=1, omega_2=2/(2-rho^2), omega_n=4/(4-rho^2*omega_{n-1})</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">getAcceleratorOmega()</span></code> ~line 3558 in <code class="docutils literal notranslate"><span class="pre">VBDPhysics.cpp</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="section-to-code-map">
+<h2>Section-to-Code Map<a class="headerlink" href="#section-to-code-map" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Paper Section</p></th>
+<th class="head"><p>Topic</p></th>
+<th class="head"><p>Primary code location</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Sec. 3.1 Global Optimization</p></td>
+<td><p>Variational energy G(x), y definition</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VBDBaseTetMesh::computeInertia()</span></code> in <code class="docutils literal notranslate"><span class="pre">VBD_BaseMaterial.h:201</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sec. 3.2 Local System Solver</p></td>
+<td><p>H_i * dx_i = f_i solve</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_allInOne_kernel_V2</span></code> in <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu:803</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Sec. 3.3 Damping</p></td>
+<td><p>Rayleigh damping via stiffness matrix</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">evaluateNeoHookeanMaterialForceAndHessian</span></code> damping block <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu:2198</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sec. 3.4 Constraints</p></td>
+<td><p>Fixed points (bilateral), box boundaries (unilateral)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">handleForceConstraints()</span></code> in <code class="docutils literal notranslate"><span class="pre">VBD_BaseMaterial.h:291</span></code>; <code class="docutils literal notranslate"><span class="pre">accumulateBoundaryForceAndHessianGPU</span></code> in <code class="docutils literal notranslate"><span class="pre">VBD_GeneralCompute.h:87</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Sec. 3.5 Collisions</p></td>
+<td><p>Quadratic collision energy, CCD/DCD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">accumulateCollisionForceAndHessian()</span></code> in <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu:1731</span></code>; <code class="docutils literal notranslate"><span class="pre">dcd()</span></code>, <code class="docutils literal notranslate"><span class="pre">ccd()</span></code> in <code class="docutils literal notranslate"><span class="pre">VBDPhysics.cpp</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sec. 3.6 Friction</p></td>
+<td><p>IPC-style friction tangential space</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">accumulateVertexFrictionGPU()</span></code> in <code class="docutils literal notranslate"><span class="pre">VBD_GeneralCompute.h:10</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Sec. 3.7 Initialization</p></td>
+<td><p>6 init options; adaptive (option d)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">forwardStep()</span></code> in <code class="docutils literal notranslate"><span class="pre">VBD_BaseMaterial.cpp:7</span></code>; <code class="docutils literal notranslate"><span class="pre">initializationType</span></code> in <code class="docutils literal notranslate"><span class="pre">ObjectParamsVBD</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sec. 3.8 Accelerated Iterations</p></td>
+<td><p>Chebyshev semi-iterative method</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">getAcceleratorOmega()</span></code> in <code class="docutils literal notranslate"><span class="pre">VBDPhysics.cpp:3558</span></code>; <code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_applyAcceleration_kernel</span></code> in <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu:910</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Sec. 3.9 Parallelization</p></td>
+<td><p>Graph coloring, auxiliary position buffer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vertexParallelGroups</span></code> in <code class="docutils literal notranslate"><span class="pre">VBDPhysics.h</span></code>; <code class="docutils literal notranslate"><span class="pre">positionsNew</span></code> / <code class="docutils literal notranslate"><span class="pre">getVertPosNew()</span></code> in <code class="docutils literal notranslate"><span class="pre">VBD_BaseMeshGPU.h:74</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sec. 4 GPU Implementation</p></td>
+<td><p>Block+thread hierarchy, shared memory reduction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_allInOne_kernel_V2</span></code> in <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu:803</span></code>; <code class="docutils literal notranslate"><span class="pre">NUM_THREADS_VERTEX_SWEEP</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Sec. 6.1 Particle Simulations</p></td>
+<td><p>Particles as 3-DoF vertices</p></td>
+<td><p>General VBD structure applies; no dedicated file</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sec. 6.2 Rigid Body Simulation</p></td>
+<td><p>6-DoF rigid body as VBD vertex</p></td>
+<td><p>Not fully implemented in Gaia VBD module (see Sec. 6.2 breakdown below)</p></td>
+</tr>
+<tr class="row-even"><td><p>Sec. 6.3 Unified Simulations</p></td>
+<td><p>Mixed rigid + deformable</p></td>
+<td><p>Not implemented in Gaia</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="main-simulation-loop-runstepgpu">
+<h2>Main Simulation Loop: <code class="docutils literal notranslate"><span class="pre">runStepGPU()</span></code><a class="headerlink" href="#main-simulation-loop-runstepgpu" title="Link to this heading">¶</a></h2>
+<p>Located in <code class="docutils literal notranslate"><span class="pre">VBDPhysics.cpp:839</span></code>. Full flow for one substep:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mf">1.</span> <span class="n">dcd</span><span class="p">()</span>                                    <span class="o">//</span> <span class="n">Initial</span> <span class="n">discrete</span> <span class="n">collision</span> <span class="n">detection</span> <span class="p">(</span><span class="n">Alg</span> <span class="mi">1</span><span class="p">,</span> <span class="n">line</span> <span class="mi">2</span><span class="p">)</span>
+<span class="mf">2.</span> <span class="n">applyInitialStep</span><span class="p">()</span> <span class="n">per</span> <span class="n">mesh</span>              <span class="o">//</span> <span class="n">computeInertia</span><span class="p">()</span> <span class="o">+</span> <span class="n">forwardStep</span><span class="p">()</span>  <span class="p">(</span><span class="n">Alg</span> <span class="mi">1</span><span class="p">,</span> <span class="n">lines</span> <span class="mi">1</span><span class="o">+</span><span class="mi">3</span><span class="p">)</span>
+<span class="mf">3.</span> <span class="n">ccd</span><span class="p">()</span>                                    <span class="o">//</span> <span class="n">Initial</span> <span class="n">continuous</span> <span class="n">collision</span> <span class="n">detection</span> <span class="p">(</span><span class="n">Alg</span> <span class="mi">1</span><span class="p">,</span> <span class="n">line</span> <span class="mi">5</span> <span class="k">for</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="mf">4.</span> <span class="n">prepareCollisionDataGPU</span><span class="p">()</span>               <span class="o">//</span> <span class="n">Build</span> <span class="n">per</span><span class="o">-</span><span class="n">vertex</span> <span class="n">collision</span> <span class="n">data</span> <span class="k">for</span> <span class="n">GPU</span>
+<span class="mf">5.</span> <span class="n">applyDeformers</span><span class="p">()</span>                         <span class="o">//</span> <span class="n">Kinematic</span> <span class="n">deformers</span> <span class="p">(</span><span class="ow">not</span> <span class="ow">in</span> <span class="n">paper</span><span class="p">)</span>
+<span class="mf">6.</span> <span class="n">syncAllToGPU</span><span class="p">()</span>                           <span class="o">//</span> <span class="n">Upload</span> <span class="n">inertia</span> <span class="n">targets</span><span class="p">,</span> <span class="n">collision</span> <span class="n">data</span>
+<span class="mf">7.</span> <span class="k">for</span> <span class="n">iIter</span> <span class="ow">in</span> <span class="mf">0.</span><span class="o">.</span><span class="n">iterations</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span>           <span class="o">//</span> <span class="n">Alg</span> <span class="mi">1</span><span class="p">,</span> <span class="n">line</span> <span class="mi">4</span><span class="p">:</span> <span class="k">for</span> <span class="n">n</span> <span class="o">=</span> <span class="mf">1.</span><span class="o">.</span><span class="n">n_max</span>
+     <span class="k">if</span> <span class="n">intermediateCollisionIterations</span><span class="p">:</span>
+       <span class="n">intermediateCollisionDetection</span><span class="p">()</span>    <span class="o">//</span> <span class="n">Alg</span> <span class="mi">1</span><span class="p">,</span> <span class="n">line</span> <span class="mi">5</span><span class="p">:</span> <span class="n">CCD</span> <span class="n">every</span> <span class="n">n_col</span> <span class="n">iters</span>
+     <span class="n">recordPrevIterPositionsAccelerator</span><span class="p">()</span>   <span class="o">//</span> <span class="n">Save</span> <span class="n">x</span><span class="o">^</span><span class="p">{(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)}</span> <span class="k">for</span> <span class="n">Chebyshev</span>
+     <span class="n">cudaGraphLaunch</span><span class="p">(</span><span class="n">VBDSolveInstance</span><span class="p">)</span>     <span class="o">//</span> <span class="n">Alg</span> <span class="mi">1</span><span class="p">,</span> <span class="n">lines</span> <span class="mi">6</span><span class="o">-</span><span class="mi">21</span><span class="p">:</span> <span class="n">color</span> <span class="n">loop</span> <span class="o">+</span> <span class="n">vertex</span> <span class="n">solve</span>
+     <span class="k">if</span> <span class="n">useAccelerator</span><span class="p">:</span>
+       <span class="n">applyAccelerationGPU</span><span class="p">(</span><span class="n">omega_n</span><span class="p">)</span>       <span class="o">//</span> <span class="n">Alg</span> <span class="mi">1</span><span class="p">,</span> <span class="n">line</span> <span class="mi">22</span><span class="p">:</span> <span class="n">Eq</span><span class="o">.</span> <span class="p">(</span><span class="mi">18</span><span class="p">)</span> <span class="n">Chebyshev</span> <span class="n">step</span>
+<span class="mf">8.</span> <span class="n">updateVelocitiesGPU</span><span class="p">()</span>                   <span class="o">//</span> <span class="n">Alg</span> <span class="mi">1</span><span class="p">,</span> <span class="n">line</span> <span class="mi">24</span><span class="p">:</span> <span class="n">v</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">x</span><span class="o">^</span><span class="n">t</span><span class="p">)</span> <span class="o">/</span> <span class="n">h</span><span class="p">,</span> <span class="n">Eq</span><span class="o">.</span> <span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="mf">9.</span> <span class="n">syncAllToCPU</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">cudaGraphLaunch</span></code> executes a pre-recorded CUDA graph that sweeps through all color groups
+sequentially, with each color group processed in parallel. Within each color group, one CUDA
+block handles one vertex (<code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_allInOne_kernel_V2</span></code>), with threads of the
+block each computing one tet’s force/Hessian contribution in shared memory, followed by
+parallel reduction.</p>
+</section>
+<hr class="docutils" />
+<section id="section-6-2-rigid-body-simulation-detailed-breakdown">
+<span id="section-62-rigid-body-simulation---detailed-breakdown"></span><h2>Section 6.2 Rigid Body Simulation - Detailed Breakdown<a class="headerlink" href="#section-6-2-rigid-body-simulation-detailed-breakdown" title="Link to this heading">¶</a></h2>
+<section id="paper-description-p-13">
+<h3>Paper Description (p. 13)<a class="headerlink" href="#paper-description-p-13" title="Link to this heading">¶</a></h3>
+<p>Section 6.2 describes how VBD can be extended to simulate rigid bodies by replacing each
+vertex with an entire rigid body. The rigid body has 6 DoF (3 translational + 3 rotational)
+rather than the 3 DoF of a deformable vertex.</p>
+<p><strong>Key equations and concepts from Sec. 6.2:</strong></p>
+<ol class="arabic">
+<li><p><strong>DoF expansion</strong>: Replace x_i in R^3 with x_i in R^6 (position + rotation), and
+H_i in R^{3x3} with H_i in R^{6x6}. This follows directly from the variational
+formulation of rigid body dynamics [Ferguson et al. 2021].</p></li>
+<li><p><strong>Force elements are external, not internal</strong>: Unlike deformable bodies where force
+elements are material forces internal to the mesh, for rigid bodies the force elements
+come exclusively from external interactions — collisions, joint constraints, gravity —
+because the body is infinitely stiff internally.</p></li>
+<li><p><strong>Variational rigid body dynamics</strong>: The local energy around rigid body i is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">G_i</span><span class="p">(</span><span class="n">x_i</span><span class="p">)</span> <span class="o">=</span> <span class="p">(</span><span class="n">m_i</span><span class="o">/</span><span class="mi">2</span><span class="n">h</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span><span class="o">||</span><span class="n">x_i</span> <span class="o">-</span> <span class="n">y_i</span><span class="o">||</span><span class="n">_M</span><span class="o">^</span><span class="mi">2</span> <span class="o">+</span> <span class="n">sum_</span><span class="p">{</span><span class="n">j</span> <span class="ow">in</span> <span class="n">F_i</span><span class="p">}</span> <span class="n">E_j</span><span class="p">(</span><span class="n">x_i</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>where y_i = x_i^t + h*v_i^t + h^2 * a_ext is the inertial target for the rigid body,
+using the variational formulation of [Ferguson et al. 2021] for rotational inertia.</p>
+</li>
+<li><p><strong>Parallelization</strong>: Pre-coloring (as used for elastic bodies) works for chains and
+structures where geometry is fixed. For disjoint bodies interacting only via collision,
+dynamic recoloring is needed each timestep.</p></li>
+<li><p><strong>Articulated bodies</strong>: Hard joint constraints can be introduced by reducing total DoF
+and replacing vertices with articulated rigid bodies having more than 6 DoF (the paper
+notes this as a direction requiring modification to the variational formulation).</p></li>
+<li><p><strong>Collision formulation</strong>: The paper’s collision formulation (penetration potential /
+penalty) corresponds to impulse-based forces on rigid bodies. Impulse-based collisions
+[Mirtich 1996] are left as future work.</p></li>
+</ol>
+</section>
+<section id="code-status-in-gaia-reference-implementation">
+<h3>Code Status in Gaia Reference Implementation<a class="headerlink" href="#code-status-in-gaia-reference-implementation" title="Link to this heading">¶</a></h3>
+<p><strong>Rigid body VBD is NOT implemented in the Gaia VBD module (<code class="docutils literal notranslate"><span class="pre">Simulator/Modules/VBD/</span></code>).</strong></p>
+<p>The Gaia codebase contains rigid body functionality only in the PBD module:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Simulator/Modules/PBD/Deformers/DeformerRigidBody.h</span></code>: A <code class="docutils literal notranslate"><span class="pre">DeformerRigid1DoF</span></code> class that
+applies rigid rotation to selected vertices of a deformable mesh (this is a kinematic
+deformer, not a physics-based rigid body solver).</p></li>
+</ul>
+<p>The VBD module (<code class="docutils literal notranslate"><span class="pre">VBDPhysics</span></code>, <code class="docutils literal notranslate"><span class="pre">VBDTetMeshNeoHookean</span></code>, etc.) operates exclusively on
+tetrahedral meshes with 3-DoF vertices. There is no 6-DoF rigid body state representation,
+no rigid body inertia tensor computation, and no rotational Hessian block.</p>
+</section>
+<section id="what-section-6-2-would-require-if-implemented">
+<span id="what-section-62-would-require-if-implemented"></span><h3>What Section 6.2 Would Require (if Implemented)<a class="headerlink" href="#what-section-6-2-would-require-if-implemented" title="Link to this heading">¶</a></h3>
+<p>To implement Sec. 6.2 in the Gaia VBD style, one would need:</p>
+<ol class="arabic simple">
+<li><p><strong>New data structure</strong> analogous to <code class="docutils literal notranslate"><span class="pre">VBDBaseTetMesh</span></code> but with 6-DoF state:</p>
+<ul class="simple">
+<li><p>Translation: <code class="docutils literal notranslate"><span class="pre">Vec3</span> <span class="pre">position</span></code></p></li>
+<li><p>Rotation: <code class="docutils literal notranslate"><span class="pre">Quat</span> <span class="pre">rotation</span></code> or <code class="docutils literal notranslate"><span class="pre">Vec3</span> <span class="pre">rotationVector</span></code></p></li>
+<li><p>Inertia tensor: <code class="docutils literal notranslate"><span class="pre">Mat3</span> <span class="pre">I_body</span></code> (constant in body frame)</p></li>
+<li><p>Velocity: <code class="docutils literal notranslate"><span class="pre">Vec3</span> <span class="pre">linear_vel</span></code>, <code class="docutils literal notranslate"><span class="pre">Vec3</span> <span class="pre">angular_vel</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Inertial target</strong> (Eq. 3 generalized):</p>
+<ul class="simple">
+<li><p>Translational: <code class="docutils literal notranslate"><span class="pre">y_trans</span> <span class="pre">=</span> <span class="pre">x^t</span> <span class="pre">+</span> <span class="pre">h*v^t</span> <span class="pre">+</span> <span class="pre">h^2</span> <span class="pre">*</span> <span class="pre">g</span></code></p></li>
+<li><p>Rotational: per [Ferguson et al. 2021] variational formulation</p></li>
+</ul>
+</li>
+<li><p><strong>6x6 Hessian</strong> for the local solve (Eq. 7 generalized to R^6):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">H_i</span> <span class="pre">in</span> <span class="pre">R^{6x6}</span></code> accumulating inertia + collision + joint Hessians</p></li>
+<li><p>Solve: <code class="docutils literal notranslate"><span class="pre">H_i</span> <span class="pre">*</span> <span class="pre">dx_i</span> <span class="pre">=</span> <span class="pre">f_i</span></code> where both dx_i and f_i are 6-vectors</p></li>
+</ul>
+</li>
+<li><p><strong>Force/Hessian from external interactions</strong> (collisions, gravity):</p>
+<ul class="simple">
+<li><p>Collision contact wrench (force + torque) computed at contact point</p></li>
+<li><p>Joint constraint forces/torques</p></li>
+</ul>
+</li>
+<li><p><strong>Position update via exponential map</strong> for the rotational component to avoid
+singularities (following [Ferguson et al. 2021]).</p></li>
+<li><p><strong>Coloring</strong>: For scene of rigid bodies (e.g., chain links), static pre-coloring;
+for general collision scenes, dynamic recoloring per timestep.</p></li>
+</ol>
+</section>
+<section id="paper-figures-illustrating-rigid-body-vbd">
+<h3>Paper Figures Illustrating Rigid Body VBD<a class="headerlink" href="#paper-figures-illustrating-rigid-body-vbd" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Fig. 22</strong>: 5 rigid bodies forming a chain through collisions, simulated using the
+VBD formulation for rigid body dynamics.</p></li>
+<li><p><strong>Fig. 23</strong>: 60 rigid bodies dropped into a Utah teapot, showcasing collisions and
+frictional contact, with one body staying on the spout due to friction.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="gpu-implementation-details-sec-4">
+<h2>GPU Implementation Details (Sec. 4)<a class="headerlink" href="#gpu-implementation-details-sec-4" title="Link to this heading">¶</a></h2>
+<p>The GPU kernel <code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_allInOne_kernel_V2</span></code> in
+<code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu:803</span></code> implements Algorithm 1 lines 7-21:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Launch configuration: veretxParallelGroupSize blocks × NUM_THREADS_VERTEX_SWEEP threads
+
+Per block (one vertex):
+  Shared memory: forceAndHessianAll[NUM_THREADS_VERTEX_SWEEP * 12]
+    Each slot: float[3] force + float[9] hessian = 12 floats per tet
+
+  Phase 1 (parallel): each thread i computes force+hessian for neighbor tet i
+    calls evaluateNeoHookeanMaterialForceAndHessian()
+
+  Phase 2 (reduction): parallel tree-reduce forceAndHessianAll
+    for j = NUM_THREADS/2..1: forceAndHessianAll[tid] += ...[tid+j]
+
+  Phase 3 (thread 0 only):
+    accumulateInertiaForceAndHessian()      // adds inertia term (Eq. 8-9)
+    accumulateCollisionForceAndHessian()    // adds collision term (Eq. 12)
+    accumulateBoundaryForceAndHessianGPU()  // world boundary constraint
+    solve3x3_psd_stable(H, f, dx)          // Eq. (7)
+    vPosNew = x_i + stepSize * dx          // write to auxiliary buffer
+</pre></div>
+</div>
+<p>After all colors, <code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_updateVertexPosition_kernel</span></code> copies
+<code class="docutils literal notranslate"><span class="pre">positionsNew</span></code> back to <code class="docutils literal notranslate"><span class="pre">vertPos</span></code> (line 18-20 of Alg. 1).</p>
+<p>The two-buffer scheme (<code class="docutils literal notranslate"><span class="pre">vertPos</span></code> + <code class="docutils literal notranslate"><span class="pre">positionsNew</span></code>) is the implementation of the
+“auxiliary vertex position buffer” described in Sec. 3.9: it prevents race conditions
+when multiple vertices of the same color in different mesh-blocks access shared
+neighbors.</p>
+</section>
+<hr class="docutils" />
+<section id="neohookean-material-gaia-s-elastic-model">
+<span id="neohookean-material-gaias-elastic-model"></span><h2>NeoHookean Material (Gaia’s elastic model)<a class="headerlink" href="#neohookean-material-gaia-s-elastic-model" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">evaluateNeoHookeanMaterialForceAndHessian()</span></code> at <code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu:2035</span></code>
+implements the Smith et al. 2018 stable NeoHookean:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">E</span> <span class="o">=</span> <span class="n">A</span> <span class="o">*</span> <span class="p">(</span><span class="n">mu</span> <span class="o">*</span> <span class="n">Phi_D</span> <span class="o">+</span> <span class="k">lambda</span> <span class="o">*</span> <span class="n">Phi_H</span><span class="p">)</span>  <span class="n">where</span>
+  <span class="n">Phi_D</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="o">||</span><span class="n">F</span><span class="o">||</span><span class="n">_F</span><span class="o">^</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">3</span><span class="p">)</span>           <span class="n">deviatoric</span> <span class="n">term</span>
+  <span class="n">Phi_H</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">det</span><span class="p">(</span><span class="n">F</span><span class="p">)</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span>            <span class="n">hydrostatic</span> <span class="n">term</span>
+  <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">mu</span><span class="o">/</span><span class="k">lambda</span>                        <span class="n">rest</span> <span class="n">shape</span> <span class="n">offset</span>
+  <span class="n">F</span> <span class="o">=</span> <span class="n">Ds</span> <span class="o">*</span> <span class="n">DmInv</span>                           <span class="n">deformation</span> <span class="n">gradient</span>
+</pre></div>
+</div>
+<p>The gradient <code class="docutils literal notranslate"><span class="pre">dE/dF</span></code> and Hessian <code class="docutils literal notranslate"><span class="pre">d^2E/dF^2</span></code> are computed analytically; then
+<code class="docutils literal notranslate"><span class="pre">assembleVertexVForceAndHessian()</span></code> applies the chain rule via the per-vertex
+DmInv row vectors <code class="docutils literal notranslate"><span class="pre">m1,</span> <span class="pre">m2,</span> <span class="pre">m3</span></code> to obtain the 3-vector force and 3x3 Hessian
+for vertex <code class="docutils literal notranslate"><span class="pre">vOrderInTet</span></code> of the tet.</p>
+</section>
+<hr class="docutils" />
+<section id="initialization-options-sec-3-7">
+<span id="initialization-options-sec-37"></span><h2>Initialization Options (Sec. 3.7)<a class="headerlink" href="#initialization-options-sec-3-7" title="Link to this heading">¶</a></h2>
+<p>In <code class="docutils literal notranslate"><span class="pre">VBD_BaseMaterial.cpp::forwardStep()</span></code> / <code class="docutils literal notranslate"><span class="pre">initializationType</span></code>:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Code value</p></th>
+<th class="head"><p>Paper option</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>(c) Inertia &amp; acceleration</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x^t</span> <span class="pre">+</span> <span class="pre">h*v^t</span> <span class="pre">+</span> <span class="pre">h^2*a_ext</span> <span class="pre">=</span> <span class="pre">y</span></code> (full inertia target)</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>(a) Previous position</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x^t</span></code> (no movement)</p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>(b) Inertia</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x^t</span> <span class="pre">+</span> <span class="pre">h*v^{t-1}</span></code> (velocity from prev frame)</p></td>
+</tr>
+<tr class="row-odd"><td><p>3</p></td>
+<td><p>half inertia</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">0.5*x^t</span> <span class="pre">+</span> <span class="pre">0.5*y</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>4</p></td>
+<td><p>partial gravity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x^t</span> <span class="pre">+</span> <span class="pre">h*v^{t-1}</span> <span class="pre">+</span> <span class="pre">h^2*ratio_g*g</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p>Symplectic Euler</p></td>
+<td><p>explicit Euler step with current forces</p></td>
+</tr>
+<tr class="row-even"><td><p>6</p></td>
+<td><p>(d) Adaptive</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">x^t</span> <span class="pre">+</span> <span class="pre">h*v^{t-1}</span> <span class="pre">+</span> <span class="pre">h^2*ã*g</span></code> where <code class="docutils literal notranslate"><span class="pre">ã</span></code> estimated per vertex (Eq. 17)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Option 6 (adaptive) is the paper’s recommended initialization. It computes <code class="docutils literal notranslate"><span class="pre">ã</span></code> per
+vertex based on similarity between current acceleration and gravity direction:</p>
+<ul class="simple">
+<li><p>If vertex is in approximate free-fall: <code class="docutils literal notranslate"><span class="pre">ã</span> <span class="pre">≈</span> <span class="pre">1</span></code>, full gravity applied</p></li>
+<li><p>If vertex is at rest-in-contact: <code class="docutils literal notranslate"><span class="pre">ã</span> <span class="pre">≈</span> <span class="pre">0</span></code>, previous position preserved</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="chebyshev-accelerator-sec-3-8">
+<span id="chebyshev-accelerator-sec-38"></span><h2>Chebyshev Accelerator (Sec. 3.8)<a class="headerlink" href="#chebyshev-accelerator-sec-3-8" title="Link to this heading">¶</a></h2>
+<p>Implemented across:</p>
+<ol class="arabic">
+<li><p><strong>Omega computation</strong>: <code class="docutils literal notranslate"><span class="pre">VBDPhysics::getAcceleratorOmega()</span></code> at <code class="docutils literal notranslate"><span class="pre">VBDPhysics.cpp:3558</span></code></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">omega_1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="n">omega_2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">rho</span><span class="o">^</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">omega_n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">rho</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">omega_</span><span class="p">{</span><span class="n">n</span><span class="mi">-1</span><span class="p">})</span><span class="w">   </span><span class="c1">// Eq. (19)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Position recompute</strong>: <code class="docutils literal notranslate"><span class="pre">VBDSolveParallelGroup_applyAcceleration_kernel</span></code> at
+<code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu:910</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="o">^</span><span class="p">{(</span><span class="n">n</span><span class="p">)}</span> <span class="o">=</span> <span class="n">omega_n</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="p">{(</span><span class="n">n</span><span class="p">)}</span><span class="n">_GS</span> <span class="o">-</span> <span class="n">x</span><span class="o">^</span><span class="p">{(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">)})</span> <span class="o">+</span> <span class="n">x</span><span class="o">^</span><span class="p">{(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">)}</span>   <span class="o">//</span> <span class="n">Eq</span><span class="o">.</span> <span class="p">(</span><span class="mi">18</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">positionsPrevPrevIter</span></code> stores x^{(n-2)} and <code class="docutils literal notranslate"><span class="pre">positionsPrevIter</span></code> stores x^{(n-1)}.</p>
+</li>
+<li><p><strong>Collision skip</strong>: vertices with <code class="docutils literal notranslate"><span class="pre">activeCollisionMask[i]</span> <span class="pre">=</span> <span class="pre">true</span></code> skip the Chebyshev
+step (paper Sec. 3.8: “skipping the accelerations for actively colliding vertices”).</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="key-implementation-notes">
+<h2>Key Implementation Notes<a class="headerlink" href="#key-implementation-notes" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">positionsNew</span></code> / auxiliary buffer</strong>: The macro <code class="docutils literal notranslate"><span class="pre">GPU_JACOBI_DX</span></code> in <code class="docutils literal notranslate"><span class="pre">VBD_BaseMeshGPU.h</span></code>
+controls whether the two-buffer scheme is used. When enabled, each vertex’s update is
+written to <code class="docutils literal notranslate"><span class="pre">positionsNew</span></code> and then atomically committed after all vertices in the color
+group finish. This is the mechanism described in Sec. 3.9 for handling dynamically
+generated force elements without race conditions.</p></li>
+<li><p><strong>Hessian layout</strong>: Force is stored as <code class="docutils literal notranslate"><span class="pre">h[0..2]</span></code> (3 floats) and Hessian diagonal
+entries as <code class="docutils literal notranslate"><span class="pre">h[3..11]</span></code> (9 floats = 3x3 matrix, column-major) within the <code class="docutils literal notranslate"><span class="pre">forceAndHessian[12]</span></code>
+array per tet in shared memory.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">stepSize</span></code> vs. <code class="docutils literal notranslate"><span class="pre">stepSizeGD</span></code></strong>: When <code class="docutils literal notranslate"><span class="pre">solve3x3_psd_stable</span></code> succeeds (Hessian
+well-conditioned), <code class="docutils literal notranslate"><span class="pre">stepSize</span> <span class="pre">=</span> <span class="pre">1.0</span></code> (full Newton step). When it fails (near-rank-deficient),
+falls back to <code class="docutils literal notranslate"><span class="pre">stepSizeGD</span> <span class="pre">&lt;</span> <span class="pre">1</span></code> (gradient-descent-like step).</p></li>
+<li><p><strong>Rank-deficiency handling</strong>: Paper Sec. 3.2 describes the <code class="docutils literal notranslate"><span class="pre">|det(H_i)|</span> <span class="pre">&lt;=</span> <span class="pre">epsilon</span></code> check.
+In code: <code class="docutils literal notranslate"><span class="pre">CuMatrix::solve3x3_psd_stable()</span></code> returns <code class="docutils literal notranslate"><span class="pre">false</span></code> when Hessian is singular,
+triggering the fallback step size.</p></li>
+<li><p><strong>Damping sign convention</strong>: The damping force in Eq. (11) is
+<code class="docutils literal notranslate"><span class="pre">-(k_d/h</span> <span class="pre">*</span> <span class="pre">d^2E_j/dx_i^2)(x_i</span> <span class="pre">-</span> <span class="pre">x_i^t)</span></code>. In code (<code class="docutils literal notranslate"><span class="pre">VBDPhysicsCompute.cu:2217</span></code>), the
+displacement is computed as <code class="docutils literal notranslate"><span class="pre">vec3Minus(vPrev,</span> <span class="pre">v,</span> <span class="pre">displacement)</span></code> = <code class="docutils literal notranslate"><span class="pre">x_i^t</span> <span class="pre">-</span> <span class="pre">x_i</span></code>, so
+<code class="docutils literal notranslate"><span class="pre">dampingForce</span> <span class="pre">=</span> <span class="pre">dampingH</span> <span class="pre">*</span> <span class="pre">displacement</span></code> produces the correct sign (positive force
+toward previous position).</p></li>
+<li><p><strong>Thread-level vs. block-level parallelism</strong>: The kernel uses one block per vertex
+(block-level) with <code class="docutils literal notranslate"><span class="pre">NUM_THREADS_VERTEX_SWEEP</span></code> threads per block (thread-level). This
+matches Algorithm 1 lines 7-8: outer parallel loop at block level, inner thread-level
+loop over force elements.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="what-is-not-implemented-in-gaia">
+<h2>What Is NOT Implemented in Gaia<a class="headerlink" href="#what-is-not-implemented-in-gaia" title="Link to this heading">¶</a></h2>
+<p>The following paper sections have no corresponding implementation in the Gaia VBD module:</p>
+<ol class="arabic simple">
+<li><p><strong>Sec. 6.2 Rigid Body VBD</strong>: No 6-DoF rigid body state, no rotational inertia tensor,
+no 6x6 local solve. The PBD module has a kinematic rigid deformer but not a physics
+rigid body.</p></li>
+<li><p><strong>Sec. 6.3 Unified Simulations</strong>: No joint simulation of mixed rigid + deformable
+objects using a single VBD integrator.</p></li>
+<li><p><strong>Hard bilateral constraints (Sec. 3.4 subspace)</strong>: The subspace-based bilateral
+constraint (constrained vertex in an L-dimensional affine subspace, solving an LxL
+system) is not implemented; only simple fixed-point constraints are present.</p></li>
+<li><p><strong>Local line search (Sec. 3.2)</strong>: Commented out (<code class="docutils literal notranslate"><span class="pre">#define</span> <span class="pre">APPLY_LOCAL_LINE_SEARCH</span></code>
+is disabled in <code class="docutils literal notranslate"><span class="pre">VBDPhysics.cpp:25</span></code>). The <code class="docutils literal notranslate"><span class="pre">backTracingLineSearchVBD()</span></code> method exists
+in <code class="docutils literal notranslate"><span class="pre">VBD_NeoHookean.h:115</span></code> but is not called in the main loop.</p></li>
+<li><p><strong>Edge-edge collision</strong> (Sec. 3.5 Fig. 4a): <code class="docutils literal notranslate"><span class="pre">CollisionRelationGPU.collisionType</span></code>
+supports a flag for EE vs VF, but the EE-specific contact handling path is not
+separately implemented in the GPU kernel; both go through the same VF logic using
+<code class="docutils literal notranslate"><span class="pre">accumlateCollisionForceAndHessianPerCollision_v2</span></code>.</p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="OGC.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Offset Geometric Contact (OGC)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="AVBD.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Augmented Vertex Block Descent</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Vertex Block Descent (VBD)</a><ul>
+<li><a class="reference internal" href="#core-contribution">Core Contribution</a></li>
+<li><a class="reference internal" href="#algorithm-inventory">Algorithm Inventory</a><ul>
+<li><a class="reference internal" href="#algorithm-1-vbd-simulation-for-one-time-step-paper-p-10">Algorithm 1: VBD simulation for one time step (paper p. 10)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#notation-map">Notation Map</a></li>
+<li><a class="reference internal" href="#equation-catalog">Equation Catalog</a></li>
+<li><a class="reference internal" href="#section-to-code-map">Section-to-Code Map</a></li>
+<li><a class="reference internal" href="#main-simulation-loop-runstepgpu">Main Simulation Loop: <code class="docutils literal notranslate"><span class="pre">runStepGPU()</span></code></a></li>
+<li><a class="reference internal" href="#section-6-2-rigid-body-simulation-detailed-breakdown">Section 6.2 Rigid Body Simulation - Detailed Breakdown</a><ul>
+<li><a class="reference internal" href="#paper-description-p-13">Paper Description (p. 13)</a></li>
+<li><a class="reference internal" href="#code-status-in-gaia-reference-implementation">Code Status in Gaia Reference Implementation</a></li>
+<li><a class="reference internal" href="#what-section-6-2-would-require-if-implemented">What Section 6.2 Would Require (if Implemented)</a></li>
+<li><a class="reference internal" href="#paper-figures-illustrating-rigid-body-vbd">Paper Figures Illustrating Rigid Body VBD</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#gpu-implementation-details-sec-4">GPU Implementation Details (Sec. 4)</a></li>
+<li><a class="reference internal" href="#neohookean-material-gaia-s-elastic-model">NeoHookean Material (Gaia’s elastic model)</a></li>
+<li><a class="reference internal" href="#initialization-options-sec-3-7">Initialization Options (Sec. 3.7)</a></li>
+<li><a class="reference internal" href="#chebyshev-accelerator-sec-3-8">Chebyshev Accelerator (Sec. 3.8)</a></li>
+<li><a class="reference internal" href="#key-implementation-notes">Key Implementation Notes</a></li>
+<li><a class="reference internal" href="#what-is-not-implemented-in-gaia">What Is NOT Implemented in Gaia</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

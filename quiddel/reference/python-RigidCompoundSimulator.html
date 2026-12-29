@@ -1,0 +1,1598 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Python: RigidSDFSimulator" href="python-RigidSDFSimulator.html"><link rel="prev" title="Python: RigidBoxSimulator" href="python-RigidBoxSimulator.html">
+        <link rel="canonical" href="https://kennychufk.github.io/quiddel/reference/python-RigidCompoundSimulator.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Python: RigidCompoundSimulator - Quiddel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/quiddel.css?v=0a2a5a8f" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Quiddel</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Quiddel</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">Start</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/rl-environments.html">Build a batched RL environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/joints-and-drives.html">Joints and drives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/deformable-scenes.html">Cloth, ropes and soft bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/path-planning.html">Plan and execute a robot path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/viewing.html">View and share a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/env-snapshots.html">Save and load envs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/tuning.html">Tune and debug a scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/use-from-cpp.html">Use quiddel from C++</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../concepts/index.html">Concepts</a><input aria-label="Toggle navigation of Concepts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/contacts.html">Contacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/deformables.html">Deformables</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidBoxSimulator.html">C++: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidCompoundSimulator.html">C++: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidSDFSimulator.html">C++: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-Simulator.html">C++: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidBoxSimulator.html">Python: RigidBoxSimulator</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Python: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidSDFSimulator.html">Python: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-Simulator.html">Python: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-env-state.html">Python: env snapshots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-io.html">Python: mesh files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-planning.html">Python: path planning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-utils.html">Python: scene helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-vis.html">Python: viewer and recorder</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../internals/index.html">Internals</a><input aria-label="Toggle navigation of Internals" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../internals/narrow-phase.html">Narrow phase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/joint-rows.html">Joint rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/multi-env.html">Multi-env layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/articulation-solve.html">Joint residual and articulation solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/deformable-solver.html">Deformable solver</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../decisions/index.html">Decisions</a><input aria-label="Toggle navigation of Decisions" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0001-thread-per-pair.html">1. GJK and EPA use one thread per pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0002-hinge-lock.html">2. The hinge lock compares axes, not rotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0003-all-pairs-broad-phase.html">3. The compound broad phase tests all pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0004-no-general-n-body-row.html">4. No general n-body constraint row</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0005-hinge-angle-cache.html">5. Hinge angles are recomputed, not cached</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0006-maximal-coordinates.html">6. Robots use maximal coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0007-ogc-contact-filters.html">7. Cloth contacts use simple filters</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../literature/index.html">Literature</a><input aria-label="Toggle navigation of Literature" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../literature/AVBD.html">Augmented Vertex Block Descent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/VBD.html">Vertex Block Descent (VBD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/OGC.html">Offset Geometric Contact (OGC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/ERLEBEN_2018.html">A Methodology for Assessing Mesh-Based Contact Point Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/IPC.html">Incremental Potential Contact (IPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/GIPC.html">GPU Incremental Potential Contact (GIPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/RIGID_IPC.html">Intersection-free Rigid Body Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/paper_summaries.html">Physics Simulation Papers Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../agents.html">Quiddel for coding agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Writing documentation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="python-rigidcompoundsimulator">
+<h1>Python: RigidCompoundSimulator<a class="headerlink" href="#python-rigidcompoundsimulator" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.</span></span><span class="sig-name descname"><span class="pre">RigidCompoundSimulator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.RigidCompoundSimulator" title="Link to this definition">¶</a></dt>
+<dd><p>Many copies (“envs”) of a scene of rigid bodies, stepped together on the GPU. Built for
+reinforcement learning.</p>
+<p>Each body is a list of convex pieces, such as the output of CoACD. Joints, drives, limits,
+cables and contacts are rows of one AVBD solver.</p>
+<p>Add bodies and joints, call finalize(), then step(). E is the number of envs, B, J and S
+the bodies, joints and springs per env. Units are SI, angles radians, quaternions xyzw.
+Tensors are zero-copy CUDA views unless noted. A write to a writable one takes effect at
+the next step().</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.add_body">
+<span class="sig-name descname"><span class="pre">add_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piece_vertices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">piece_triangles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">friction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_lin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_ang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pinned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">com</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.add_body" title="Link to this definition">¶</a></dt>
+<dd><p>Add a compound convex body. Returns body index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>piece_vertices</strong> – list of [V_k*3] flat vertex arrays (one per convex piece)</p></li>
+<li><p><strong>piece_triangles</strong> – list of [T_k*3] flat triangle arrays (one per convex piece),
+counter-clockwise seen from outside (finalize() raises otherwise)</p></li>
+<li><p><strong>density</strong> – Material density (0 = pinned)</p></li>
+<li><p><strong>friction</strong> – Friction coefficient</p></li>
+<li><p><strong>position</strong> – [x,y,z] initial center position (in input frame)</p></li>
+<li><p><strong>rotation</strong> – [qx,qy,qz,qw] initial rotation quaternion</p></li>
+<li><p><strong>velocity_lin</strong> – [vx,vy,vz] initial linear velocity</p></li>
+<li><p><strong>velocity_ang</strong> – [wx,wy,wz] initial angular velocity</p></li>
+<li><p><strong>pinned</strong> – If True, body is kinematic</p></li>
+<li><p><strong>com</strong> – optional [x,y,z] COM override (input frame). Seats the
+body origin there instead of the pieces’ volume centroid
+(MJCF &lt;inertial&gt; ingest); the mesh stays where the input
+placed it. Pair with set_mass_properties.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.add_box">
+<span class="sig-name descname"><span class="pre">add_box</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">friction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_lin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity_ang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pinned</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.add_box" title="Link to this definition">¶</a></dt>
+<dd><p>Add a box and return its index. <cite>size</cite> holds the full edge lengths [m]; the rest is as
+in add_body.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.add_gear_constraint">
+<span class="sig-name descname"><span class="pre">add_gear_constraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">master_joint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">follower_joint</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ratio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.add_gear_constraint" title="Link to this definition">¶</a></dt>
+<dd><p>Couple two revolute joints with a hard angle constraint
+theta_follower = ratio * theta_master + offset (a bilateral AVBD
+row; see docs/internals/joint-rows.md). Torque transmits through the
+row (tau_master = ratio * lambda, tau_follower = -lambda), so
+blocking the follower stalls the master. Joint ids are global
+indices in add order; both joints must already exist and be
+revolute. The row deactivates while either joint is fractured.
+beta: per-row penalty-ramp override (&lt;= 0 = the solver’s
+beta_ang); slow it (e.g. 1e4) when the row co-converges with a
+hard joint-limit stop on very light links. Call before
+finalize().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.add_joint">
+<span class="sig-name descname"><span class="pre">add_joint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness_lin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0000000150474662e+30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness_ang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fracture_force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0000000150474662e+30</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.add_joint" title="Link to this definition">¶</a></dt>
+<dd><p>Add a ball joint, or a weld with stiffness_ang &gt; 0.</p>
+<p>Jointed bodies do not collide with each other until their joint breaks.
+A weld drives the relative rotation to identity: stage both bodies with equal
+rotations.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>body_a</strong> – Body indices (-1 = the world)</p></li>
+<li><p><strong>body_b</strong> – Body indices (-1 = the world)</p></li>
+<li><p><strong>anchor_a</strong> – [x, y, z] in the body’s frame</p></li>
+<li><p><strong>anchor_b</strong> – [x, y, z] in the body’s frame</p></li>
+<li><p><strong>stiffness_lin</strong> – Above 1e20 the anchors are held together by a hard row; below, by a
+spring of this stiffness [N/m]</p></li>
+<li><p><strong>stiffness_ang</strong> – The same for the relative rotation. 0 leaves it free</p></li>
+<li><p><strong>fracture_force</strong> – Force [N] above which the joint breaks</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.add_revolute_joint">
+<span class="sig-name descname"><span class="pre">add_revolute_joint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness_lin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0000000150474662e+30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness_ang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0000000150474662e+30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fracture_force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0000000150474662e+30</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.add_revolute_joint" title="Link to this definition">¶</a></dt>
+<dd><p>Add a revolute (hinge) joint: anchors coincident + the two angular DOF perpendicular to the axis locked; rotation about the axis is free unless a drive (joint_drive_*) or limit (joint_limit_*) acts on it. axis_a/axis_b are body-local directions (world-frame for a -1 world anchor); omit axis_b to derive it from the staged pose. The hinge zero (theta = 0) is the configuration staged at call time.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.add_spring">
+<span class="sig-name descname"><span class="pre">add_spring</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rest_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">-1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.add_spring" title="Link to this definition">¶</a></dt>
+<dd><p>Add a spring between two bodies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>body_a</strong> – Body indices (-1 = the world)</p></li>
+<li><p><strong>body_b</strong> – Body indices (-1 = the world)</p></li>
+<li><p><strong>anchor_a</strong> – [x, y, z] in the body’s frame</p></li>
+<li><p><strong>anchor_b</strong> – [x, y, z] in the body’s frame</p></li>
+<li><p><strong>stiffness</strong> – [N/m]</p></li>
+<li><p><strong>rest_length</strong> – [m]; negative uses the staged distance</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.add_transmission">
+<span class="sig-name descname"><span class="pre">add_transmission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">joints</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coeffs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coeffs2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">damping</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_lo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">inf</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.add_transmission" title="Link to this definition">¶</a></dt>
+<dd><p>Add a transmission (tendon) row over 1-4 revolute joints
+(docs/internals/joint-rows.md): s = offset + sum_k (c_k theta_k +
+c2_k theta_k^2) and F = clip(K (y_ref - s) - damping * ds/dt,
+force_lo, force_max), applied as the torque F * ds/dtheta_k on
+joint k. force_lo = 0 is a pull-only cable (slack while
+s &gt; y_ref); force_lo = -force_max a bilateral row. y_ref starts
+at 0; write transmission_target each step. Every parameter is per
+env through the transmission_* views. Returns the row id. Call
+before finalize().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Remove every body and constraint and free the GPU memory.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.clear_drag">
+<span class="sig-name descname"><span class="pre">clear_drag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.clear_drag" title="Link to this definition">¶</a></dt>
+<dd><p>End the pull of set_drag().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.compute_pair_distances">
+<span class="sig-name descname"><span class="pre">compute_pair_distances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">torch.Tensor</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.compute_pair_distances" title="Link to this definition">¶</a></dt>
+<dd><p>Smallest distance [m] between the hulls of each pair of <code class="docutils literal notranslate"><span class="pre">set_distance_pairs()</span></code> at the current
+poses, <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">P]</span></code>; 0 when they touch or overlap (zero-copy). Works without a step.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.disable_profuse_save">
+<span class="sig-name descname"><span class="pre">disable_profuse_save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.disable_profuse_save" title="Link to this definition">¶</a></dt>
+<dd><p>Stop the dumps of enable_profuse_save().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.enable_joint_friction">
+<span class="sig-name descname"><span class="pre">enable_joint_friction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.enable_joint_friction" title="Link to this definition">¶</a></dt>
+<dd><p>Turn on Coulomb joint friction: allocates the joint_friction_* views (zeros = off). |tau_f| &lt;= tc + mu*load, load = sum over the transmission rows through the joint of |F ds/dtheta| (last step). A stick row on the step’s angle change with a warm, clamped multiplier. Off by default, at no cost.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.enable_joint_geometry_per_env">
+<span class="sig-name descname"><span class="pre">enable_joint_geometry_per_env</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.enable_joint_geometry_per_env" title="Link to this definition">¶</a></dt>
+<dd><p>Give every env its own revolute hinge geometry (anchors, axes, angle references), each a copy of the built one; set_joint_geometry writes it at reset. Before or after finalize. Scenes that never call it are bit-identical.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.enable_profuse_save">
+<span class="sig-name descname"><span class="pre">enable_profuse_save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.enable_profuse_save" title="Link to this definition">¶</a></dt>
+<dd><p>Dump the solver state at every stage of each step to <cite>output_dir</cite>, for
+scripts/compare_states.py. Slow. Call after finalize().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.finalize">
+<span class="sig-name descname"><span class="pre">finalize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.finalize" title="Link to this definition">¶</a></dt>
+<dd><p>Build the scene on the GPU for all envs. Call it once, after the last <code class="docutils literal notranslate"><span class="pre">add_*</span></code> call.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.get_contact_data">
+<span class="sig-name descname"><span class="pre">get_contact_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.get_contact_data" title="Link to this definition">¶</a></dt>
+<dd><p>Contacts of the last step in all envs as CPU tensors.</p>
+<p>Returns (body_a [C], body_b [C], anchor_a [C, 3], anchor_b [C, 3], normal [C, 3]).
+Body indices are global (e * B + b), anchors in the body’s frame, and the normal
+points from b to a in the world frame.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.get_contact_data_full">
+<span class="sig-name descname"><span class="pre">get_contact_data_full</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.get_contact_data_full" title="Link to this definition">¶</a></dt>
+<dd><p>get_contact_data() followed by the solver state of each contact: tangent1 [C, 3],
+tangent2 [C, 3], lambda [C, 3], penalty [C, 3] and C0 [C, 3] in the order (normal,
+tangent1, tangent2), stick [C], feature_key [C], friction [C].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.ignore_collision">
+<span class="sig-name descname"><span class="pre">ignore_collision</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.ignore_collision" title="Link to this definition">¶</a></dt>
+<dd><p>Turn off contacts between two bodies.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.load_state">
+<span class="sig-name descname"><span class="pre">load_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.load_state" title="Link to this definition">¶</a></dt>
+<dd><p>Put row i of a save_state() snapshot into env env_ids[i] (distinct ids or an [E] bool mask; None = all envs). The env goes on exactly as the saved one did, whichever env or simulator of the same scene it came from; the other envs are untouched. Do not call reset_envs for it: that would clear the history again.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.pick">
+<span class="sig-name descname"><span class="pre">pick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.pick" title="Link to this definition">¶</a></dt>
+<dd><p>First dynamic body of env 0 hit by a ray, and the hit point in its frame. The index is
+-1 on a miss.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.query_clearance">
+<span class="sig-name descname"><span class="pre">query_clearance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">torch.Tensor</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.query_clearance" title="Link to this definition">¶</a></dt>
+<dd><p>Smallest distance [m] between any two bodies of each env at the current poses, <code class="docutils literal notranslate"><span class="pre">[E]</span></code>
+(zero-copy): 0 when they touch, at most <code class="docutils literal notranslate"><span class="pre">max_dist</span></code>. -1 = too many pairs were close to check them
+all: treat it as a collision.</p>
+<p>Jointed and ignored pairs do not count, nor do pairs of two pinned bodies. It does not change the
+simulation. <code class="docutils literal notranslate"><span class="pre">body_pair_clearance</span></code> has the result per pair.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.reset_envs">
+<span class="sig-name descname"><span class="pre">reset_envs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.reset_envs" title="Link to this definition">¶</a></dt>
+<dd><p>Clear the history of the masked envs: velocities and multipliers become 0, contacts start cold, and broken joints are whole again. Write the new poses into translations/rotations first; reset_envs does not change them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mask</strong> – [E] int32 CUDA tensor, 1 = reset. For a bool tensor, pass
+done.int(). The call returns before the GPU has read the mask,
+so keep the tensor alive.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.save_state">
+<span class="sig-name descname"><span class="pre">save_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.Tensor</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.save_state" title="Link to this definition">¶</a></dt>
+<dd><p>Snapshot of the given envs (1-D int ids or an [E] bool mask; None = all): a dict of tensors with one row per env, which own their memory. Holds everything the next step depends on (poses, velocities, joint / gear / transmission duals, contact warm start, per-env parameters and actions). quiddel.env_state selects, joins and moves snapshots. See docs/guides/env-snapshots.md.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_alpha">
+<span class="sig-name descname"><span class="pre">set_alpha</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_alpha" title="Link to this definition">¶</a></dt>
+<dd><p>Stabilization alpha (AVBD Eq. 18): the share of a row’s error at the start of the
+step that is left in place (default 0.99). Smaller corrects overlaps faster, and
+less gently.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_articulation_solve">
+<span class="sig-name descname"><span class="pre">set_articulation_solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_articulation_solve" title="Link to this definition">¶</a></dt>
+<dd><p>Solve every jointed tree of dynamic bodies (ball / weld / revolute
+joints between non-pinned bodies) as one coupled system per primal
+iteration instead of one body at a time (default false). Loop-
+closing joints, gears, springs and contacts stay per-body.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_beta">
+<span class="sig-name descname"><span class="pre">set_beta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_lin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_ang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_beta" title="Link to this definition">¶</a></dt>
+<dd><p>Penalty ramps beta (AVBD Eq. 12) of the linear and the angular rows (default 1e4,
+100). Larger makes contacts and joints stiffer within a step.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_collision_margin">
+<span class="sig-name descname"><span class="pre">set_collision_margin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">collision_margin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_collision_margin" title="Link to this definition">¶</a></dt>
+<dd><p>Contact speculative margin [m] (default 0.01). Baked into the
+contact constraint C0 = dot(n, diff) + margin, so bodies rest
+overlapping by ~margin: it is the dominant penetration floor,
+below which iters/beta cannot push. Lower it (e.g. 0.002) for
+stiffer robot-scale contacts; too small starves broad-phase
+capture of fast approaches. Set before step().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_damping">
+<span class="sig-name descname"><span class="pre">set_damping</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">damping</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_damping" title="Link to this definition">¶</a></dt>
+<dd><p>Share of the linear and angular velocity removed each step, 0 to 1 (default 0).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_distance_pairs">
+<span class="sig-name descname"><span class="pre">set_distance_pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pairs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_distance_pairs" title="Link to this definition">¶</a></dt>
+<dd><p>Choose the body pairs that <code class="docutils literal notranslate"><span class="pre">compute_pair_distances()</span></code> measures: a list of <code class="docutils literal notranslate"><span class="pre">(body_a,</span> <span class="pre">body_b)</span></code>.
+Call it after <code class="docutils literal notranslate"><span class="pre">finalize()</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_drag">
+<span class="sig-name descname"><span class="pre">set_drag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_anchor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world_target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5000.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_drag" title="Link to this definition">¶</a></dt>
+<dd><p>Pull a point of a body toward a place with a spring, as a mouse drag does.</p>
+<p>Call it again to move the target; clear_drag() ends it. Meant for a viewer with one env; in
+a batch, write external_force instead.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>body_idx</strong> – body to pull</p></li>
+<li><p><strong>local_anchor</strong> – [x, y, z] point in the body’s frame</p></li>
+<li><p><strong>world_target</strong> – [x, y, z] where to pull it</p></li>
+<li><p><strong>stiffness</strong> – spring stiffness [N/m]</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_fused_solve">
+<span class="sig-name descname"><span class="pre">set_fused_solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_fused_solve" title="Link to this definition">¶</a></dt>
+<dd><p>Run all solver iterations in one launch per step (default on). Off uses one launch per color and dual update, bit-identical and slower.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_gamma">
+<span class="sig-name descname"><span class="pre">set_gamma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_gamma" title="Link to this definition">¶</a></dt>
+<dd><p>Warm-start decay gamma (AVBD Eq. 19): the share of the penalties kept from one step
+to the next (default 0.999). Multipliers keep alpha * gamma.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_gravity">
+<span class="sig-name descname"><span class="pre">set_gravity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_gravity" title="Link to this definition">¶</a></dt>
+<dd><p>Gravity [m/s^2] in every env (default 0, -9.81, 0).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_joint_alpha">
+<span class="sig-name descname"><span class="pre">set_joint_alpha</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_joint_alpha" title="Link to this definition">¶</a></dt>
+<dd><p>Stabilization alpha (AVBD Eq. 18) for joint rows only: ball, weld, revolute lock and gear rows. Contacts keep set_alpha. &lt; 0 (default) uses set_alpha’s value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_joint_beta">
+<span class="sig-name descname"><span class="pre">set_joint_beta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_lin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_ang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_joint_beta" title="Link to this definition">¶</a></dt>
+<dd><p>Penalty ramps (AVBD Eq. 12) of the joint lock rows only: the
+ball-socket linear rows and the weld / revolute angular rows. A
+negative value inherits set_beta (default). Contacts keep beta_lin;
+drive, limit and gear rows keep their own ramps. A stiff ramp (e.g.
+1e8, 1e10) removes the swing residual of a loaded joint chain.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_joint_full_lambda_warm_start">
+<span class="sig-name descname"><span class="pre">set_joint_full_lambda_warm_start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_joint_full_lambda_warm_start" title="Link to this definition">¶</a></dt>
+<dd><p>Warm-start joint-row multipliers as gamma*lambda instead of AVBD Eq. 19’s alpha*gamma*lambda, so a held load does not end each step mid-refill (removes the joint-swing residual and the drive-torque bias at low iteration counts). Requires joint gamma == 1 (set_joint_gamma(1.0)); step() raises otherwise. Default off. Pair it with a stiff joint ramp (set_joint_beta): after a cold start (lambda = 0) lambda integrates the correction without leaking it, and at the soft default ramp a UR5e at 10 iters chatters for ~1.5 s (up to ~7 rad/s); with set_joint_beta(1e6, 1e8) it peaks at 0.3 rad/s.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_joint_gamma">
+<span class="sig-name descname"><span class="pre">set_joint_gamma</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gamma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_joint_gamma" title="Link to this definition">¶</a></dt>
+<dd><p>Warm-start decay gamma (AVBD Eq. 19) for joint rows only (see set_joint_alpha). &lt; 0 (default) uses set_gamma’s value.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_joint_geometry">
+<span class="sig-name descname"><span class="pre">set_joint_geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">joint_ids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_joint_geometry" title="Link to this definition">¶</a></dt>
+<dd><p>Write revolute joints’ hinge geometry in some envs (needs enable_joint_geometry_per_env). anchor_a/b, axis_a/b: [n, k, 3] array-likes (n = len(env_ids), k = len(joint_ids)), body-local as in add_revolute_joint (axis_b required). The angle references are derived as add_revolute_joint does, so theta reads 0 at the staged pose. Reset-time only: pose the envs, write, then reset_envs.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_mass_properties">
+<span class="sig-name descname"><span class="pre">set_mass_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mass</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inertia</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_mass_properties" title="Link to this definition">¶</a></dt>
+<dd><p>Override a body’s mass [kg] and inertia [kg m^2] in every env. Call after finalize(). inertia is given in the body frame about the COM, as 3 diagonal moments or 9 row-major floats. A non-diagonal tensor also gives the body the gyroscopic torque. Raises unless a dynamic body gets mass &gt; 0 and a symmetric positive definite tensor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_pair_ignored">
+<span class="sig-name descname"><span class="pre">set_pair_ignored</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignored</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_pair_ignored" title="Link to this definition">¶</a></dt>
+<dd><p>Turn the contacts between two bodies off or on again, after <code class="docutils literal notranslate"><span class="pre">finalize()</span></code> and in all envs. Use it
+when a gripper takes or releases an object. Each change uploads the list of ignored pairs, so do
+not call it every step.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_recorded_launches">
+<span class="sig-name descname"><span class="pre">set_recorded_launches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_recorded_launches" title="Link to this definition">¶</a></dt>
+<dd><p>Replay the launches of a step as CUDA graphs, with several envs and the fused solve (default on). Off launches them one by one, bit-identical.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.set_sequential_solve">
+<span class="sig-name descname"><span class="pre">set_sequential_solve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.set_sequential_solve" title="Link to this definition">¶</a></dt>
+<dd><p>Solve one body at a time, last added first, instead of one color at a time (default
+off). Slow, for debugging.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.shoot_box">
+<span class="sig-name descname"><span class="pre">shoot_box</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">friction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">velocity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.shoot_box" title="Link to this definition">¶</a></dt>
+<dd><p>Add a moving box to a finalized scene and return its index. Rebuilds the scene on
+the GPU, so tensors read before are invalid.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.step">
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.step" title="Link to this definition">¶</a></dt>
+<dd><p>Advance every env by dt [s] with num_iterations AVBD iterations.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.articulation_solve">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">articulation_solve</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.articulation_solve" title="Link to this definition">¶</a></dt>
+<dd><p>Whether set_articulation_solve() is on.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.articulations">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">articulations</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.articulations" title="Link to this definition">¶</a></dt>
+<dd><p>Bodies of each articulation (per-env local ids, children before
+parents, root last), built at finalize.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.body_pair_clearance">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">body_pair_clearance</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.body_pair_clearance" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B,</span> <span class="pre">B]</span></code> with a &gt; b
+(zero-copy). Pairs that are not close read <code class="docutils literal notranslate"><span class="pre">max_dist</span></code>. Raises before the first query.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distances [m] of the last <code class="docutils literal notranslate"><span class="pre">query_clearance()</span></code> per body pair</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.body_triangle_offsets">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">body_triangle_offsets</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.body_triangle_offsets" title="Link to this definition">¶</a></dt>
+<dd><p>Triangles of body b are rows <code class="docutils literal notranslate"><span class="pre">body_triangle_offsets[b]</span></code> to <code class="docutils literal notranslate"><span class="pre">body_triangle_offsets[b</span> <span class="pre">+</span> <span class="pre">1]</span></code> of
+<code class="docutils literal notranslate"><span class="pre">triangle_indices</span></code>: <code class="docutils literal notranslate"><span class="pre">[B+1]</span></code> int32 on the CPU. The indices count from the first vertex of the
+env, not of the body.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.body_vertex_offsets">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">body_vertex_offsets</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.body_vertex_offsets" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[B+1]</span></code>
+int32 on the CPU.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Vertices of body b are <code class="docutils literal notranslate"><span class="pre">positions[body_vertex_offsets[b]:body_vertex_offsets[b</span> <span class="pre">+</span> <span class="pre">1]]</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.contact_counts">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">contact_counts</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.contact_counts" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">contact_counts[e,</span> <span class="pre">a,</span> <span class="pre">b]</span></code> with
+<strong>a &gt; b</strong>, <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B,</span> <span class="pre">B]</span></code> int32 (zero-copy, read-only). The other half is 0. Raises if E*B*B is too
+large.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Contact points between bodies a and b of env e in the last step</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.contact_forces">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">contact_forces</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.contact_forces" title="Link to this definition">¶</a></dt>
+<dd><p>Normal force [N] between bodies a and b of env e at the end of the last step, summed over their
+contact points: <code class="docutils literal notranslate"><span class="pre">contact_forces[e,</span> <span class="pre">a,</span> <span class="pre">b]</span></code> with <strong>a &gt; b</strong>, <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B,</span> <span class="pre">B]</span></code> (zero-copy, read-only). It
+is without friction, which is at most mu times as large. Raises if E*B*B is too large.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.contact_wrench">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">contact_wrench</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.contact_wrench" title="Link to this definition">¶</a></dt>
+<dd><p>Force and torque on body a from body b, <code class="docutils literal notranslate"><span class="pre">contact_wrench[e,</span> <span class="pre">a,</span> <span class="pre">b]</span> <span class="pre">=</span> <span class="pre">(fx,</span> <span class="pre">fy,</span> <span class="pre">fz,</span> <span class="pre">tx,</span> <span class="pre">ty,</span> <span class="pre">tz)</span></code> in
+N and N m, world frame, with friction: <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B,</span> <span class="pre">B,</span> <span class="pre">6]</span></code>. The torque is about the center of mass
+of a. Both orders are filled.</p>
+<p>It is computed when you read it, from the contacts of the last step, and the next read
+overwrites it. <code class="docutils literal notranslate"><span class="pre">reset_envs()</span></code> does not clear it. Raises if E*B*B is too large.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.density_scale">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">density_scale</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.density_scale" title="Link to this definition">¶</a></dt>
+<dd><p>Factor on the mass and inertia of each body <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B]</span></code>, 1 by default (zero-copy, writable). Acts
+from the next step. It is the way to randomize masses.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.device_id">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">device_id</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.device_id" title="Link to this definition">¶</a></dt>
+<dd><p>CUDA device index.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.external_force">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">external_force</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.external_force" title="Link to this definition">¶</a></dt>
+<dd><p>External force [E, B, 3] [N] on each body, world frame (zero-copy, mutable). Write in place before step(), as in sim.external_force[e, b] = f. step() does not clear it.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.external_torque">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">external_torque</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.external_torque" title="Link to this definition">¶</a></dt>
+<dd><p>External torque [E, B, 3] [N m] on each body, world frame (zero-copy, mutable). Write in place before step(). step() does not clear it.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.friction">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">friction</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.friction" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-body friction coefficient [E, B] (zero-copy, mutable). A contact uses sqrt(fa*fb). A write takes effect at the next step().</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.gear_lambda">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">gear_lambda</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.gear_lambda" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-gear-row multiplier lambda [E, G] (zero-copy, read-only; empty [E, 0] without gear rows). The transmitted torque is +ratio*lambda about the master hinge and -lambda about the follower (virtual work).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.gear_penalty">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">gear_penalty</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.gear_penalty" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-gear-row ramped penalty K [E, G] (zero-copy, read-only; empty [E, 0] without gear rows).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.inertia">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inertia</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.inertia" title="Link to this definition">¶</a></dt>
+<dd><p>Inertia tensor of each body <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B,</span> <span class="pre">3,</span> <span class="pre">3]</span></code> [kg m^2] in the last step, body frame, with
+<code class="docutils literal notranslate"><span class="pre">density_scale</span></code> (read-only).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.is_finalized">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_finalized</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.is_finalized" title="Link to this definition">¶</a></dt>
+<dd><p>Whether finalize() has run.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_anchor_a">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_anchor_a</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_anchor_a" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env joint anchor on body_a [E, J, 3] (a copy).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_anchor_b">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_anchor_b</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_anchor_b" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env joint anchor on body_b [E, J, 3] (a copy).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_angles">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_angles</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_angles" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint UNWRAPPED hinge angle theta [E, J] (zero-copy, read-only; radians; 0 at the staged zero pose and for ball/weld joints; continuous across +-pi while per-step rotation &lt; pi; updated at the end of each step(); reset_envs re-principalizes masked envs to (-pi, pi] and zeroes the velocity).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_armature">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_armature</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_armature" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint armature I_a [E, J] [kg*m^2] (zero-copy, mutable; default 0 = none). Reflected rotor inertia added to the revolute child about the hinge axis. Non-positive values are treated as off; broken (fractured) joints contribute nothing.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_axis_a">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_axis_a</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_axis_a" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env hinge axis in body_a [E, J, 3] (a copy).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_axis_b">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_axis_b</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_axis_b" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env hinge axis in body_b [E, J, 3] (a copy).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_beta">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_beta</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_beta" title="Link to this definition">¶</a></dt>
+<dd><p>Effective (beta_lin, beta_ang) of the joint lock rows.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_drive_kd">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_drive_kd</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_drive_kd" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint drive damping gain kd [E, J] [Nm*s/rad] (zero-copy, mutable; implicit kd/dt on the Hessian diagonal).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_drive_kp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_drive_kp</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_drive_kp" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint drive position gain kp [E, J] [Nm/rad] (zero-copy, mutable). 0 = motor off (default).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_drive_mode">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_drive_mode</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_drive_mode" title="Link to this definition">¶</a></dt>
+<dd><p>0 = a PD servo, tau = clamp(kp*(target - theta) - kd*theta_dot, +-tau_max), which droops by tau/kp under load like MuJoCo’s; 1 = a hard row limited to +-tau_max, without droop.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Per-env per-joint drive mode [E, J] int32 (zero-copy, mutable)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_drive_target">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_drive_target</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_drive_target" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint drive target angle theta_target [E, J] [rad] (zero-copy, mutable). Write in place before step().</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_drive_tau">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_drive_tau</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_drive_tau" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint applied motor torque [E, J] [Nm] (zero-copy, read-only; MuJoCo sign +tau drives theta up; refreshed each step()).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_drive_tau_max">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_drive_tau_max</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_drive_tau_max" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint drive torque limit tau_max [E, J] [Nm] (zero-copy, mutable; row force clamped to +-tau_max; &lt;= 0 disables the drive, same as kp = kd = 0).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_friction_enabled">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_friction_enabled</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_friction_enabled" title="Link to this definition">¶</a></dt>
+<dd><p>Whether enable_joint_friction() was called.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_friction_kmax">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_friction_kmax</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_friction_kmax" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint stick-penalty cap [E, J] [N m/rad] (zero-copy, writable; &lt;= 0 = penalty_max). Cap it on very light links (~|limit_beta|).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_friction_load">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_friction_load</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_friction_load" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint transmission load [E, J] [N m] (zero-copy, read-only).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_friction_mu">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_friction_mu</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_friction_mu" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint friction per unit transmission load [E, J] (zero-copy, writable).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_friction_penalty">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_friction_penalty</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_friction_penalty" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint stick penalty K [E, J] (zero-copy, read-only).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_friction_tc">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_friction_tc</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_friction_tc" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint constant friction torque tc [E, J] [N m] (zero-copy, writable).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_friction_torque">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_friction_torque</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_friction_torque" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint friction torque [E, J] [N m] (zero-copy, read-only; the row’s force, &gt; 0 resisting theta increasing).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_geometry_per_env">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_geometry_per_env</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_geometry_per_env" title="Link to this definition">¶</a></dt>
+<dd><p>Whether enable_joint_geometry_per_env() was called.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_lambda_ang">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_lambda_ang</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_lambda_ang" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">J,</span> <span class="pre">3]</span></code>, world frame
+(zero-copy, read-only). <code class="docutils literal notranslate"><span class="pre">joint_lambda_ang</span> <span class="pre">*</span> <span class="pre">joint_torque_arm[:,</span> <span class="pre">None]</span></code> is in N m, about the
+anchor, + on <code class="docutils literal notranslate"><span class="pre">body_b</span></code> and - on <code class="docutils literal notranslate"><span class="pre">body_a</span></code>. The rules of <code class="docutils literal notranslate"><span class="pre">joint_lambda_lin</span></code> apply.</p>
+<p>For a hinge this is the part across the axis. The torque about the axis is <code class="docutils literal notranslate"><span class="pre">joint_drive_tau</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Torque that each joint transmits, divided by <code class="docutils literal notranslate"><span class="pre">joint_torque_arm</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_lambda_lin">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_lambda_lin</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_lambda_lin" title="Link to this definition">¶</a></dt>
+<dd><p>Force [N] that each joint transmits, <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">J,</span> <span class="pre">3]</span></code>, world frame (zero-copy, read-only). It
+acts at the anchor: +F on <code class="docutils literal notranslate"><span class="pre">body_b</span></code>, -F on <code class="docutils literal notranslate"><span class="pre">body_a</span></code>. Use it as a force sensor.</p>
+<p>Only rigid joints have it (<code class="docutils literal notranslate"><span class="pre">stiffness_lin</span></code> &gt; 1e20); others read 0. It starts from 0 after
+<code class="docutils literal notranslate"><span class="pre">finalize()</span></code> and <code class="docutils literal notranslate"><span class="pre">reset_envs()</span></code> and needs a few steps to build up.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_limit_beta">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_limit_beta</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_limit_beta" title="Link to this definition">¶</a></dt>
+<dd><p>a one-sided spring of stiffness |limit_beta| [N m/rad] with no multiplier (for ~1e-7 kg m^2 links, where a hard stop’s multiplier can run away).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Per-env per-joint limit-stop penalty ramp [E, J] (zero-copy, mutable; 0 = the solver’s beta_ang). Slow it (e.g. 1e4) on very light links, where a fast ramp pumps the stop. Negative = a SOFT stop</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_limit_hi">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_limit_hi</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_limit_hi" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint upper limit theta_hi [E, J] [rad] (zero-copy, mutable; +1e30 = disabled). theta is unwrapped.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_limit_lambda">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_limit_lambda</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_limit_lambda" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint limit-stop multiplier [E, J] (zero-copy, read-only; the stop’s holding torque, &lt; 0 on the lower stop, &gt; 0 on the upper).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_limit_lo">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_limit_lo</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_limit_lo" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint lower limit theta_lo [E, J] [rad] (zero-copy, mutable; -1e30 = disabled). theta is unwrapped.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_limit_penalty">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_limit_penalty</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_limit_penalty" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint limit-stop ramped penalty K [E, J] (zero-copy, read-only; penalty_min while the stop has never pushed).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_ref_a">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_ref_a</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_ref_a" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env angle reference in body_a [E, J, 3] (a copy).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_ref_b">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_ref_b</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_ref_b" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env angle reference in body_b [E, J, 3] (a copy).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_stiffness_ang">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_stiffness_ang</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_stiffness_ang" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint angular stiffness [E, J] (zero-copy, mutable).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_stiffness_lin">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_stiffness_lin</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_stiffness_lin" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint linear stiffness [E, J] (zero-copy, mutable).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_torque_arm">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_torque_arm</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_torque_arm" title="Link to this definition">¶</a></dt>
+<dd><p>Scale of <code class="docutils literal notranslate"><span class="pre">joint_lambda_ang</span></code> <code class="docutils literal notranslate"><span class="pre">[J]</span></code> [m^2], the same in all envs (zero-copy, read-only). It is a
+squared size of the two bodies, which keeps the angular rows well conditioned.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.joint_velocities">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">joint_velocities</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.joint_velocities" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-joint hinge velocity theta_dot = (w_b - w_a) . axis [E, J] (zero-copy, read-only; updated at the end of each step()).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.masses">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">masses</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.masses" title="Link to this definition">¶</a></dt>
+<dd><p>Mass of each body <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B]</span></code> [kg] in the last step, with <code class="docutils literal notranslate"><span class="pre">density_scale</span></code> (read-only).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_bodies">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_bodies</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_bodies" title="Link to this definition">¶</a></dt>
+<dd><p>Number of bodies per env.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_contact_pairs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_contact_pairs</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_contact_pairs" title="Link to this definition">¶</a></dt>
+<dd><p>Pairs of convex pieces in contact after the last step, over all envs.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_contacts_total">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_contacts_total</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_contacts_total" title="Link to this definition">¶</a></dt>
+<dd><p>Contact points after the last step, over all envs.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_envs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_envs</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_envs" title="Link to this definition">¶</a></dt>
+<dd><p>Number of envs, E.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_gears">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_gears</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_gears" title="Link to this definition">¶</a></dt>
+<dd><p>Number of gear rows per env.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_joints">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_joints</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_joints" title="Link to this definition">¶</a></dt>
+<dd><p>Number of joints per env, of all types.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_springs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_springs</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_springs" title="Link to this definition">¶</a></dt>
+<dd><p>Number of springs per env.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_transmissions">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_transmissions</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_transmissions" title="Link to this definition">¶</a></dt>
+<dd><p>Number of transmission rows per env.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_triangles">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_triangles</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_triangles" title="Link to this definition">¶</a></dt>
+<dd><p>Number of render triangles per env.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.num_vertices">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_vertices</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.num_vertices" title="Link to this definition">¶</a></dt>
+<dd><p>Number of render vertices per env.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.pair_candidate_counts">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pair_candidate_counts</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.pair_candidate_counts" title="Link to this definition">¶</a></dt>
+<dd><p>Pairs of convex pieces whose boxes overlapped in the last step, <code class="docutils literal notranslate"><span class="pre">[E]</span></code> int32 (zero-copy,
+read-only). Compare with <code class="docutils literal notranslate"><span class="pre">pair_capacity</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.pair_capacity">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pair_capacity</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.pair_capacity" title="Link to this definition">¶</a></dt>
+<dd><p>Piece pairs per env that there is memory for. It grows when a step needs more.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.positions">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">positions</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.positions" title="Link to this definition">¶</a></dt>
+<dd><p>World render vertices [E*V, 3] at the bodies’ poses after the last step()/reset_envs(). step() does not write them; they are rebuilt on the first read after a step, so re-read this property rather than holding the tensor across steps.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.rotations">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rotations</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.rotations" title="Link to this definition">¶</a></dt>
+<dd><p>Rotation of each body [E*B, 4], quaternion xyzw (zero-copy, writable).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.spring_stiffness">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">spring_stiffness</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.spring_stiffness" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env per-spring stiffness [E, S] (zero-copy, mutable).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.translations">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">translations</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.translations" title="Link to this definition">¶</a></dt>
+<dd><p>Center of mass of each body [E*B, 3], world frame (zero-copy, writable). View it as
+[E, B, 3] with <cite>.view(num_envs, -1, 3)</cite>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_band_mu">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_band_mu</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_band_mu" title="Link to this definition">¶</a></dt>
+<dd><p>friction on the servo side. The servo pays F_s = F + mu*z*|F|; its clamp acts on F_s. Zero-copy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>[E, T] the band’s mu (writable, &lt; 1; 0 = off)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_band_travel">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_band_travel</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_band_travel" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] the band’s Dahl travel in row units (writable; default 1e-3). Zero-copy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_band_z">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_band_z</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_band_z" title="Link to this definition">¶</a></dt>
+<dd><p>the horn last ran in +s). Read-only.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>[E, T] the band’s state z in [-1, 1] (+1</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_coeffs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_coeffs</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_coeffs" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T, 4] linear coefficients c_k (writable). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_coeffs2">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_coeffs2</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_coeffs2" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T, 4] quadratic coefficients c2_k, per rad^2 (writable). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_damping">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_damping</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_damping" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] damping k_d on ds/dt (writable). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_force">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_force</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_force" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] F at the end of the last step, + pulls (read-only). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_force_lo">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_force_lo</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_force_lo" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] lower force clamp (writable; 0 = pull-only). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_force_max">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_force_max</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_force_max" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] upper force clamp (writable). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_horn">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_horn</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_horn" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] the horn b at the end of the last step (k_s &gt; 0; NaN until the first step after a reset). Zero-copy; writable for a warm start.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_length">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_length</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_length" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] s at the end of the last step (read-only). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_offset">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_offset</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_offset" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] length offset (writable). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_servo_force">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_servo_force</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_servo_force" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] the servo-side force F_s = F + mu*z*|F| at the end of the last step (read-only). Zero-copy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_servo_stiffness">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_servo_stiffness</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_servo_stiffness" title="Link to this definition">¶</a></dt>
+<dd><p>two springs with the band at the horn b between them, T = k_s (y_ref - b), F = K (b - s) - k_d s’; the horn sticks while |T - F| &lt;= mu |F|, the clamp acts on T, and transmission_servo_force reads T. Zero-copy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>[E, T] the servo’s stiffness k_s (writable; default 0, the one-spring row with the Dahl band). k_s &gt; 0</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_stiffness">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_stiffness</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_stiffness" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] stiffness K (writable). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_target">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_target</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_target" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] the servo reference y_ref (writable, every step). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.transmission_velocity">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transmission_velocity</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.transmission_velocity" title="Link to this definition">¶</a></dt>
+<dd><p>[E, T] ds/dt over the last step (read-only). Zero-copy; empty without rows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Transmission rows</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.triangle_indices">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">triangle_indices</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.triangle_indices" title="Link to this definition">¶</a></dt>
+<dd><p>Render triangles of one env [T, 3] int32, indexing into its vertices.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.velocities_ang">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">velocities_ang</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.velocities_ang" title="Link to this definition">¶</a></dt>
+<dd><p>Angular velocity of each body [E*B, 3] [rad/s], world frame (zero-copy, writable).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.RigidCompoundSimulator.velocities_lin">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">velocities_lin</span></span><a class="headerlink" href="#quiddel.RigidCompoundSimulator.velocities_lin" title="Link to this definition">¶</a></dt>
+<dd><p>Velocity of each center of mass [E*B, 3] [m/s] (zero-copy, writable).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.CompoundContactDetector">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.</span></span><span class="sig-name descname"><span class="pre">CompoundContactDetector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.CompoundContactDetector" title="Link to this definition">¶</a></dt>
+<dd><p>Finds the contacts of a scene without moving it, to inspect them or to compare builds. Set the
+scene up as with <code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator</span></code>, then call <code class="docutils literal notranslate"><span class="pre">detect()</span></code> instead of <code class="docutils literal notranslate"><span class="pre">step()</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.CompoundContactDetector.detect">
+<span class="sig-name descname"><span class="pre">detect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.009999999776482582</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.CompoundContactDetector.detect" title="Link to this definition">¶</a></dt>
+<dd><p>Find the contacts at the current poses and compute their multipliers for a step of <code class="docutils literal notranslate"><span class="pre">dt</span></code> [s].
+Calls are independent of each other.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="python-RigidSDFSimulator.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Python: RigidSDFSimulator</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="python-RigidBoxSimulator.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Python: RigidBoxSimulator</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Python: RigidCompoundSimulator</a><ul>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.add_body"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.add_body()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.add_box"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.add_box()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.add_gear_constraint"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.add_gear_constraint()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.add_joint"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.add_joint()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.add_revolute_joint"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.add_revolute_joint()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.add_spring"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.add_spring()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.add_transmission"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.add_transmission()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.clear"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.clear()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.clear_drag"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.clear_drag()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.compute_pair_distances"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.compute_pair_distances()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.disable_profuse_save"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.disable_profuse_save()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.enable_joint_friction"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.enable_joint_friction()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.enable_joint_geometry_per_env"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.enable_joint_geometry_per_env()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.enable_profuse_save"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.enable_profuse_save()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.finalize"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.finalize()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.get_contact_data"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.get_contact_data()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.get_contact_data_full"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.get_contact_data_full()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.ignore_collision"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.ignore_collision()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.load_state"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.load_state()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.pick"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.pick()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.query_clearance"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.query_clearance()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.reset_envs"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.reset_envs()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.save_state"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.save_state()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_alpha"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_alpha()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_articulation_solve"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_articulation_solve()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_beta"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_beta()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_collision_margin"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_collision_margin()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_damping"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_damping()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_distance_pairs"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_distance_pairs()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_drag"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_drag()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_fused_solve"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_fused_solve()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_gamma"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_gamma()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_gravity"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_gravity()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_joint_alpha"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_joint_alpha()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_joint_beta"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_joint_beta()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_joint_full_lambda_warm_start"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_joint_full_lambda_warm_start()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_joint_gamma"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_joint_gamma()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_joint_geometry"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_joint_geometry()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_mass_properties"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_mass_properties()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_pair_ignored"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_pair_ignored()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_recorded_launches"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_recorded_launches()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.set_sequential_solve"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.set_sequential_solve()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.shoot_box"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.shoot_box()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.step"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.step()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.articulation_solve"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.articulation_solve</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.articulations"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.articulations</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.body_pair_clearance"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.body_pair_clearance</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.body_triangle_offsets"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.body_triangle_offsets</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.body_vertex_offsets"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.body_vertex_offsets</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.contact_counts"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.contact_counts</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.contact_forces"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.contact_forces</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.contact_wrench"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.contact_wrench</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.density_scale"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.density_scale</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.device_id"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.device_id</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.external_force"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.external_force</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.external_torque"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.external_torque</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.friction"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.friction</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.gear_lambda"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.gear_lambda</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.gear_penalty"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.gear_penalty</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.inertia"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.inertia</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.is_finalized"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.is_finalized</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_anchor_a"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_anchor_a</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_anchor_b"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_anchor_b</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_angles"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_angles</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_armature"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_armature</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_axis_a"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_axis_a</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_axis_b"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_axis_b</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_beta"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_beta</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_drive_kd"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_drive_kd</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_drive_kp"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_drive_kp</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_drive_mode"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_drive_mode</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_drive_target"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_drive_target</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_drive_tau"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_drive_tau</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_drive_tau_max"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_drive_tau_max</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_friction_enabled"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_friction_enabled</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_friction_kmax"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_friction_kmax</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_friction_load"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_friction_load</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_friction_mu"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_friction_mu</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_friction_penalty"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_friction_penalty</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_friction_tc"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_friction_tc</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_friction_torque"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_friction_torque</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_geometry_per_env"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_geometry_per_env</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_lambda_ang"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_lambda_ang</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_lambda_lin"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_lambda_lin</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_limit_beta"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_limit_beta</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_limit_hi"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_limit_hi</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_limit_lambda"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_limit_lambda</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_limit_lo"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_limit_lo</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_limit_penalty"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_limit_penalty</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_ref_a"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_ref_a</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_ref_b"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_ref_b</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_stiffness_ang"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_stiffness_ang</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_stiffness_lin"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_stiffness_lin</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_torque_arm"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_torque_arm</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.joint_velocities"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.joint_velocities</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.masses"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.masses</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_bodies"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_bodies</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_contact_pairs"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_contact_pairs</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_contacts_total"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_contacts_total</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_envs"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_envs</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_gears"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_gears</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_joints"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_joints</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_springs"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_springs</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_transmissions"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_transmissions</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_triangles"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_triangles</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.num_vertices"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.num_vertices</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.pair_candidate_counts"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.pair_candidate_counts</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.pair_capacity"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.pair_capacity</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.positions"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.positions</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.rotations"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.rotations</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.spring_stiffness"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.spring_stiffness</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.translations"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.translations</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_band_mu"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_band_mu</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_band_travel"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_band_travel</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_band_z"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_band_z</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_coeffs"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_coeffs</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_coeffs2"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_coeffs2</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_damping"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_damping</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_force"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_force</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_force_lo"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_force_lo</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_force_max"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_force_max</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_horn"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_horn</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_length"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_length</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_offset"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_offset</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_servo_force"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_servo_force</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_servo_stiffness"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_servo_stiffness</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_stiffness"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_stiffness</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_target"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_target</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.transmission_velocity"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.transmission_velocity</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.triangle_indices"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.triangle_indices</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.velocities_ang"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.velocities_ang</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.RigidCompoundSimulator.velocities_lin"><code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator.velocities_lin</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.CompoundContactDetector"><code class="docutils literal notranslate"><span class="pre">CompoundContactDetector</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.CompoundContactDetector.detect"><code class="docutils literal notranslate"><span class="pre">CompoundContactDetector.detect()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

@@ -1,0 +1,1725 @@
+<!-- https://kennychufk.github.io/quiddel/agents.html -->
+
+# Quiddel for coding agents
+
+Quiddel is a CUDA physics engine for reinforcement learning. It steps thousands of
+small worlds side by side on one GPU. State and actions are PyTorch tensors on that
+GPU. The physics is approximate by design: plausible and stable, not exact.
+
+## Which simulator
+
+| You have | Use |
+|---|---|
+| Rigid bodies, robots, many parallel envs | `quiddel.RigidCompoundSimulator(device_id, num_envs)` |
+| Cloth, ropes, soft bodies, or a mixture with rigid meshes | `quiddel.Simulator(num_vertices)`, one env |
+| Watertight rigid triangle meshes that are not convex pieces | `quiddel.RigidSDFSimulator(device_id)`, one env |
+| Boxes only, one env | `quiddel.RigidBoxSimulator(device_id)` |
+
+The order is always the same: construct, `add_…`, `finalize()`, set parameters, `step(dt, iterations)`.
+
+## Recipes
+
+Each one continues the script above it.
+
+### Many envs of a driven arm
+
+```python
+import torch
+from quiddel import RigidCompoundSimulator
+
+E = 64
+sim = RigidCompoundSimulator(device_id=0, num_envs=E)
+sim.set_gravity(0, 0, -9.81)                      # the default is -y
+base = sim.add_box([0.1, 0.1, 0.1], density=0.0, position=[0, 0, 1.0], pinned=True)
+arm = sim.add_box([0.4, 0.05, 0.05], density=1000.0, position=[0.25, 0, 1.0])
+hinge = 0                                         # joints count from 0 in the order they are added
+sim.add_revolute_joint(base, arm, anchor_a=[0.05, 0, 0], anchor_b=[-0.2, 0, 0], axis_a=[0, 1, 0])
+sim.finalize()
+
+# Stiff joints. Contacts keep the default ramp.
+sim.set_joint_beta(1e6, 1e8)
+sim.set_joint_alpha(0.95)
+sim.set_joint_gamma(1.0)
+
+sim.joint_drive_kp[:, hinge] = 200.0              # [N m / rad]
+sim.joint_drive_kd[:, hinge] = 10.0               # [N m s / rad]
+sim.joint_drive_tau_max[:, hinge] = 50.0          # [N m]; 0, the default, turns the drive off
+
+for _ in range(200):
+    sim.joint_drive_target[:, hinge] = 0.5        # the action [rad], one per env
+    sim.step(0.005, 10)
+angles = sim.joint_angles[:, hinge]               # [E]; 0.51: the servo gives way by torque / kp
+```
+
+### Restart some envs
+
+```python
+position = sim.translations.view(E, -1, 3)        # views of the simulator's memory
+rotation = sim.rotations.view(E, -1, 4)           # xyzw
+start_position, start_rotation = position.clone(), rotation.clone()   # save right after finalize()
+
+done = torch.rand(E, device="cuda") < 0.1
+position[done] = start_position[done]             # 1. write the poses
+rotation[done] = start_rotation[done]
+mask = done.int()
+sim.reset_envs(mask)                              # 2. clear velocities, multipliers and contacts
+```
+
+### A cloth over a ball
+
+```python
+from quiddel import Simulator
+from quiddel.utils import create_cloth_mesh, create_icosphere
+
+cloth, triangles = create_cloth_mesh(1.0, 1.0, 31, 31, plane="xy", center=True, elevation=0.3)
+ball, ball_triangles = create_icosphere(0.25, 3)
+n = len(cloth)
+pinned = torch.zeros(n, dtype=torch.bool)
+pinned[[0, 30, n - 31, n - 1]] = True             # the four corners
+
+soft = Simulator(n + len(ball))                   # vertices of all meshes together
+soft.add_cloth(torch.from_numpy(cloth), torch.full((n,), 0.1 / n), pinned,
+               torch.from_numpy(triangles), mu=1000.0, lambda_=1000.0, bending_stiffness=1e-4)
+soft.add_static_obstacle(torch.from_numpy(ball), torch.from_numpy(ball_triangles))
+soft.finalize()
+soft.enable_contacts(contact_radius=0.01, barrier_stiffness=1e4)   # off by default
+soft.set_gravity(0, 0, -9.81)
+for _ in range(100):
+    soft.step(0.005, 20)
+cloth_now = soft.positions[:n]                    # meshes follow each other in the order added
+```
+
+### Show the result
+
+`pip install "rillfacet>=0.3.0"`. The page opens with a double-click and needs no GPU.
+
+```python
+from rillfacet.scene_api import Scene
+from rillfacet.web.clip import write_html
+from rillfacet.web.record import Recorder
+
+scene = Scene()
+mesh = scene.deformable_mesh("cloth", cloth, triangles)
+scene.deformable_mesh("ball", ball, ball_triangles)
+recorder = Recorder()
+scene.add_backend(recorder)
+recorder.start(scene)
+for k in range(50):
+    for _ in range(4):
+        soft.step(0.005, 20)
+    recorder.tick(k)
+    mesh.set_vertices(soft.positions[:n])
+write_html("cloth.html", recorder.finish(), tick_seconds=0.02, title="Cloth over a ball")
+```
+
+A demo scene needs no code: `python examples/cloth_demo.py --headless --scene Curtain --steps 400 --out curtain.html`.
+For how to draw rigid bodies, points, plots and pictures, read `python -m rillfacet.guide`.
+
+## Conventions
+
+- SI units, radians, quaternions **xyzw**. World frame unless stated.
+- E envs, B bodies, J joints, V vertices, all **per env**. `num_bodies` and friends are per env.
+- Body state is flat: `translations` is `[E*B, 3]`, and env `e`, body `b` is row `e * B + b`. Use
+  `.view(E, -1, 3)`. Parameters and joint tensors are `[E, B]` and `[E, J]` already.
+- A body's position is its **center of mass**, not the origin of its mesh.
+- `density=0` or `pinned=True` makes a body that does not move.
+- Tensors are views of simulator memory. Write in place (`sim.friction[:, box] = 0.3`), and `.clone()`
+  what you want to keep.
+- `RigidCompoundSimulator.positions` holds render vertices. Read the property again after every step.
+
+## What usually goes wrong
+
+| Symptom | Cause |
+|---|---|
+| Things fall sideways | Gravity is -y by default. Call `set_gravity(0, 0, -9.81)` for z up. |
+| A rigid body rests about 10 mm inside the ground | Expected: `set_collision_margin` is 0.01 m. Use 0.001 to 0.002 for small objects. |
+| A drive does nothing | `joint_drive_tau_max` is 0, or `joint_drive_kp` is. |
+| A loaded arm sags, although the joint angles look right | Joints are soft by default: `set_joint_beta`, `set_joint_alpha`, `set_joint_gamma` as in the first recipe. |
+| An env jumps right after its reset | `reset_envs` was called before the poses were written, or not at all. |
+| `reset_envs` rejects the mask | It takes int32, not bool: `done.int()`. |
+| A concave mesh acts like its convex hull | Every piece of `add_body` must be convex. Split the mesh first, for example with CoACD, and load it with `quiddel.io.load_convex_obj`. |
+| Cloth falls through everything | `enable_contacts` was not called after `finalize()`. |
+| Cloth slides off everything | Contacts in `Simulator` have no friction. |
+| Values written to `Simulator.external_forces` have no effect | Pass them to `set_external_forces()`. |
+| All cloth has the material of the last `add_cloth` | One material per scene, for cloth and for tet meshes. |
+| `import quiddel` fails on a missing symbol | The extension only loads with the torch version it was built with. |
+
+## More
+
+- Docs: https://kennychufk.github.io/quiddel/, in one file: https://kennychufk.github.io/quiddel/llms-full.txt
+- Every call has a docstring with shapes and units: `help(quiddel.RigidCompoundSimulator.add_body)`.
+
+## Point your agents here
+
+This page ships inside the package, so an agent can read it wherever quiddel is
+installed. One line in a project's `CLAUDE.md` or `AGENTS.md` is enough:
+
+```markdown
+For physics simulation, use quiddel: read `python -m quiddel.guide` first.
+```
+
+Agents that browse can fetch [llms.txt](https://kennychufk.github.io/quiddel/llms.txt),
+an index of these docs in Markdown, or
+[llms-full.txt](https://kennychufk.github.io/quiddel/llms-full.txt), all of them in one
+file.
+
+
+<!-- https://kennychufk.github.io/quiddel/start/index.html -->
+
+# Start
+
+You need Linux, an NVIDIA GPU, a CUDA toolkit, and PyTorch with CUDA.
+
+```bash
+conda activate <your env>          # one with torch and nanobind
+mkdir -p build && cd build && cmake .. && make -j
+cd .. && pip install -e .
+```
+
+`docker/verify.sh` builds and tests quiddel from a bare CUDA image. It is the
+reference for what a fresh machine needs.
+
+## A first scene
+
+Two envs of a box falling on the ground, with a different friction in each:
+
+```python
+from quiddel import RigidCompoundSimulator
+
+sim = RigidCompoundSimulator(device_id=0, num_envs=2)
+sim.set_gravity(0, 0, -9.81)
+sim.add_box([10, 10, 1], density=0.0, position=[0, 0, -0.5], pinned=True)
+box = sim.add_box([1, 1, 1], density=1000.0, position=[0, 0, 1.0])
+sim.finalize()
+
+sim.friction[1, box] = 0.1             # per-env parameter, [E, B]
+for _ in range(200):
+    sim.step(0.01, 10)                 # dt [s], solver iterations
+
+height = sim.translations.view(2, -1, 3)[:, box, 2]   # CUDA tensor, no copy
+```
+
+The box comes to rest slightly below 0.5 m.
+[Contacts](../concepts/contacts.md) explains why.
+
+## Which simulator
+
+| Simulator | Use it for |
+|---|---|
+| `RigidCompoundSimulator` | Robots and rigid bodies in many parallel envs |
+| `Simulator` | Cloth, ropes, soft bodies, and mixtures with rigid meshes |
+| `RigidSDFSimulator` | Watertight rigid triangle meshes, one env |
+| `RigidBoxSimulator` | Boxes only, one env |
+
+## Next
+
+- [Build a batched RL environment](../guides/rl-environments.md)
+- [Cloth, ropes and soft bodies](../guides/deformable-scenes.md)
+- [View and share a simulation](../guides/viewing.md)
+- Working with a coding agent? Point it to `python -m quiddel.guide`, the [agent guide](../agents.md).
+
+
+<!-- https://kennychufk.github.io/quiddel/guides/rl-environments.html -->
+
+# Build a batched RL environment
+
+`RigidCompoundSimulator(num_envs=E)` steps E copies of one scene together. Every env has
+the same bodies and joints, but its own state, actions and parameters. Everything stays on
+the GPU, so a policy in PyTorch reads observations and writes actions without a copy.
+
+## The loop
+
+An arm on a hinge, in 1024 envs. Each env gets its own target and its own mass:
+
+```python
+import torch
+from quiddel import RigidCompoundSimulator
+
+E = 1024
+sim = RigidCompoundSimulator(device_id=0, num_envs=E)
+sim.set_gravity(0, 0, -9.81)
+base = sim.add_box([0.1, 0.1, 0.1], density=0.0, position=[0, 0, 1.0], pinned=True)
+arm = sim.add_box([0.4, 0.05, 0.05], density=1000.0, position=[0.25, 0, 1.0])
+sim.add_revolute_joint(base, arm, anchor_a=[0.05, 0, 0],
+                       anchor_b=[-0.2, 0, 0], axis_a=[0, 1, 0])
+sim.finalize()
+
+sim.joint_drive_kp[:] = 200.0
+sim.joint_drive_kd[:] = 10.0
+sim.joint_drive_tau_max[:] = 50.0
+
+position = sim.translations.view(E, -1, 3)
+rotation = sim.rotations.view(E, -1, 4)
+start = position.clone(), rotation.clone()
+age = torch.zeros(E, device="cuda")
+
+for _ in range(1000):
+    action = torch.rand(E, 1, device="cuda") * 2 - 1       # your policy
+    sim.joint_drive_target[:] = action
+    for _ in range(4):                                     # 4 physics steps per action
+        sim.step(0.005, 10)
+    observation = torch.cat([sim.joint_angles, sim.joint_velocities], dim=1)
+    reward = -(sim.joint_angles - action).abs().sum(dim=1)
+
+    age += 1
+    done = age >= 200
+    if done.any():
+        position[done], rotation[done] = start[0][done], start[1][done]
+        scale = torch.empty(E, device="cuda").uniform_(0.8, 1.2)
+        sim.density_scale[done, arm] = scale[done]
+        reset = done.int()
+        sim.reset_envs(reset)
+        age[done] = 0
+```
+
+## State
+
+E is the number of envs, B the bodies and J the joints of **one** env.
+
+| Read | Shape | |
+|---|---|---|
+| `translations`, `rotations` | `[E*B, 3]`, `[E*B, 4]` | Centers of mass and xyzw quaternions, world frame |
+| `velocities_lin`, `velocities_ang` | `[E*B, 3]` | World frame |
+| `joint_angles`, `joint_velocities` | `[E, J]` | Unwrapped angles: they go on past ±π |
+| `joint_drive_tau` | `[E, J]` | Torque of each motor |
+
+- Body tensors are flat. Env `e`, body `b` is row `e * B + b`; `.view(E, -1, 3)` separates
+  them.
+- All envs share the same origin. They do not see each other, so there is no need to space
+  them out. Do it only for display.
+- The tensors are views of the simulator's memory. `.clone()` what you keep, for example in
+  a replay buffer.
+
+## Actions
+
+Write before `step()`:
+
+- `joint_drive_target` for servos. [Joints and drives](joints-and-drives.md) explains the
+  gains and limits.
+- `external_force` and `external_torque`, `[E, B, 3]` in the world frame, for thrusters or
+  random pushes. They keep acting until you overwrite them.
+
+## Reset
+
+Order matters:
+
+1. **Write the new poses** of the envs that restart.
+2. **Call `reset_envs(mask)`** with an int32 mask, 1 for reset. It sets their velocities to
+   zero, and clears multipliers and contacts, so nothing of the last episode acts on the
+   next one. The other envs are not touched.
+3. **Set the drive targets** to the new start pose. Otherwise the servo pulls the arm back
+   to the old target at full torque.
+
+To start episodes in the middle of a task instead, [load a saved env](env-snapshots.md).
+
+## Randomize
+
+These have one value per env. Write them in place, at any time:
+
+| Parameter | Shape | |
+|---|---|---|
+| `friction` | `[E, B]` | A contact uses $\sqrt{\mu_a \mu_b}$ |
+| `density_scale` | `[E, B]` | Scales mass and inertia together |
+| `joint_drive_kp`, `_kd`, `_tau_max` | `[E, J]` | Servo gains and torque limit |
+| `joint_limit_lo`, `_hi`, `joint_armature` | `[E, J]` | Joint range, rotor inertia |
+| `joint_stiffness_lin`, `_ang`, `spring_stiffness` | `[E, J]`, `[E, S]` | Soft joints, springs |
+
+`set_joint_geometry` also varies where hinges sit. It needs
+`enable_joint_geometry_per_env()`. Body shapes, the number of bodies, gravity and the solver
+settings are the same in every env.
+
+## Contacts
+
+| Read | Shape | |
+|---|---|---|
+| `contact_counts` | `[E, B, B]` | Contact points between bodies `a > b` |
+| `contact_forces` | `[E, B, B]` | Normal force between bodies `a > b` [N] |
+| `contact_wrench` | `[E, B, B, 6]` | Force and torque on `a` from `b`, friction included. Computed when you read it |
+
+```python
+touching = sim.contact_counts[:, b, a] > 0        # [E]; b > a
+```
+
+Jointed and ignored pairs never touch. The tensors are dense in B, and reading them raises an error if the scene is too large.
+After a reset they still hold the last step until you step again.
+
+## How fast
+
+One physics step at 10 iterations on an RTX 5070 Ti, measured with
+`examples/bench_multienv.py`:
+
+| Scene | 256 envs | 1024 envs | 4096 envs | Env steps per second at 4096 |
+|---|---|---|---|---|
+| UR5e holding a pose, 6 motors | 0.15 ms | 0.20 ms | 0.43 ms | 9.6 million |
+| 13 mixed shapes in a cup | 0.28 ms | 0.55 ms | 1.57 ms | 2.6 million |
+
+- **Use many envs.** A small batch leaves the GPU idle: 16 times the envs cost 3 to 6 times
+  as much here.
+- **Do not wait for the GPU in the loop.** `.item()`, `.cpu()` and `done.any()` all do. One
+  such call per action is fine, one per physics step is not.
+- **Fewer iterations** are cheaper and less accurate. [Tuning](tuning.md) shows what
+  suffers.
+
+
+<!-- https://kennychufk.github.io/quiddel/guides/joints-and-drives.html -->
+
+# Joints and drives
+
+How to connect the bodies of a `RigidCompoundSimulator` and move them. All joints are
+added before `finalize()`.
+
+## Joints
+
+| Joint | Call | Leaves free |
+|---|---|---|
+| Ball | `add_joint(a, b, anchor_a, anchor_b)` | All rotation |
+| Weld | the same with `stiffness_ang=1e30` | Nothing |
+| Hinge | `add_revolute_joint(a, b, anchor_a, anchor_b, axis_a)` | Rotation about the axis |
+| Spring | `add_spring(a, b, anchor_a, anchor_b, stiffness)` | Everything; it only pulls and pushes |
+
+- **Anchors are in body frames**, measured from the center of mass. Body `-1` is the world.
+- **Stage the bodies where the joint wants them.** The hinge angle is 0 at the staged pose.
+  A weld drives the two rotations to be *equal*, so stage both bodies with the same
+  rotation.
+- **Jointed bodies do not collide** with each other. For other pairs, such as links two
+  joints apart, call `ignore_collision(a, b)`.
+- **Joints are numbered from 0** in the order they are added, all types together. That
+  number is the column in every `[E, J]` tensor.
+- A stiffness below 1e20 makes a joint a spring of that stiffness.
+- `fracture_force` breaks the joint above that force. `reset_envs` repairs it.
+
+## Motors
+
+A hinge gets a servo once its gain and its torque limit are set:
+
+```python
+sim.joint_drive_kp[:, j] = 200.0         # [N m / rad]
+sim.joint_drive_kd[:, j] = 10.0          # [N m s / rad]
+sim.joint_drive_tau_max[:, j] = 50.0     # [N m]; 0 = off, the default
+sim.joint_drive_target[:, j] = 0.5       # [rad]
+```
+
+$$ \tau = \operatorname{clamp}\left(k_p (\theta_{target} - \theta) - k_d \dot\theta,\ \pm\tau_{max}\right) $$
+
+Like a real servo, it needs an error to make torque. An arm that needs 2 N·m to hold
+against gravity stands off by 2 / 200 = 10 mrad. Two ways to deal with that:
+
+- Accept it. The droop is the same in MuJoCo and on hardware with the same gains.
+- `joint_drive_mode[:, j] = 1` holds the target exactly, as long as `tau_max` is enough.
+
+`joint_drive_tau` reads the torque that acts. A drive with `kp = 0` and `kd > 0` is a
+damper, for a passive door or handle. It needs `tau_max > 0` too.
+
+`joint_armature` adds the inertia of a geared motor, $I_{rotor} \cdot ratio^2$.
+
+## Limits
+
+`joint_limit_lo` and `joint_limit_hi` are stops [rad], off by default. The angle is
+unwrapped, so limits beyond ±π work.
+
+A stop is hard unless `joint_limit_beta` is negative. Then it is a spring of that stiffness
+[N·m/rad]. Use that on finger links of about 1e-6 kg·m² and below, where a hard stop can
+become unstable.
+
+## Coupled joints
+
+- **Gears:** `add_gear_constraint(master, follower, ratio, offset)` keeps
+  $\theta_{follower} = ratio \cdot \theta_{master} + offset$. Torque passes both ways, so a
+  blocked follower stalls the master. This is what a URDF *mimic* joint is.
+- **Tendons:** `add_transmission(joints, coeffs, ...)` pulls on 1 to 4 hinges with a force
+  that depends on the tendon's length. With `force_lo = 0` it only pulls and can go slack.
+  Command it with `transmission_target`.
+- **Friction:** call `enable_joint_friction()`, then set `joint_friction_tc` (constant
+  torque) and `joint_friction_mu` (per unit of tendon load).
+
+[Joint rows](../internals/joint-rows.md) has the equations.
+
+## Keep an arm stiff
+
+At the default settings joints give way sideways under load. The joint angles do not show
+it, but the tool is lower than forward kinematics says. Long arms need stiffer joints:
+
+```python
+sim.set_joint_beta(1e6, 1e8)       # joints only; contacts keep set_beta
+sim.set_joint_alpha(0.95)
+sim.set_joint_gamma(1.0)
+```
+
+For a UR5e stretched out level (dt = 2 ms, 10 iterations), this lowers the error at the tool
+from 16 mm to 0.15 mm after 10 s. Do not go much higher:
+
+- From `beta_ang` = 1e10 on, the lock is so stiff that float32 loses the motor torque, and
+  the arm drifts.
+- From `beta_lin` = 1e7 on, links that touch by mistake push the joints instead of giving
+  way.
+
+For long chains of stiff joints, or few iterations, see the
+[articulation solve](../internals/articulation-solve.md).
+
+## Read the forces in a joint
+
+For hard joints (`stiffness` above 1e20):
+
+- `joint_lambda_lin` is the force through the joint [N], in the world frame.
+- `joint_lambda_ang * joint_torque_arm[:, None]` is the moment [N·m]. It leaves out the
+  motor, which is in `joint_drive_tau`.
+
+
+<!-- https://kennychufk.github.io/quiddel/guides/deformable-scenes.html -->
+
+# Cloth, ropes and soft bodies
+
+`Simulator` steps one scene of deformable meshes, which may touch each other, themselves
+and rigid bodies. [Deformables](../concepts/deformables.md) explains the method.
+
+[3D clip: A soft knot falls onto a cloth that hangs by its four corners, and swings with it.](https://raw.githubusercontent.com/kennychufk/public-assets/main/quiddel/knot-on-cloth.rfclip)
+
+## Build a scene
+
+A cloth hanging over a ball:
+
+```python
+import torch
+from quiddel import Simulator
+from quiddel.utils import create_cloth_mesh, create_icosphere
+
+cloth, triangles = create_cloth_mesh(1.0, 1.0, 31, 31, plane="xy", center=True, elevation=0.3)
+ball, ball_triangles = create_icosphere(0.25, 3)
+n = len(cloth)
+pinned = torch.zeros(n, dtype=torch.bool)
+pinned[[0, 30, n - 31, n - 1]] = True
+
+sim = Simulator(n + len(ball))
+sim.add_cloth(torch.from_numpy(cloth), torch.full((n,), 0.1 / n), pinned, torch.from_numpy(triangles),
+              mu=1000.0, lambda_=1000.0, bending_stiffness=1e-4)
+sim.add_static_obstacle(torch.from_numpy(ball), torch.from_numpy(ball_triangles))
+sim.finalize()
+sim.enable_contacts(contact_radius=0.01, barrier_stiffness=1e4)
+sim.set_gravity(0, 0, -9.81)
+
+for _ in range(200):
+    sim.step(0.005, 20)
+```
+
+- `Simulator(num_vertices)` takes the vertices of **all** meshes together. They follow each
+  other in `positions` in the order you add them: the cloth is `sim.positions[:n]`.
+- Indices of a mesh count from 0 in its own vertices.
+- The staged positions are the rest shape.
+
+## Materials
+
+| Mesh | Call | Parameters |
+|---|---|---|
+| Rope or rod | `add_rope` | `stiffnesses` per edge [N/m] |
+| Cloth | `add_cloth` | `mu`, `lambda_` [N/m]: Lamé parameters times thickness; `bending_stiffness` [N·m] |
+| Soft body | `add_tetmesh` | `mu`, `lambda_` [Pa] |
+| Rigid body | `add_rigid_body` | `density` [kg/m³]; a closed triangle mesh |
+| Obstacle | `add_static_obstacle` | None |
+
+- **One material per kind.** All cloth in a scene shares the parameters of the last
+  `add_cloth`, and all soft bodies those of the last `add_tetmesh`.
+- Light cotton is around `mu = lambda_ = 1000` to 2000 with `bending_stiffness` 0.0005 to
+  0.001, at 0.1 kg/m². Canvas is around 5000 to 10,000 and 0.005 to 0.01.
+- From Young's modulus $E$ and Poisson's ratio $\nu$:
+  $\mu = \frac{E}{2(1+\nu)}$, $\lambda = \frac{E \nu}{(1+\nu)(1-2\nu)}$.
+- `quiddel.utils.tetrahedralize` fills a closed surface with tetrahedra. It needs
+  `pip install -e ".[tet]"`.
+
+## Contacts
+
+`enable_contacts(contact_radius, barrier_stiffness)` turns on contacts between all meshes,
+self-contact included. Call it after `finalize()`.
+
+- **`contact_radius`** is the gap at which surfaces start to push [m]. They look that far
+  apart. Keep it well below the edge length, 2 to 10 mm for a cloth of 1 m.
+- **`barrier_stiffness`** [N/m] sets how much of that gap a load closes: 1e4 for light
+  cloth, 1e5 for soft bodies.
+- **There is no friction.** A cloth slides off a ball unless it is pinned or balanced.
+
+Start scenes without meshes that cross. Contacts keep surfaces apart. They cannot untangle
+them.
+
+## Move things
+
+Write the new place of pinned vertices before a step. Obstacles are pinned vertices too:
+
+```python
+top = slice(n, n + len(ball))
+sim.positions[top, 2] += 0.002             # lift the ball by 2 mm per step
+sim.step(0.005, 20)
+```
+
+With contacts on, the step sweeps them there in up to 32 substeps, so that a fast obstacle
+does not jump through the cloth. If that is not enough, it stops short, and
+`sim.kinematic_lag` says by how much. So write where the obstacle should be, not how far it
+should move, if it is fast.
+
+`reset()` goes back to the state of `finalize()`.
+
+## Wind and other forces
+
+```python
+from quiddel.utils import compute_wind_forces
+
+wind = compute_wind_forces(sim.positions[:n].cpu().numpy(), triangles, wind_velocity=(0, 3, 0))
+forces = torch.zeros(sim.num_vertices, 3)
+forces[:n] = torch.from_numpy(wind)
+sim.set_external_forces(forces)            # stays until replaced or cleared
+```
+
+## Step size and iterations
+
+| Scene | dt | Iterations |
+|---|---|---|
+| Soft cloth, ropes | 5 ms | 10 to 20 |
+| Stiff cloth, soft bodies on impact | 2 ms | 30 to 40 |
+
+Damping is a share of the velocity **per step**, 0.01 by default. The same value damps more
+at a smaller dt. [Tuning](tuning.md) lists what to change when something looks wrong.
+
+
+<!-- https://kennychufk.github.io/quiddel/guides/path-planning.html -->
+
+# Plan and execute a robot path
+
+`quiddel.planning` finds collision-free joint paths in a static scene, using the
+simulator's GPU distance query. It runs RRT-Connect with shortcut smoothing.
+
+## Plan
+
+`sim` is a finalized `RigidCompoundSimulator` with the robot in it. Obstacles are pinned
+bodies. `num_envs` is the number of configurations checked at once; 32 is a good default.
+`handle` describes the robot: `make_planner_world` reads its `sim`, `name`, `body0` (first
+body), `base_tf` (`pos` and wxyz `quat` of the base) and `extras["chain"]`, the kinematic tree
+as a dict of arrays. The [C++ guide](use-from-cpp.md#plan-a-path) says where that is defined.
+
+```python
+from quiddel.planning import make_planner_world, time_parameterize
+
+world = make_planner_world(sim, [handle], max_dist=0.6)
+path = world.plan(q_start, q_goal, margin=0.008, step=0.01, seed=0)
+if path is None:
+    ...                                   # nothing found within max_iters
+trajectory = time_parameterize(path, vel_limit, acc_limit)
+t, q, qd = trajectory.sample_dense(0.002)
+```
+
+The result is the same for the same seed. `plan` raises if the start or goal is in
+collision or outside the joint limits.
+
+## What the margin guarantees
+
+Clearance is at least `margin` **at samples `step` apart** along the path. Between
+samples it can dip by up to $\frac{step}{2}\sqrt{\sum r_i^2}$, with $r_i$ the reach from the
+axis of joint $i$. For a UR5e without a tool that is 7.6 mm at `step=0.01` and 38 mm at 0.05.
+A margin below the dip does not rule out a collision.
+
+Two more things to know about clearance:
+
+- Jointed pairs, ignored pairs and pairs of two pinned bodies are not checked.
+- A clearance of -1 means too many candidate pairs. Treat it as a collision.
+
+The planner knows geometry only. The simulated or real arm also sags and lags, and
+no margin for that has been measured yet.
+
+## Keep an axis upright
+
+To carry an open container, keep an axis of the last body within a cone around a
+world direction:
+
+```python
+import numpy as np
+from quiddel.planning import axis_body_for_world
+
+axis = axis_body_for_world(world, q_start)        # the axis pointing up now
+path = world.plan(q_start, q_goal, margin=0.008, step=0.01,
+                  hold_axis_body=axis, hold_axis_world=(0, 0, 1),
+                  hold_tol=np.deg2rad(8))
+```
+
+The start and the goal must satisfy the hold. Such paths have many waypoints, and
+the timing stops at each one, so they run slowly. Do not thin them out: the hold
+is only checked along the path as returned.
+
+## Run it on a real arm
+
+The guarantees hold for **straight lines in joint space between the waypoints**.
+An executor that stays on them keeps the guarantees.
+
+| Command (UR) | Safe? |
+|---|---|
+| `servoJ`, streaming `sample_dense` | Yes. The samples lie on the path. |
+| `moveJ` with blend radius 0 | Yes. It stops at each waypoint. |
+| `moveJ` with a blend | Only if the radius is below the margin, and `hold_tol` is a degree or two tighter than the task needs. |
+| `moveL`, `moveP`, `servoC` | **No.** They take a different path. |
+
+`servoJ` ignores its speed arguments, so the limits come from `time_parameterize`.
+
+While it runs, check the measured tilt with `world.axis_tilt` and stop above the
+tolerance. If the robot's base is not level, pass the measured vertical as
+`hold_axis_world`.
+
+## Design notes
+
+- **One speed profile per segment**, shared by all joints. A profile per joint
+  would leave the straight line in the middle of a segment.
+- **CUDA only.** There is no CPU collision path.
+- **Any robot format.** The planner takes a kinematic chain as arrays. The contract
+  is at the top of `src/planner/planner.h`.
+
+
+<!-- https://kennychufk.github.io/quiddel/guides/viewing.html -->
+
+# View and share a simulation
+
+Pictures come from [rillfacet](https://kennychufk.github.io/rillfacet/), a separate
+package: `pip install -e ".[vis]"`. Stepping without a viewer does not need it.
+
+[3D clip: Boxes fall onto a hanging bridge of planks, which sags and swings.](https://raw.githubusercontent.com/kennychufk/public-assets/main/quiddel/bridge.rfclip)
+
+## Run a demo
+
+```bash
+python examples/cloth_demo.py                          # a window
+python examples/cloth_demo.py --scene Curtain          # a scene by name or number
+python examples/rigid_demo.py compound --num-envs 16 --hetero    # a grid of different envs
+```
+
+| Demo | Shows |
+|---|---|
+| `cloth_demo.py` | Cloth: draping, waving, wind, stacks, twisting |
+| `rope_demo.py` | Ropes and rods, a braid |
+| `soft_body_demo.py` | Soft bodies of tetrahedra. `--slice` cuts them open |
+| `rigid_demo.py {box,sdf,compound}` | Boxes, joints and springs on any of the three rigid simulators |
+| `mixed_convex_demo.py` | Cylinders, spheres, wedges and compound bodies |
+
+| | Cloth, ropes, soft bodies | Rigid bodies |
+|---|---|---|
+| Pause | Space | P |
+| One step | Step button | Right arrow, while paused |
+| Pull | Ctrl + left drag | Ctrl + left drag |
+| Restart | R | Reset button |
+| Shoot a box | | Space |
+
+## Save a run
+
+With `--headless` there is no window. The suffix of `--out` says what to write:
+
+```bash
+python examples/cloth_demo.py --headless --scene Curtain --steps 1000 --out curtain.html
+python examples/cloth_demo.py --headless --scene Curtain --steps 1000 --out curtain.png
+```
+
+| Suffix | Result |
+|---|---|
+| `.html` | The whole run as one page, to orbit and scrub. It opens with a double-click, without a server, a network or a GPU, so you can mail it. |
+| `.rfclip` | The same recording for a `<rillfacet-clip>` in your own web page |
+| `.png` | A picture of the last step. Needs a Vulkan driver |
+
+Recordings show bodies in their colors, and cloth, ropes and soft bodies with the quantity
+of the scene, such as stretch. They leave out contact points and labels.
+
+## Record from your own code
+
+The recorders behind `--out` are in `quiddel.vis.record`. They step a list of scenes in the
+form the demos use:
+
+```python
+from quiddel import RigidCompoundSimulator
+from quiddel.vis.record import BodyRecorder
+
+def drop(sim):
+    sim.clear()
+    sim.add_box([100, 100, 1], density=0.0, position=[0, 0, -0.5])
+    sim.add_box([1, 1, 1], density=1.0, position=[0, 0, 3], rotation=[0.383, 0, 0, 0.924])
+    sim.finalize()
+
+sim = RigidCompoundSimulator(0)
+sim.set_gravity(0, 0, -9.81)
+recorder = BodyRecorder(sim, [("Drop", drop)])
+recorder.load_scene(0)
+for _ in range(300):
+    recorder.step()
+recorder.save("drop.html")
+```
+
+`SimulatorRecorder` does the same for `Simulator` scenes. For a loop that is not a demo
+scene, such as a policy rollout, record with rillfacet directly. The
+[agent guide](../agents.md#show-the-result) has a recipe that you can paste.
+
+Training on a server? rillfacet can also stream a running simulation to a browser: see
+[its docs](https://kennychufk.github.io/rillfacet/).
+
+## Add a scene to a demo
+
+- **Rigid demos:** a scene is a function `f(sim)` that calls `sim.clear()`, adds bodies and
+  calls `sim.finalize()`.
+- **`Simulator` demos:** a scene is a function that returns
+  `app.Scene(sim, dt, iterations, steps_per_frame, views)`. `views(v)` returns the views
+  from `quiddel.vis.views` to show, such as `ClothView`. Give each the first vertex of its
+  mesh. Optional: `pre_step(t)` moves pinned vertices, `gui(imgui)` adds controls,
+  `report()` adds text to the progress line.
+
+Append `(name, function)` to the demo's `SCENES`. z is up in all demos.
+
+
+<!-- https://kennychufk.github.io/quiddel/guides/env-snapshots.html -->
+
+# Save and load envs
+
+`save_state` copies complete envs out of a running `RigidCompoundSimulator`, and
+`load_state` puts them back into any env. An episode can then start in the middle of a
+task: at a later stage, or at a hard phase over and over.
+
+```python
+from quiddel import env_state
+
+snapshot = sim.save_state(ids)                      # one row per env in ids; None = all
+sim.load_state(snapshot, ids)                       # rewind them
+
+pool = env_state.cat([snapshot, other_snapshot])
+sim.load_state(env_state.select(pool, rows), ids)   # any rows into any envs
+torch.save(env_state.to(pool, "cpu"), path)
+```
+
+`ids` are distinct env numbers or an `[E]` bool mask. A snapshot is a plain dict of
+tensors that own their memory.
+
+**Do not call `reset_envs` for a loaded env.** It would clear what was just loaded.
+
+## What you can rely on
+
+Given the same actions and `dt`, a loaded env goes on **bit for bit** as the saved one
+did: in any env, and in any simulator of the same scene, whatever its number of envs.
+The other envs are not touched, and saving changes nothing. Contact readouts and joint
+angles are right straight after the load, without a step.
+
+## What is in a snapshot
+
+| Included | Not included |
+|---|---|
+| Poses, velocities | Solver settings (`set_…`) and gravity |
+| Friction, density scale, forces, and all per-env joint, spring, gear and transmission parameters and targets | `set_mass_properties`, which all envs share |
+| Multipliers, penalties, contacts, broken joints, unwrapped joint angles | Your own state: filters, delays, episode counters |
+
+- The parameters come along, so a loaded env keeps the randomization it was saved with.
+  To draw new values, write them after the load.
+- `load_state` refuses a snapshot of another scene. It compares bodies, hull sizes and
+  joints, but not hull coordinates, ignored pairs or solver settings. Set those up the
+  same way yourself.
+
+## Cost
+
+Both calls wait for the GPU and allocate memory. Use them when episodes end, not in
+every step. Measured on an arm and hand with 7 contacts and 25 KB per env (RTX 5070 Ti):
+
+| Envs | `save_state` | `load_state` | One `step` |
+|---|---|---|---|
+| 16 of 16 | 1.1 ms | 2.8 ms | 0.9 ms |
+| 16 of 1024 | 1.3 ms | 1.8 ms | 2.6 ms |
+| 1024 of 1024 | 1.6 ms | 3.2 ms | 2.6 ms |
+
+How the contact list is moved between envs is described in
+[Multi-env layout](../internals/multi-env.md#snapshots).
+
+
+<!-- https://kennychufk.github.io/quiddel/guides/tuning.html -->
+
+# Tune and debug a scene
+
+## Rigid bodies
+
+Defaults: 10 iterations, `set_collision_margin(0.01)`, `set_beta(1e4, 100)`,
+`set_alpha(0.99)`, `set_gamma(0.999)`.
+
+| Symptom | Change |
+|---|---|
+| Bodies rest visibly inside each other | `set_collision_margin(0.001)` to 0.002 for objects of a few cm. Fast small objects then need a smaller dt. |
+| Heavy bodies sink on impact, or stacks compress | `set_beta(1e5, ...)` or more iterations |
+| A loaded arm sags, but its joint angles are right | `set_joint_beta(1e6, 1e8)`, `set_joint_alpha(0.95)`, `set_joint_gamma(1.0)` |
+| Joint angles are off by torque / kp | That is the servo: [Motors](joints-and-drives.md#motors) |
+| A long chain with very stiff joints keeps shaking, at any iteration count | `set_articulation_solve(True)`, if there are no gears or tendons on light links |
+| Finger links shake at a limit | Negative `joint_limit_beta`: a soft stop |
+| Bodies fly apart after a reset | Write poses that do not overlap, then call `reset_envs`. Look for deep overlaps with `query_clearance`. |
+
+## Cloth and soft bodies
+
+| Symptom | Change |
+|---|---|
+| Cloth stretches like rubber | More iterations, a smaller dt, then larger `mu` and `lambda_` |
+| Wrinkles are too fine or too sharp | Larger `bending_stiffness` |
+| Motion looks as if under water | Smaller `set_damping`; it acts per step |
+| A step takes long | `ogc_redetections_last_step` and `kinematic_substeps_last_step` count the extra work. Fast motion near contacts causes both. |
+| Many iterations for a scene at rest | `set_ogc_convergence_tol(1e-2)` ends a step early [N] |
+| Soft bodies turn inside out on impact | Smaller dt, or coarser tetrahedra |
+
+`quiddel.utils.check_penetration` finds triangles that cross, for a test.
+
+## Find where two runs part
+
+The rigid simulators are deterministic: the same build, GPU model, scene and actions give the
+same bits. So if a change should not alter the physics, compare the runs bit for bit:
+
+```bash
+python -m scripts.bitexact_check dump before/      # a fixed set of scenes, about 5 s
+# ... change the code and rebuild ...
+python -m scripts.bitexact_check dump after/
+python -m scripts.bitexact_check cmp before/ after/
+```
+
+If they differ, dump the solver's state at every stage of each step and look for the first
+difference:
+
+```bash
+python examples/rigid_demo.py compound --headless --scene Stack --steps 5 --dump before/
+python scripts/compare_states.py before/ after/ --verbose
+python scripts/query_state.py before/step0002_after-dual-iter00_contacts.bin \
+                              after/step0002_after-dual-iter00_contacts.bin
+```
+
+In your own code, `enable_profuse_save(dir)` after `finalize()` writes the same files. It
+is slow. The rigid simulators have it, with these stages: `after-init`,
+`after-primal-iterNN`, `after-dual-iterNN`, `after-velocity`.
+
+To look at the contacts of a single pose without stepping, use a contact detector:
+`CompoundContactDetector`, `BoxContactDetector` or `SDFContactDetector`. They have the same
+`add_…` calls, and `detect()` in place of `step()`.
+
+## Find what is slow
+
+```bash
+python -m examples.bench_multienv --scene cup --envs 1024,4096 --warmup 150
+python scripts/kernel_times.py --reps 3 --per 50 -- \
+    python -m examples.bench_multienv --scene cup --envs 4096 --warmup 150 --steps 50 --profile
+```
+
+The first prints the time per step, the second the time of each kernel (it needs Nsight
+Systems). In your own loop, call `torch.cuda.synchronize()` before you read a clock: `step()`
+returns before the GPU is done.
+
+
+<!-- https://kennychufk.github.io/quiddel/guides/use-from-cpp.html -->
+
+# Use quiddel from C++
+
+The simulators and the path planner are a C++ library, `quiddel_sim`. The Python module
+is a thin layer over it. The library uses libtorch for its tensors, so your program links
+libtorch too.
+
+## CMake
+
+Your project must enable CUDA: `project(my_app LANGUAGES C CXX CUDA)`.
+
+```cmake
+set(QUIDDEL_BUILD_PYTHON_MODULE OFF CACHE BOOL "" FORCE)
+set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
+add_subdirectory(path/to/quiddel ${CMAKE_BINARY_DIR}/quiddel)
+
+target_link_libraries(my_app PRIVATE quiddel_sim)
+```
+
+CMake finds libtorch through the `torch` of the active Python. Without one, pass
+`-DCMAKE_PREFIX_PATH=<libtorch>`. Include paths and the ABI flag of torch reach your target
+by themselves.
+
+## Simulate
+
+```cpp
+#include "core/rigid_compound_simulator.h"
+
+RigidCompoundSimulator sim(/*device_id=*/0, /*num_envs=*/32);
+sim.set_gravity(0.0f, 0.0f, -9.81f);
+// add_box, add_body, add_revolute_joint, ... as in Python
+sim.finalize();
+sim.step(0.005f, 10);
+```
+
+`examples/cpp/mixed_convex_viewer.cpp` is a complete program with a viewer. Build it with
+`-DQUIDDEL_BUILD_VIEWER=ON`. The first configure of a build folder fetches rillfacet and
+builds its graphics library, Dawn, which takes about 10 minutes and needs Ninja, git and
+the X11 headers (`libx11-xcb-dev`). `-DDawn_DIR=<prefix>/lib/cmake/Dawn` reuses a Dawn you
+already have.
+
+## Plan a path
+
+```cpp
+#include "planner/planner.h"
+
+PlannerWorld world(sim, /*max_dist=*/0.6f);
+world.add_actor(chain);                       // a KinematicActor: the robot's kinematic tree
+
+PlanParams params;
+params.margin = 0.008f;                       // clearance to keep [m]
+params.step = 0.01;                           // distance between checked configurations [rad]
+PlanResult result = rrt_connect_plan(world, q_start, q_goal, params);
+if (result.success) {
+    TimedTrajectory trajectory =
+        time_parameterize(result.path.data(), result.n_waypoints, world.dof(), vel_limit, acc_limit);
+    trajectory.sample(t, q, qd);
+}
+```
+
+`KinematicActor` describes the robot as arrays. The top of `src/planner/planner.h` explains
+them, and how URDF and MJCF map to them.
+[Plan and execute a robot path](path-planning.md) says what the margin guarantees and how
+to run the result.
+
+The [C++ reference](../reference/index.md) lists every call.
+
+
+<!-- https://kennychufk.github.io/quiddel/concepts/contacts.html -->
+
+# Contacts
+
+How `RigidCompoundSimulator` keeps bodies apart and makes them stick or slide.
+The method is AVBD ([paper](https://doi.org/10.1145/3731195),
+[summary](../literature/AVBD.md)). How contacts are *found* is in
+[Narrow phase](../internals/narrow-phase.md).
+
+## In short
+
+- Each contact point is a **row**: a constraint error $C$, a multiplier
+  $\lambda$ (the force) and a penalty $K$ (a stiffness that grows).
+- The force is $K C + \lambda$. It can only push, and friction is limited to
+  $\mu$ times the normal force.
+- $\lambda$ and $K$ carry over between steps. This is what lets about 10
+  iterations hold a stack.
+- Resting bodies overlap by `collision_margin` (default 10 mm) plus a residual
+  that grows with the load. This is expected.
+
+## The row
+
+[diagram: Two overlapping bodies with their anchors, normal and tangent]
+
+A contact stores one anchor on each body, in that body's frame, and a frame
+$(n, t_1, t_2)$ with $n$ pointing from body b to body a. The errors at the start
+of the step are
+
+$$
+C_0 = \begin{pmatrix}
+n \cdot (x_a - x_b) + \text{margin} \\
+t_1 \cdot (x_a - x_b) \\
+t_2 \cdot (x_a - x_b)
+\end{pmatrix}
+$$
+
+The margin is added, so the normal row is satisfied when the bodies overlap by
+exactly that much. Bodies at rest therefore stay in contact, instead of
+flickering between touching and not.
+
+During the step the error is linearized around the start pose:
+
+$$ C = (1 - \alpha)\, C_0 + J\, \Delta x $$
+
+$\alpha$ (0.99) is the **stabilization**: only 1 % of the initial error is
+corrected per step. A deep overlap is pushed out gently instead of exploding.
+
+## One step
+
+[diagram: Detect, warm start, then primal and dual repeated, then velocity]
+
+1. **Detect.** Find contacts, their frames and $C_0$.
+2. **Warm start.** Match each contact to one of the previous step, and inherit
+   its $\lambda \leftarrow \alpha\gamma\lambda$ and $K \leftarrow \gamma K$.
+3. **Primal.** Move each body, one color at a time, by solving a 6×6 system for
+   its inertia plus all its rows. Bodies of one color share no row.
+4. **Dual.** With the bodies fixed, update every contact:
+
+   $$
+   F = K C + \lambda, \qquad
+   \lambda \leftarrow \operatorname{clamp}(F), \qquad
+   K \leftarrow \min(K + \beta |C|,\ K_{\max})
+   $$
+
+   Steps 3 and 4 repeat for each iteration.
+5. **Velocity.** Take it from the change in pose.
+
+Because $\lambda$ remembers the load between steps, a contact can hold a heavy
+body while $K$ stays moderate.
+
+## Why some overlap remains
+
+The warm start scales $\lambda$ by $\alpha\gamma \approx 0.989$, so each step
+loses about 1 % of the force. The $N$ iterations put it back through $K C$, and
+that needs an error to work with. The two balance at
+
+$$
+|C_0| \approx \frac{(1 - \alpha\gamma)\, F}{N K (1 - \alpha)}
+$$
+
+A 1000 kg box on four contacts settles at 26 mm of overlap: the 10 mm margin and
+a 16 mm residual. A stiffer row, from a larger $\beta$ or more iterations, leaves
+less. Joints have the same residual, which is why they have their own
+`set_joint_alpha`, `set_joint_gamma` and `set_joint_beta`.
+
+## Try it
+
+A block resting on the ground, reduced to one row in one dimension. This runs the
+same update as the kernels and matches the simulator to within 1 %
+(`tests/test_docs_demo.py`).
+
+Things to look for:
+
+- **The first steps sink.** $K$ starts at 1 N/m and has to ramp up. The overlap
+  peaks at about 110 mm with the defaults, then recovers.
+- **It settles above the margin**, by the residual of the previous section.
+- **More mass sinks deeper, and a larger β sinks less.** β is `set_beta`'s first
+  argument.
+- **The force is right even though the overlap is not zero.** It converges to the
+  weight.
+
+In the simulator, a 1000 kg box after 400 steps reads 9809 N in `contact_forces`
+against a weight of 9810 N.
+
+## Friction
+
+[diagram: The tangential force is kept inside a disk and scaled back outside it]
+
+The tangent rows use the same force $K C + \lambda$, limited to $\mu |F_n|$. The
+pair's coefficient is $\mu = \sqrt{\mu_a \mu_b}$.
+
+- **Stick:** the force is inside the limit. $\lambda$ holds the contact and $K$
+  keeps ramping. If the tangential error is also below 10 µm, the contact is
+  marked `stick` and keeps its anchors in the next step, so it does not creep.
+- **Slide:** the force is scaled back to the limit.
+
+[3D clip: Eleven boxes sliding to a stop, one after the other.](https://raw.githubusercontent.com/kennychufk/public-assets/main/quiddel/friction-slide.rfclip)
+
+## Matching contacts between steps
+
+A contact is matched by its **feature key**, which names the faces and edges that
+made it. A match inherits $\lambda$ and $K$ if:
+
+- it belongs to the same two pieces and has the same key, and
+- its normal turned by less than 45°.
+
+The friction part of $\lambda$ is written in the tangents, so those are carried
+over too. Anything unmatched starts cold, with $\lambda = 0$ and $K = 1$. So does
+every contact of an env that `reset_envs` just restarted.
+
+## Tuning
+
+| Symptom | Try |
+|---|---|
+| Heavy bodies sink on impact | Larger `beta_lin`, or more iterations |
+| Visible overlap at rest | Smaller `collision_margin`, larger `beta_lin`, or more iterations |
+
+## In the code
+
+| What | Where |
+|---|---|
+| Primal rows | `rsim_primal_body` in `src/core/rigid_simulator_kernels.cu` |
+| Dual update, friction limit, `stick` | `rsim_contact_dual_row`, same file |
+| Matching | `inherit_contact_state` in `src/core/rigid_compound_narrowphase.cu` |
+| Defaults | `RigidSimParams` in `src/core/rigid_simulator_types.h` |
+
+
+<!-- https://kennychufk.github.io/quiddel/concepts/deformables.html -->
+
+# Deformables
+
+How `Simulator` moves cloth, ropes and soft bodies, and keeps them apart. The solver is
+Vertex Block Descent ([paper](https://doi.org/10.1145/3658179)), and the contacts are Offset
+Geometric Contact ([paper](https://doi.org/10.1145/3731205)). To build a scene, see
+[Cloth, ropes and soft bodies](../guides/deformable-scenes.md).
+
+## In short
+
+- A mesh is a set of vertices with mass, held together by **elements** that act like
+  springs.
+- Each step looks for the positions with the lowest energy. It moves **one vertex at a
+  time**, and many vertices that do not affect each other in parallel.
+- Surfaces push each other away from a distance `contact_radius` on. The closer they get, the
+  harder they push.
+- No vertex may move further than about half the gap to the next surface before distances are
+  measured again. This keeps surfaces from passing through each other.
+- Contacts have no friction.
+
+## Elements
+
+[diagram: An edge resists stretch, a triangle stretch and shear, a hinge bending, a tetrahedron any strain]
+
+Every element stores its rest shape and has an energy that grows as it deforms:
+
+| Element | Energy | Parameters |
+|---|---|---|
+| Edge | $\tfrac12 k\,(l - l_0)^2$ | $k$ [N/m] per edge |
+| Triangle | $A\left(\mu\,\lVert G\rVert^2 + \tfrac{\lambda}{2}\operatorname{tr}(G)^2\right)$ | $\mu, \lambda$ [N/m] |
+| Hinge | $\tfrac12 k_{bend} \sum_{xyz} x^T Q\, x$ | $k_{bend}$ [N·m] |
+| Tetrahedron | $V\left(\mu\,\lVert G\rVert^2 + \tfrac{\lambda}{2}\operatorname{tr}(G)^2\right)$ | $\mu, \lambda$ [Pa] |
+
+$G = \tfrac12(F^T F - I)$ is the Green strain, from the deformation gradient $F$. It is zero
+for any rotated rest shape, so turning a mesh costs nothing. This is the St.
+Venant-Kirchhoff (StVK) material: $\mu$ resists shear and $\lambda$ a change of area or
+volume. StVK gets softer under strong compression, so a soft body that is squashed flat can
+turn inside out.
+
+A hinge is a pair of triangles that share an edge. $Q$ is a fixed 4×4 matrix from the rest
+shape, and the energy measures curvature. It assumes that the cloth is flat at rest: a mesh
+that starts bent tries to flatten.
+
+## One step
+
+1. **Predict.** Where would each vertex go with only its velocity, gravity and external
+   forces? Call that $\tilde x$.
+2. **Detect.** Find all surfaces that are close, and how far each vertex may move.
+3. **Solve.** Find the positions that minimize
+
+   $$ \sum_v \frac{m_v}{2\,dt^2}\,\lVert x_v - \tilde x_v \rVert^2 + E_{elastic}(x) + E_{contact}(x) $$
+
+   Each iteration visits every vertex. It takes the force $f$ and the 3×3 stiffness $H$
+   from inertia and all elements and contacts of that vertex, with the others fixed, and
+   moves it by $H^{-1} f$.
+4. **Velocity.** Take it from the change in position.
+
+Vertices that share an element or a contact must not move at the same time. The solver
+gives them different **colors** and visits one color after the other. Contacts change, so
+the colors are computed again after each detection.
+
+Each update of a vertex is built to lower the energy, so the method tolerates large time
+steps and high stiffness. With too few iterations it is **soft** rather than unstable: stiff cloth stretches,
+because each iteration carries a force only to the neighbors. More iterations or a smaller
+step make it stiffer.
+
+## Contacts
+
+Three pairs are checked: vertex against triangle, edge against edge, and vertex against the
+edge of a rope. Each surface is as if wrapped in a layer of thickness $r$, the
+`contact_radius`.
+
+[diagram: The force is a straight line from r down to half of r, and then grows without limit]
+
+With $k$ the `barrier_stiffness` and $d$ the distance, the force is
+
+$$
+F(d) = \begin{cases} k\,(r - d) & r/2 \le d < r \\ k\,r^2 / 4d & d < r/2 \end{cases}
+$$
+
+- **Between $r/2$ and $r$** it is a plain spring. Most contacts rest here: a vertex that
+  carries the weight $w$ stays at $d = r - w/k$.
+- **Below $r/2$** it is a barrier. It grows without limit, so no finite load closes the gap.
+- The two parts meet with the same force and the same slope.
+
+The force points along the shortest connection of the two surfaces. There is none along the
+surface, so nothing holds a cloth on a slope.
+
+### Why nothing passes through
+
+A force alone is not enough: a fast vertex can jump over a thin cloth within one step. So
+every vertex has a **bound**, the distance it may move.
+
+[diagram: Two surfaces, each allowed to move 0.45 of the gap between them]
+
+The bound is 0.45 (`gamma_p`) of the distance to the nearest surface. Even if both sides
+move toward each other as far as they may, a tenth of the gap is left. A vertex that wants
+to go further is stopped there. When at least 1 % (`gamma_e`) of the vertices were
+stopped, distances are measured again and the iterations go on with new bounds.
+
+Bounds do not cover everything:
+
+- **Rigid bodies** in a `Simulator` have none. A fast, thin one can pass through cloth.
+- **Surfaces closer than 0.002 r** get a small bound anyway, so that they do not freeze.
+  They can cross.
+- **Meshes that cross at the start** stay crossed.
+
+### Moving obstacles
+
+Pinned vertices go where you write them, but they have the same bounds. A step that has to
+move them far is divided into up to 32 smaller ones, in which the free vertices get out of
+the way. If the limit is reached, the obstacle stops short and goes on in the next step.
+`kinematic_lag` is the distance that is left.
+
+[3D clip: A cloth cylinder is twisted by its two ends until it wrinkles and folds onto itself.](https://raw.githubusercontent.com/kennychufk/public-assets/main/quiddel/cloth-twist.rfclip)
+
+## In the code
+
+| What | Where |
+|---|---|
+| Step | `Simulator::step`, `substep` in `src/core/simulator.cpp` |
+| Elements | `accumulate_*` in `src/core/simulator_kernels.cu`, `tet_material.cuh` |
+| Rest shapes, $Q$ | `src/core/cloth_init.cpp`, `tet_init.cpp` |
+| Contact force | `src/collision/ogc_barrier.cuh` |
+| Detection and bounds | `src/collision/ogc_contact.cu` |
+
+[Deformable solver](../internals/deformable-solver.md) describes the kernels and data. Lean
+proofs of the element formulas, the contact force and the bounds are in `lean/`.
+
+
+<!-- https://kennychufk.github.io/quiddel/internals/narrow-phase.html -->
+
+# Narrow phase
+
+How `RigidCompoundSimulator` finds contacts between convex pieces. All stages run
+on the GPU for all envs at once. The entry point is
+`RigidCompoundSimulator::detect_contacts`.
+
+## Stages
+
+| # | Stage | Launcher |
+|---|---|---|
+| 1 | World boxes, inflated by the margin: loose ones of the bodies, then exact ones of the pieces near a body they may touch | `launch_compute_world_piece_aabbs` |
+| 2 | Candidate pairs: each piece against the other body's box, then its pieces | `launch_find_piece_pair_candidates_bruteforce` |
+| 3 | Clamp counts to the arena, prefix-sum them | `launch_clamp_and_pairbase` |
+| 4 | Sort each env's pairs by piece ids | `launch_sort_active_piece_pairs_batched` |
+| 5 | Reuse last step's contacts where they are still valid | `launch_stage1_refresh_batched` |
+| 6 | Collect the pairs that need new contacts | `launch_compact_regen_pairs_batched` |
+| 7 | GJK, EPA and face clipping for those pairs | `launch_narrow_phase_gjk_batched` |
+| 8 | Number the pairs that have contacts, and count the contacts | `launch_pack_manifolds_count` |
+| 9 | Pack those pairs of all envs into one contact list and inherit last step's multipliers | `launch_pack_manifolds_fill` |
+| 10 | Build the body-to-pair index, `contact_counts` and the coloring | `launch_index_contacts` |
+
+Sorting (stage 4) makes the result independent of the order in which threads emit
+pairs. That is what makes runs reproducible bit for bit.
+
+## Recorded launches
+
+The GPU waits one to two microseconds between two kernels, which adds up over the
+forty of a step. With several envs, a step therefore replays its launches as two
+CUDA graphs (`RecordedLaunches`): stages 1 to 8, and stage 10 with the whole solve.
+Between them the host reads the counts and launches stage 9, whose size depends
+on them.
+
+- A graph repeats the pointers and parameters of its recording. The key passed to
+  `run` must hold **every** one that its launches use. With a missing one, a
+  changed parameter is ignored (`tests/test_recorded_launches.py`).
+- A launch inside a recording must not depend on a host-side count, or change host
+  state: a replay does not run the C++ code.
+- Previous and current buffers swap every step, so each graph exists twice.
+- Do not use `cudaMemsetAsync` or a device copy in a step. The GPU waits 0.5 to 1 µs
+  before and after each, but only 0.2 µs between two kernels of a graph. Let the
+  kernel that fills an array also clear it; `launch_reset_detection_counts` clears
+  the counters.
+
+`set_recorded_launches(False)` launches everything directly, bit-identical.
+
+## Growing the arena
+
+Each env has room for a fixed number of candidate pairs, 64 at first. The host
+learns the largest count only at stage 8. If an env overflowed, the arena grows
+and stages 1 to 8 run again, so no contact is lost. Nothing before the end of
+detection writes the previous step's cache, so the rerun sees the same inputs.
+
+## When contacts are reused
+
+Stage 5 keeps a pair's contacts only if **every** one of them
+
+- was sticking, and
+- is still within 4 × `collision_margin`.
+
+One sliding contact sends the whole pair to stage 7. A sliding contact has moved
+along the other surface, so its cached anchor there is out of date.
+
+## GJK, EPA and clipping
+
+- **GJK** decides whether two pieces overlap. It starts from last step's simplex.
+- **EPA** finds the depth and normal of an overlapping pair.
+- **Clipping** cuts the incident face against the reference face and keeps up to
+  4 points.
+
+GJK and EPA use one thread per pair ([why](../decisions/0001-thread-per-pair.md)).
+
+Some answers are not unique, and small changes can flip them: the normal of a pair
+that barely touches, the exact point on two flat faces, and the reference face
+when two faces are equally good. Do not take such a difference for a bug, and do
+not hide it by loosening tolerances for all pairs.
+
+## Limits
+
+| Limit | Value | Defined in |
+|---|---|---|
+| Contacts per piece pair | 4 | `piece_pair_cache.h` |
+| EPA vertices / faces | 32 / 96 | `piece_pair_cache.h` |
+| Pieces per body | 1024 | `gjk_epa_device.cuh` |
+| Faces per piece | 512 | `gjk_epa_device.cuh` |
+| Edges per piece | 65536 | `gjk_epa_device.cuh` |
+| Edges per face | 24 | `gjk_epa_device.cuh` |
+
+Feature keys are packed in one place, `gjk_epa_device.cuh`. Host and device both
+call it.
+
+## Finding a divergence
+
+Dump the solver state before and after a change, then compare:
+
+```bash
+python examples/rigid_demo.py compound --headless --scene Stack --steps 50 --dump before/
+python scripts/compare_states.py before/ after/
+```
+
+`compare_states.py` matches contacts by feature key, so their order does not
+matter.
+
+
+<!-- https://kennychufk.github.io/quiddel/internals/joint-rows.html -->
+
+# Joint rows
+
+The rows behind `add_revolute_joint`, `add_gear_constraint` and
+`add_transmission`. They run in the same primal and dual loop as
+[contacts](../concepts/contacts.md). The code is in
+`src/core/rigid_simulator_kernels.cu`, the data in `rigid_simulator_types.h`.
+
+$\hat u$ is a hinge's world axis, taken from body a. $\theta$ is its angle:
+unwrapped, so it is continuous past ±π, and 0 at the staged pose. It must turn by
+less than π in one step.
+
+## Hinge lock
+
+A hinge keeps the three ball-joint rows and adds a lock on the axis:
+
+$$ C = (\hat u_b \times \hat u_a)\, a $$
+
+with $a$ a scale factor (`torque_arm`). It is zero exactly when the axes are
+parallel, whatever the angle or the staged orientation.
+[Why not a rotation difference](../decisions/0002-hinge-lock.md).
+
+## Rows on the angle
+
+All of these act on $\theta$ and are off by default.
+
+| Row | Behavior |
+|---|---|
+| **Drive**, mode 0 | A spring-damper toward the target, force limited to ±τ_max. Under load it droops by τ/kp, like a real PD servo. |
+| **Drive**, mode 1 | A hard row limited to ±τ_max. It has no droop. |
+| **Limit** | A one-sided stop. A negative `limit_beta` makes it a spring of that stiffness. |
+| **Friction** | Coulomb friction with bound tc + mu·load. Opt-in with `enable_joint_friction()`. |
+| **Armature** | Not a row: extra inertia of body b about the axis. |
+
+Friction holds with a sticking row, like a contact. When it slips, its penalty
+drops to nearly zero. A penalty left in the system matrix would brake the slide on
+light links.
+
+## Gear
+
+$$ C = \theta_B - r\,\theta_A - c_0 $$
+
+A hard row, active in both directions. The master hinge gets the torque $r\lambda$
+and the follower $-\lambda$, so a blocked follower stalls the master. The row
+touches three bodies in a serial chain and four otherwise. All of them get
+different colors.
+
+Closed loops such as a four-bar need no special row: connect the bodies with
+ordinary hinges.
+
+## Transmission
+
+A cable over up to four hinges, pulled by a servo:
+
+$$
+s = o + \sum_k \left(c_k \theta_k + c'_k \theta_k^2\right), \qquad
+F = \operatorname{clip}\left(K (y - s) - k_d \dot s,\ F_{lo},\ F_{max}\right)
+$$
+
+Hinge $k$ gets the torque $F\, \partial s / \partial \theta_k$. The stiffness $K$
+is used directly, without a ramp or a multiplier, so the row has no dual update.
+Its matrix term is kept while the force is at $F_{max}$ and dropped while the cable
+is slack.
+
+**Servo-side friction** (`transmission_band_mu`) models the gearbox. The servo
+then needs more force to pull than to hold. With `transmission_servo_stiffness` at
+0, the friction state follows the commanded travel. Above 0, the row becomes two
+springs in series with the friction between them, at the servo horn. Then the horn
+stays put when the command backs off, and the cable force holds.
+
+The servo horn's own inertia is not modeled.
+
+## Per-env geometry
+
+After `enable_joint_geometry_per_env()`, anchors, axes and angle references have
+one copy per env. The readers index them with `e * geo_stride + j`, where
+`geo_stride` is 0 while they are shared.
+
+It cost 5.5 % of the physics step on a tendon-driven hand with an arm (4096 envs,
+RTX 5070 Ti). The cost is memory: the shared set fits in L1, the copies do not.
+[Other layouts were not faster](../decisions/0005-hinge-angle-cache.md).
+
+## Very light links
+
+Finger links of about 1e-6 kg·m² need care:
+
+- **Use soft limits** (negative `limit_beta`, about 50 N·m/rad). The multiplier of
+  a hard stop can grow without bound when the next link has to move too.
+- **Slow the gear ramp** (`beta=1e4`) when the follower can rest on its limit.
+- **Do not park a joint exactly on its limit** when a gear row drives it. Leave
+  about 5 mrad.
+- **Leave the articulation solve off** with gear or transmission rows on such
+  links. It can diverge.
+- **Ramp large commands.** A step command at full torque can diverge at
+  dt = 2 ms.
+
+
+<!-- https://kennychufk.github.io/quiddel/internals/multi-env.html -->
+
+# Multi-env layout
+
+How one `RigidCompoundSimulator` steps E environments together.
+
+## Same structure, different values
+
+All envs share the scene's **structure**. Everything that can differ between envs
+is a **value** with one entry per env.
+
+| Shared by all envs | One per env |
+|---|---|
+| Body, joint, spring and row counts | Poses and velocities |
+| Piece meshes, render topology | Friction, density scale, mass, inertia |
+| Joint topology and ignored pairs | Joint stiffness, drives, limits, armature |
+| Gravity and solver parameters, `damping` | Forces and torques applied by the agent |
+| Joint anchors and axes, by default | Multipliers, penalties, contacts, coloring |
+
+`enable_joint_geometry_per_env()` moves the anchors and axes to the right-hand
+column. Different body counts per env are not supported: the arrays are
+rectangular.
+
+## Indexing
+
+Per-env arrays are env-major: entry `(e, b)` is at `bidx(e, b, B) = e * B + b`.
+Use the helper (`types.h`) instead of a bare `[b]`. Reading `x[b]` where
+`x[bidx(e, b, B)]` is needed is the typical bug here: it gives every env the
+values of env 0, and nothing crashes.
+
+Contacts are one flat list over all envs, with **global** body ids. Contact
+kernels therefore need no env index, and a pair of body ids is unique across
+envs, which the warm start relies on.
+
+## Rules for the step path
+
+- **No allocation.** Buffers are sized at `finalize()`. The candidate and contact
+  arrays are the exception: they only grow.
+- **No host round trips to size a launch.** Launch over the capacity and let extra
+  threads return. Reading a count back stalls the GPU.
+- **One launch for all envs**, never a loop over envs.
+- **Env on the grid's X axis.** Size a per-env launch with `env_grid()` (`types.h`): CUDA
+  caps Y at 65,535 blocks.
+- **`CHECK_LAUNCH()` after every launch.** A refused launch is silent otherwise.
+- **New per-env state** that `step()` reads must be added to `state_fields()`
+  (`rigid_compound_state.cpp`), or snapshots lose it.
+
+## The oracle
+
+E copies of a scene must each reproduce the single-env run **bit for bit**, and
+must equal one another. `tests/test_multienv_oracle.py` checks this, also with
+different start poses and parameters. It catches kernels that mix up envs.
+
+`E = 1` is not a special case in the code. `RigidBoxSimulator` and
+`RigidSDFSimulator` use the same solver kernels with one env.
+
+## Resetting
+
+`reset_envs` clears an env's history but keeps its body ids. Its new contacts
+would then match the old ones and inherit their forces, so a per-env flag
+(`d_reset_cold_`) blocks the warm start for one step.
+
+## Snapshots
+
+`save_state` and `load_state` (`rigid_compound_state.cpp`) copy
+[complete envs](../guides/env-snapshots.md). Most arrays are `[E, ...]`, so a load is an
+indexed copy. The contact list needs more: it is one dense array with global body ids.
+Ids are therefore saved local to the env. A load splices the env's contacts in and links
+its cached pairs to them, because the next warm start follows those links. The candidate
+arena grows if a snapshot needs more pairs than it holds.
+
+- State that a step reads must be in `state_fields()`. `kStateVersion` goes up when a field
+  changes its meaning. `tests/test_env_state.py` compares whole snapshots.
+- The cached manifolds of the pieces are not saved. The narrow phase never marks their
+  contacts as sticking, so the first step rebuilds every pair from its simplex. If that
+  changes, they must join the snapshot.
+- Parts of varying length are padded to the widest row. `env_state.select` trims them and
+  `cat` pads them.
+
+
+<!-- https://kennychufk.github.io/quiddel/internals/articulation-solve.html -->
+
+# Joint residual and articulation solve
+
+Bodies in a jointed chain are free 6-DOF bodies that joints pull together. Two things can go
+wrong: the joints give way under load, or a stiff chain does not settle. They have different
+causes and different settings.
+
+## Residual under load
+
+A loaded hinge tilts a little. The joint angles do not show it, but the tip of an arm is lower
+than forward kinematics says. The cause is the same as for
+[overlap at rest](../concepts/contacts.md#why-some-overlap-remains): each step gives up a
+part of the multiplier, and the penalty has to win it back from an error.
+
+More iterations help, and so do stiffer rows. Solving the chain as one system does **not**:
+each step already converges, and the residual comes from the update of the multiplier.
+
+Joint rows therefore have their own settings, so that contacts stay as they are:
+
+| Call | Replaces for joints |
+|---|---|
+| `set_joint_beta(lin, ang)` | `set_beta`: how fast the penalty grows |
+| `set_joint_alpha(a)` | `set_alpha`: share of the error, and of the multiplier, that is kept |
+| `set_joint_gamma(g)` | `set_gamma`: share of the penalty that is kept |
+| `set_joint_full_lambda_warm_start(True)` | Keeps all of the multiplier. Needs `set_joint_gamma(1)` |
+
+A negative value goes back to the shared setting. Drives, limits and gears keep their own ramps.
+
+Error at the tool of a UR5e stretched out level, beyond the droop of its servos (dt = 2 ms, 10
+iterations, from a fresh build):
+
+| Joint β (lin, ang) | α, γ | After 2 s | After 10 s | Peak in a 180°/s sweep |
+|---|---|---|---|---|
+| 1e4, 1e6 | shared | 15 mm | 16 mm | 34 mm |
+| 1e6, 1e8 | shared | 1.6 mm | 1.5 mm | 3.7 mm |
+| 1e6, 1e8 | 0.95, 1 | 0.40 mm | **0.15 mm** | 2.5 mm |
+| 1e6, 1e8, full multiplier | 0.95, 1 | < 1 µm | 0.2 µm | 1.5 mm |
+
+The third row is the recommended setting. Going further has a price:
+
+- **β_ang ≥ 1e10** drowns the motor torque in float32 rounding. The shoulder drifts by
+  0.6 rad in fast sweeps.
+- **β_lin ≥ 1e7** and the **full multiplier** make joints so rigid that links which overlap by
+  mistake turn the joints instead of tilting them: a wrist ended 0.1 rad off.
+- The full multiplier also shakes for 2.5 s after a cold start if β is 1e4, 1e6.
+
+Tests: `tests/test_joint_beta.py`, `tests/test_joint_warmstart.py`.
+
+## Chains that do not settle
+
+With **very stiff** joints, solving one body at a time lets a long chain swing forever, at any
+number of iterations. `set_articulation_solve(True)` solves every jointed tree as one system
+instead. Range of the error in the last second of 6 s, at joint β 1e10, 1e12 and dt = 5 ms:
+
+| Scene | One body at a time, 10 iterations | Tree, 1 iteration | Tree, 10 iterations |
+|---|---|---|---|
+| 20 welded links, 10 m, sag at the tip | −13 to 5 mm | 3.9 to 4.0 mm | 0.30 mm |
+| 30 links on ball joints, 1000 times the mass at the end, stretch | −7.5 to −1.9 mm | 5.7 to 6.1 mm | 0.56 mm |
+
+It costs more: a UR5e at 4096 envs takes 2.9 ms per step instead of 1.0 ms at 10 iterations, and
+1.0 ms instead of 0.6 ms at 2 (RTX 5070 Ti). On a UR5e with the recommended settings above it
+changes nothing measurable, so it is off by default.
+
+### How it works
+
+At `finalize()`, `build_articulations` cuts the joints between dynamic bodies into trees of two or
+more. In each iteration, before the colors, `rsim_articulation_solve` does this per tree:
+
+1. Build the 6×6 block and the right-hand side of each body, as the normal solve does.
+2. Add the coupling block $J_a^T K J_b$ of each joint in the tree: ball, weld and hinge
+   lock rows, drives and limits.
+3. Eliminate from the leaves to the root (block LDLᵀ), then substitute back. This is the exact
+   minimum over the tree while everything else is held still.
+
+What is not in the tree acts on each body alone, as in the normal solve: joints that close a loop,
+gears, tendons, springs, contacts, and joints to the world or a pinned body. With gears or tendons
+on [very light links](joint-rows.md#very-light-links), leave it off: it can diverge.
+
+Scenes without it run exactly the same code as if it did not exist, because it is a separate
+instantiation of the kernel. Tests: `tests/test_articulation_solve.py`.
+
+
+<!-- https://kennychufk.github.io/quiddel/internals/deformable-solver.html -->
+
+# Deformable solver
+
+The code behind [Deformables](../concepts/deformables.md): `src/core/simulator.cpp`,
+`simulator_kernels.cu` and `src/collision/`. Read that page first. It has the energies, the
+contact force and the idea of the bounds.
+
+## A step
+
+`step()` divides the motion of pinned vertices into substeps. Without any, it is one:
+
+```text
+substep(dt):
+    update_query_radius()            how far the scene can move in this step
+    detect_contacts()                at the start positions
+    move pinned vertices             by as much of their way as the bounds allow
+    launch_sim_forward_step()        predict: inertia target, and a first guess
+    advance_initial_guess()          cut the guess to the bounds; go on while no contact closes
+    recolor_with_contacts()          CPU
+    for each iteration:
+        for each color: launch the vertex solve
+        truncate_to_bounds()
+        if at least max(1, gamma_e N) vertices were cut: detect and recolor again
+    update velocities
+```
+
+Reading the number of cut vertices back stalls the GPU once per iteration. So does the
+convergence test of `set_ogc_convergence_tol`.
+
+The first guess is $x + v_{prev}\,dt + g\,a\,dt^2$, where $a$ in $[0, 1]$ is the share of
+gravity that the vertex followed in the last step. A resting vertex therefore starts where it
+is, not where it would fall to.
+
+## The vertex solve
+
+`sim_vbd_solve_kernel` handles one vertex per thread and one color per launch. Adjacency
+lists in CSR form give the elements of a vertex, as pairs `(element, position of the vertex in
+it)`.
+
+| Element | Stiffness block |
+|---|---|
+| Edge | Exact, with $l_0 / l$ limited to 1. A compressed spring would otherwise step against its force |
+| Triangle | A diagonal that over-estimates the exact block by at least a factor of 2 |
+| Hinge | Exact, and constant |
+| Tetrahedron | Exact, without the part that can be negative |
+| Contact | $F'(d)\, n n^T$. The part along the surface is negative and left out |
+
+The proofs in `lean/QuiddelProofs/Soft/` cover these blocks.
+
+Rigid bodies in the scene are solved with one 6×6 system each, after the vertices.
+
+## Detection
+
+Two trees (LBVH, [Karras 2012](https://doi.org/10.2312/EGGH/HPG12/033-037)) are built from
+scratch each time, one over triangles and one over edges.
+
+| Contact | Stored per | Mirrored per |
+|---|---|---|
+| Vertex, triangle | vertex | triangle |
+| Edge, edge | both edges | |
+| Vertex, rope edge | vertex | edge |
+
+A contact acts on up to four vertices. Each of them must find it, which is what the mirrored
+lists are for.
+
+**Storage grows.** Lists have a fixed length per vertex or edge, 8 or 16 at first. A detection
+counts what did not fit. Then the lists are enlarged and the detection runs again, so no
+contact is lost.
+
+**Two radii.** `r_query` is how far the search looks. It covers the contact radius plus the
+distance that the geometry can move in the step, because a bound cannot be larger than what
+was searched. `r_detect` (1.1 r, plus the motion of rigid bodies) is how close a pair must be
+to be stored.
+
+**Filters.** A mesh is always close to itself, and not every close pair is a contact:
+
+- Elements that share a vertex are skipped. So are edges that a triangle connects.
+- A vertex near an edge or corner of a triangle must be on its front side.
+- When the closest point is a shared edge or corner, every element around it reports the same
+  contact. Only one is kept.
+
+These are simpler than the offset blocks of the paper:
+[why](../decisions/0007-ogc-contact-filters.md). They run **after** the minimum distances are
+updated, because the bounds need all geometry that is near.
+
+**Nearly parallel edges** have no stable closest point. Their force is scaled by
+$(2 - x)\,x$, with $x$ the squared cross product of the edges over 0.001 times the product of
+their squared rest lengths. The factor reaches 1 at $x = 1$.
+
+## Bounds
+
+For a vertex $v$ with incident edges $E(v)$ and triangles $T(v)$:
+
+$$ b_v = \gamma_p \min\left(d_v,\ \min_{e \in E(v)} d_e,\ \min_{t \in T(v)} d_t\right) $$
+
+Each $d$ is the distance to the nearest other geometry, at most `r_query`. The bound is at
+least 0.001 r. `truncate_to_bounds_kernel` measures the way from the positions of the last
+**detection**, not of the last iteration, and shortens it to the bound.
+
+## Colors
+
+The graph joins all vertices of each element and each contact. `recolor_with_contacts`
+downloads the contacts and colors the graph greedily on the CPU, after every detection. In
+scenes with many contacts this is a large part of the step.
+
+## Add a force
+
+1. Write `accumulate_<name>` in `simulator_kernels.cu`. It adds to a force and a 3×3
+   stiffness, which must stay positive semi-definite.
+2. Call it from `sim_vbd_solve_kernel`, and put its data into a struct in `types.h`.
+3. Add its elements to the coloring graph, or neighbors move at the same time.

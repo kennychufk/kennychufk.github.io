@@ -1,0 +1,801 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Incremental Potential Contact (IPC)" href="IPC.html"><link rel="prev" title="Offset Geometric Contact (OGC)" href="OGC.html">
+        <link rel="canonical" href="https://kennychufk.github.io/quiddel/literature/ERLEBEN_2018.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>A Methodology for Assessing Mesh-Based Contact Point Methods - Quiddel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/quiddel.css?v=0a2a5a8f" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Quiddel</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Quiddel</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">Start</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/rl-environments.html">Build a batched RL environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/joints-and-drives.html">Joints and drives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/deformable-scenes.html">Cloth, ropes and soft bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/path-planning.html">Plan and execute a robot path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/viewing.html">View and share a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/env-snapshots.html">Save and load envs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/tuning.html">Tune and debug a scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/use-from-cpp.html">Use quiddel from C++</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../concepts/index.html">Concepts</a><input aria-label="Toggle navigation of Concepts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/contacts.html">Contacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/deformables.html">Deformables</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">Reference</a><input aria-label="Toggle navigation of Reference" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidBoxSimulator.html">C++: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidCompoundSimulator.html">C++: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-RigidSDFSimulator.html">C++: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/cpp-Simulator.html">C++: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidBoxSimulator.html">Python: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidCompoundSimulator.html">Python: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-RigidSDFSimulator.html">Python: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-Simulator.html">Python: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-env-state.html">Python: env snapshots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-io.html">Python: mesh files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-planning.html">Python: path planning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-utils.html">Python: scene helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/python-vis.html">Python: viewer and recorder</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../internals/index.html">Internals</a><input aria-label="Toggle navigation of Internals" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../internals/narrow-phase.html">Narrow phase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/joint-rows.html">Joint rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/multi-env.html">Multi-env layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/articulation-solve.html">Joint residual and articulation solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/deformable-solver.html">Deformable solver</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../decisions/index.html">Decisions</a><input aria-label="Toggle navigation of Decisions" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0001-thread-per-pair.html">1. GJK and EPA use one thread per pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0002-hinge-lock.html">2. The hinge lock compares axes, not rotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0003-all-pairs-broad-phase.html">3. The compound broad phase tests all pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0004-no-general-n-body-row.html">4. No general n-body constraint row</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0005-hinge-angle-cache.html">5. Hinge angles are recomputed, not cached</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0006-maximal-coordinates.html">6. Robots use maximal coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0007-ogc-contact-filters.html">7. Cloth contacts use simple filters</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Literature</a><input aria-label="Toggle navigation of Literature" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="AVBD.html">Augmented Vertex Block Descent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VBD.html">Vertex Block Descent (VBD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OGC.html">Offset Geometric Contact (OGC)</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">A Methodology for Assessing Mesh-Based Contact Point Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="IPC.html">Incremental Potential Contact (IPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GIPC.html">GPU Incremental Potential Contact (GIPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="RIGID_IPC.html">Intersection-free Rigid Body Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="paper_summaries.html">Physics Simulation Papers Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../agents.html">Quiddel for coding agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Writing documentation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="a-methodology-for-assessing-mesh-based-contact-point-methods">
+<h1>A Methodology for Assessing Mesh-Based Contact Point Methods<a class="headerlink" href="#a-methodology-for-assessing-mesh-based-contact-point-methods" title="Link to this heading">¶</a></h1>
+<section id="citation">
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading">¶</a></h2>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@article</span><span class="p">{</span><span class="nl">Erleben2018</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{Kenny Erleben}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{Methodology for Assessing Mesh-Based Contact Point Methods}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{ACM Transactions on Graphics}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{37}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{3}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">{2018}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1145/3096239}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>DOI:</strong> <a class="reference external" href="https://doi.org/10.1145/3096239">10.1145/3096239</a>
+<strong>Reference fixtures:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/rigid-ipc/fixtures/3D/unit-tests/erleben/</span></code>
+<strong>Reference meshes:</strong> <code class="docutils literal notranslate"><span class="pre">ipc-sim/rigid-ipc/meshes/erleben/</span></code></p>
+</section>
+<hr class="docutils" />
+<section id="core-contribution">
+<h2>Core Contribution<a class="headerlink" href="#core-contribution" title="Link to this heading">¶</a></h2>
+<p>A systematic taxonomy of 6 fundamental contact geometry cases for rigid-body simulation,
+plus 3 complex benchmark scenarios (Pillar, Wall, Arch). Provides a rigorous test suite
+for evaluating contact point generation methods — specifically whether computed contact
+normals are correct even in degenerate mesh configurations (cliff edges, internal edges,
+concave contacts). Evaluates 8 existing methods and exposes their failure modes.</p>
+</section>
+<hr class="docutils" />
+<section id="fundamental-contact-geometry-cases-section-4-table-4">
+<h2>Fundamental Contact Geometry Cases (Section 4, Table 4)<a class="headerlink" href="#fundamental-contact-geometry-cases-section-4-table-4" title="Link to this heading">¶</a></h2>
+<p>All fundamental cases have an <strong>expected normal of (0, 1, 0)</strong> — straight up/down — regardless
+of mesh tessellation. Correct methods must return this normal; failure to do so indicates
+the method is sensitive to mesh topology rather than actual contact geometry.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Geometry Challenge</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Sliding Point</p></td>
+<td><p>Contact point on a flat surface; body slides laterally</p></td>
+<td><p>Tests normal stability during lateral motion; should not “stick” to interior edges</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Two Points</p></td>
+<td><p>Convex corner-on-corner contact; two geometrically distinct contact points</p></td>
+<td><p>Methods that average contact points may collapse to a single wrong point</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Point in Crack / Concave</p></td>
+<td><p>Point or ridge contacts a concave gap (crack or hole)</p></td>
+<td><p>Concave contact region; many methods fail to produce a vertical normal</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Internal Edges (flat)</p></td>
+<td><p>Flat surface subdivided by internal tessellation edges</p></td>
+<td><p>Interior edges are not contact-relevant; must be ignored</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Internal Edge (variant)</p></td>
+<td><p>Another internal-edge configuration with different mesh</p></td>
+<td><p>Same challenge as Type 4 with different topology</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Cliff / Internal Edge</p></td>
+<td><p>Surface with a vertical cliff step; body rests near the edge</p></td>
+<td><p>Cliff edges create spurious contact candidates; must be robustly filtered</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="complex-benchmark-cases-section-5">
+<h2>Complex Benchmark Cases (Section 5)<a class="headerlink" href="#complex-benchmark-cases-section-5" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pillar</p></td>
+<td><p>Stack of rigid blocks forming a static column</p></td>
+<td><p>Tests stacking stability and normal consistency under gravity</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wall</p></td>
+<td><p>Rigid blocks arranged in a wall pattern</p></td>
+<td><p>Tests broader multi-contact scenarios</p></td>
+</tr>
+<tr class="row-even"><td><p>Arch</p></td>
+<td><p>Blocks arranged in an arch (self-supporting)</p></td>
+<td><p>Tests complex load distribution through curved geometry</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Quantitative results (Table 6, Pillar benchmark):</p>
+<ul class="simple">
+<li><p><strong>Closest Points</strong>: ~97.9% quality (best performer)</p></li>
+<li><p><strong>Opposing</strong>: ~91.6%</p></li>
+<li><p><strong>Intersection</strong>: ~15.4% (poor performance)</p></li>
+<li><p>Volume-SAT, Surface-SAT, Growth, Vertex only, Consistent vertex: intermediate results</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="evaluated-methods-section-6">
+<h2>Evaluated Methods (Section 6)<a class="headerlink" href="#evaluated-methods-section-6" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Core Idea</p></th>
+<th class="head"><p>Key Weakness</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Intersection</p></td>
+<td><p>Contact point from mesh intersection region</p></td>
+<td><p>Sensitive to convex/concave geometry; poor on cliff/crack cases</p></td>
+</tr>
+<tr class="row-odd"><td><p>Closest Points</p></td>
+<td><p>Closest pair of points between meshes</p></td>
+<td><p>Works well for smooth geometry; best overall in benchmarks</p></td>
+</tr>
+<tr class="row-even"><td><p>Vertex only</p></td>
+<td><p>Only use mesh vertices as contact points</p></td>
+<td><p>Misses edge/face contacts; poor for non-vertex contact</p></td>
+</tr>
+<tr class="row-odd"><td><p>Consistent vertex</p></td>
+<td><p>Vertex contacts with consistency constraint</p></td>
+<td><p>Improved over vertex-only but still vertex-limited</p></td>
+</tr>
+<tr class="row-even"><td><p>Volume-SAT</p></td>
+<td><p>Separating axis test on volumes</p></td>
+<td><p>Struggles with concave contacts</p></td>
+</tr>
+<tr class="row-odd"><td><p>Surface-SAT</p></td>
+<td><p>Separating axis test on surface normals</p></td>
+<td><p>Better than volume-SAT but fails on internal edges</p></td>
+</tr>
+<tr class="row-even"><td><p>Opposing</p></td>
+<td><p>Contact from opposing face normals</p></td>
+<td><p>Second-best overall; robust to many degenerate cases</p></td>
+</tr>
+<tr class="row-odd"><td><p>Growth</p></td>
+<td><p>Inflate geometry to find contact region</p></td>
+<td><p>Approximation quality depends on inflation amount</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="mesh-inventory">
+<h2>Mesh Inventory<a class="headerlink" href="#mesh-inventory" title="Link to this heading">¶</a></h2>
+<p>All meshes are in <code class="docutils literal notranslate"><span class="pre">ipc-sim/rigid-ipc/meshes/erleben/</span></code>:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mesh file</p></th>
+<th class="head"><p>Verts</p></th>
+<th class="head"><p>Faces</p></th>
+<th class="head"><p>Geometry</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spike.obj</span></code></p></td>
+<td><p>5</p></td>
+<td><p>6</p></td>
+<td><p>Square 1×1 base at origin, apex at (0, 3, 0). Used upside-down (rotation [0,0,180]) as a downward spike.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wedge.obj</span></code></p></td>
+<td><p>6</p></td>
+<td><p>8</p></td>
+<td><p>Triangular prism (wedge), ~1m base, ~3m height. Used as a ridge/edge contact geometry.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cliff.obj</span></code></p></td>
+<td><p>8</p></td>
+<td><p>12</p></td>
+<td><p>Flat surface with a vertical cliff step, creating an internal cliff edge.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">crack.obj</span></code></p></td>
+<td><p>20</p></td>
+<td><p>36</p></td>
+<td><p>Flat surface with a narrow crack opening. Concave contact geometry.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hole.obj</span></code></p></td>
+<td><p>41</p></td>
+<td><p>78</p></td>
+<td><p>Flat surface with a circular hole. Concave, more complex than crack.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hole-small.obj</span></code></p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>Smaller variant of hole.obj.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">internal_edges.obj</span></code></p></td>
+<td><p>14</p></td>
+<td><p>24</p></td>
+<td><p>Flat surface tessellated with internal (non-boundary) edges that should be contact-irrelevant.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="fixture-catalog-ipc-sim-rigid-ipc-fixtures-3d-unit-tests-erleben">
+<span id="fixture-catalog-ipc-simrigid-ipcfixtures3dunit-testserleben"></span><h2>Fixture Catalog (ipc-sim/rigid-ipc/fixtures/3D/unit-tests/erleben/)<a class="headerlink" href="#fixture-catalog-ipc-sim-rigid-ipc-fixtures-3d-unit-tests-erleben" title="Link to this heading">¶</a></h2>
+<p>Each fixture tests the Rigid-IPC solver on one of Erleben’s fundamental cases.
+JSON files use <code class="docutils literal notranslate"><span class="pre">distance_barrier_rb_problem</span></code> (or <code class="docutils literal notranslate"><span class="pre">ipc_solver</span></code>) as solver,
+with <code class="docutils literal notranslate"><span class="pre">coefficient_restitution:</span> <span class="pre">-1</span></code> (perfectly inelastic).</p>
+<section id="sliding-spike-json">
+<span id="sliding-spikejson"></span><h3><code class="docutils literal notranslate"><span class="pre">sliding-spike.json</span></code><a class="headerlink" href="#sliding-spike-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 1 — Sliding Point
+<strong>Paper section:</strong> Sec. 4.1
+<strong>Geometry:</strong> Inverted spike (rotation [0,0,180]) sliding laterally at v_x=+10 m/s over a static
+plane. No gravity ([0,0,0]).
+<strong>Test:</strong> Contact normal should remain (0,1,0) throughout the slide. Interior edges of the plane
+must not cause normal fluctuation.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>spike (↓, pos=[-4.9, 2.0001, 0], v=[10,0,0])  →→→  plane (static, y=-1)
+</pre></div>
+</div>
+</section>
+<section id="sliding-wedge-json">
+<span id="sliding-wedgejson"></span><h3><code class="docutils literal notranslate"><span class="pre">sliding-wedge.json</span></code><a class="headerlink" href="#sliding-wedge-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 1 — Sliding Point
+<strong>Paper section:</strong> Sec. 4.1
+<strong>Geometry:</strong> Inverted wedge sliding at v_x=-10 m/s over a static plane. No gravity.
+<strong>Test:</strong> Ridge of wedge slides over flat surface; contact normal must stay (0,1,0).</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>wedge (↓, pos=[4.9, 2.0001, 0], v=[-10,0,0])  ←←←  plane (static, y=-1)
+</pre></div>
+</div>
+</section>
+<section id="spikes-json">
+<span id="spikesjson"></span><h3><code class="docutils literal notranslate"><span class="pre">spikes.json</span></code><a class="headerlink" href="#spikes-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 2 — Two Points (convex corner-to-corner)
+<strong>Paper section:</strong> Sec. 4.2
+<strong>Geometry:</strong> Inverted spike falls under gravity onto an upright static spike. Apex-to-apex contact.
+<strong>Test:</strong> Two convex singular contact points meeting; methods that average or collapse to one point
+will fail.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>spike (↓, pos=[0, 3.0001, 0])  falls onto  spike (↑, static, pos=[0, -3, 0])
+</pre></div>
+</div>
+</section>
+<section id="spike-and-wedge-json">
+<span id="spike-and-wedgejson"></span><h3><code class="docutils literal notranslate"><span class="pre">spike-and-wedge.json</span></code><a class="headerlink" href="#spike-and-wedge-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 2 — Two Points (convex corner-to-corner)
+<strong>Paper section:</strong> Sec. 4.2
+<strong>Geometry:</strong> Inverted spike falls under gravity onto a static upright wedge.
+<strong>Test:</strong> Apex-to-ridge contact; geometry mismatch between point and edge contact.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>spike (↓, pos=[0, 3.0001, 0])  falls onto  wedge (↑, static, pos=[0, -3, 0])
+</pre></div>
+</div>
+</section>
+<section id="wedges-json">
+<span id="wedgesjson"></span><h3><code class="docutils literal notranslate"><span class="pre">wedges.json</span></code><a class="headerlink" href="#wedges-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 2 — Two Points (convex corner-to-corner)
+<strong>Paper section:</strong> Sec. 4.2
+<strong>Geometry:</strong> Inverted wedge falls under gravity onto a static upright wedge. Ridge-to-ridge contact.
+<strong>Test:</strong> Two linear ridges meeting; degenerate edge-edge contact configuration.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>wedge (↓, pos=[0, 3.0001, 0])  falls onto  wedge (↑, static, pos=[0, -3, 0])
+</pre></div>
+</div>
+</section>
+<section id="spike-in-crack-json">
+<span id="spike-in-crackjson"></span><h3><code class="docutils literal notranslate"><span class="pre">spike-in-crack.json</span></code><a class="headerlink" href="#spike-in-crack-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 3 — Point in Crack (concave)
+<strong>Paper section:</strong> Sec. 4.3
+<strong>Geometry:</strong> Inverted spike falls into a static crack surface with lateral force pushing it into the gap.
+Has both gravity and initial lateral velocity + constant x-force.
+<strong>Test:</strong> Concave contact — spike apex enters the crack; normal should still be (0,1,0) from the
+flat crack surface, not a sidewall normal.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>spike (↓, pos=[0, 2.0001, 0], v=[1,0,0], force=[1,0,0])  into  crack.obj (static, y=-1)
+</pre></div>
+</div>
+</section>
+<section id="spike-in-hole-json">
+<span id="spike-in-holejson"></span><h3><code class="docutils literal notranslate"><span class="pre">spike-in-hole.json</span></code><a class="headerlink" href="#spike-in-hole-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 3 — Point in Crack (concave)
+<strong>Paper section:</strong> Sec. 4.3
+<strong>Geometry:</strong> Inverted spike with lateral velocity falls into a static hole surface.
+<strong>Test:</strong> Similar to spike-in-crack but with rotationally symmetric hole geometry.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>spike (↓, pos=[0, 2.0001, 0], v=[1,0,0])  into  hole.obj (static, y=-1)
+</pre></div>
+</div>
+</section>
+<section id="wedge-in-crack-json">
+<span id="wedge-in-crackjson"></span><h3><code class="docutils literal notranslate"><span class="pre">wedge-in-crack.json</span></code><a class="headerlink" href="#wedge-in-crack-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 3 — Point in Crack (concave)
+<strong>Paper section:</strong> Sec. 4.3
+<strong>Geometry:</strong> Inverted wedge with lateral velocity and constant x-force falls into a static crack.
+Uses explicit <code class="docutils literal notranslate"><span class="pre">ipc_solver</span></code>. Longer max_time=3s for complex dynamics.
+<strong>Test:</strong> Ridge entering a crack — worst-case concave contact with extended geometry.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>wedge (↓, pos=[0, 2.001, 0], v=[1,0,0], force=[10,0,0])  into  crack.obj (static, y=-1)
+</pre></div>
+</div>
+</section>
+<section id="internal-edges-json">
+<span id="internal-edgesjson"></span><h3><code class="docutils literal notranslate"><span class="pre">internal-edges.json</span></code><a class="headerlink" href="#internal-edges-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 4/5 — Internal Edges
+<strong>Paper section:</strong> Sec. 4.4
+<strong>Geometry:</strong> Unit cube (cube.obj) rests on a flat surface tessellated with interior edges
+(<code class="docutils literal notranslate"><span class="pre">internal_edges.obj</span></code>). Uses <code class="docutils literal notranslate"><span class="pre">ipc_solver</span></code>. max_time=5s (long rest test).
+<strong>Test:</strong> Interior tessellation edges of the static surface should not perturb the contact normal.
+Normal must be (0,1,0) not a random interior edge normal.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cube</span> <span class="p">(</span><span class="n">pos</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>  <span class="n">rests</span> <span class="n">on</span>  <span class="n">internal_edges</span><span class="o">.</span><span class="n">obj</span> <span class="p">(</span><span class="n">static</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="cliff-edges-json">
+<span id="cliff-edgesjson"></span><h3><code class="docutils literal notranslate"><span class="pre">cliff-edges.json</span></code><a class="headerlink" href="#cliff-edges-json" title="Link to this heading">¶</a></h3>
+<p><strong>Paper case:</strong> Type 6 — Cliff / Internal Edge
+<strong>Paper section:</strong> Sec. 4.5
+<strong>Geometry:</strong> Unit cube rests on a surface that includes a cliff step (<code class="docutils literal notranslate"><span class="pre">cliff.obj</span></code>).
+Uses <code class="docutils literal notranslate"><span class="pre">ipc_solver</span></code>. max_time=2.5s.
+<strong>Test:</strong> The cliff edge is a sharp geometric discontinuity. Contact methods that generate
+contacts at cliff edges produce incorrect normals; the cube should rest stably on the flat
+portion with normal (0,1,0).</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cube</span> <span class="p">(</span><span class="n">pos</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>  <span class="n">rests</span> <span class="n">on</span>  <span class="n">cliff</span><span class="o">.</span><span class="n">obj</span> <span class="p">(</span><span class="n">static</span><span class="p">,</span> <span class="n">y</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="key-failure-modes-section-7-qualitative-results">
+<span id="key-failure-modes-section-7--qualitative-results"></span><h2>Key Failure Modes (Section 7 — Qualitative Results)<a class="headerlink" href="#key-failure-modes-section-7-qualitative-results" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Cliff edges</strong>: Methods that treat cliff edges as contact candidates produce incorrect
+horizontal normals or spurious tangential forces. A cube resting on a flat surface near a
+cliff should not “feel” the cliff edge.</p></li>
+<li><p><strong>Internal edges</strong>: Interior tessellation edges that divide a flat surface are not geometric
+features — methods that respond to them produce normal noise.</p></li>
+<li><p><strong>Concave contacts (Type 3)</strong>: Most methods are designed for convex geometry. A spike or
+wedge entering a crack sees concave contact geometry; correct normals require understanding
+that contact is on the top flat face, not the crack walls.</p></li>
+<li><p><strong>Two-point degenerate contact (Type 2)</strong>: Apex-to-apex or apex-to-ridge contact has no
+well-defined face normal. Methods that require face adjacency or average contact normals
+produce wrong results.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="notation-map">
+<h2>Notation Map<a class="headerlink" href="#notation-map" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Paper symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Code / JSON identifier</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>n</p></td>
+<td><p>Contact normal vector</p></td>
+<td><p>normal in contact response</p></td>
+</tr>
+<tr class="row-odd"><td><p>d</p></td>
+<td><p>Penetration depth</p></td>
+<td><p>penetration_depth</p></td>
+</tr>
+<tr class="row-even"><td><p>p</p></td>
+<td><p>Contact point (world space)</p></td>
+<td><p>contact_point</p></td>
+</tr>
+<tr class="row-odd"><td><p>Φ</p></td>
+<td><p>Contact gap function</p></td>
+<td><p>distance_barrier in rb_problem</p></td>
+</tr>
+<tr class="row-even"><td><p>κ</p></td>
+<td><p>Barrier stiffness parameter</p></td>
+<td><p>barrier_stiffness</p></td>
+</tr>
+<tr class="row-odd"><td><p>ĝ</p></td>
+<td><p>Expected normal (always (0,1,0) in all cases)</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="what-s-missing-notes-for-implementers">
+<span id="whats-missing--notes-for-implementers"></span><h2>What’s Missing / Notes for Implementers<a class="headerlink" href="#what-s-missing-notes-for-implementers" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>No ground-truth normal checking in fixtures</strong>: The JSON fixtures do not programmatically
+assert the contact normal. Validation requires manual inspection of simulation output or
+a separate test harness comparing computed normals to the expected (0,1,0).</p></li>
+<li><p><strong>2D vs 3D</strong>: The paper covers both 2D and 3D cases. The Rigid-IPC fixtures are all 3D.
+The 2D fundamental cases (point-on-line, etc.) have no corresponding fixtures.</p></li>
+<li><p><strong>hole-small.obj</strong>: There is a <code class="docutils literal notranslate"><span class="pre">hole-small.obj</span></code> mesh but no corresponding fixture JSON.
+This mesh may have been used in earlier testing or 2D variants.</p></li>
+<li><p><strong>solver override</strong>: <code class="docutils literal notranslate"><span class="pre">wedge-in-crack.json</span></code>, <code class="docutils literal notranslate"><span class="pre">internal-edges.json</span></code>, and <code class="docutils literal notranslate"><span class="pre">cliff-edges.json</span></code>
+explicitly set <code class="docutils literal notranslate"><span class="pre">&quot;solver&quot;:</span> <span class="pre">&quot;ipc_solver&quot;</span></code>, while the other fixtures use the default
+<code class="docutils literal notranslate"><span class="pre">distance_barrier_rb_problem</span></code> solver. This suggests the harder concave/cliff cases
+require the full IPC solver rather than a simplified distance barrier approach.</p></li>
+<li><p><strong>No expected-normal assertions</strong>: The test suite is qualitative — it tests that the
+simulation doesn’t blow up or interpenetrate, not that the normals are exactly (0,1,0).
+Erleben’s paper provides the ground truth; the Rigid-IPC fixtures verify robustness.</p></li>
+</ol>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="IPC.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Incremental Potential Contact (IPC)</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="OGC.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Offset Geometric Contact (OGC)</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">A Methodology for Assessing Mesh-Based Contact Point Methods</a><ul>
+<li><a class="reference internal" href="#citation">Citation</a></li>
+<li><a class="reference internal" href="#core-contribution">Core Contribution</a></li>
+<li><a class="reference internal" href="#fundamental-contact-geometry-cases-section-4-table-4">Fundamental Contact Geometry Cases (Section 4, Table 4)</a></li>
+<li><a class="reference internal" href="#complex-benchmark-cases-section-5">Complex Benchmark Cases (Section 5)</a></li>
+<li><a class="reference internal" href="#evaluated-methods-section-6">Evaluated Methods (Section 6)</a></li>
+<li><a class="reference internal" href="#mesh-inventory">Mesh Inventory</a></li>
+<li><a class="reference internal" href="#fixture-catalog-ipc-sim-rigid-ipc-fixtures-3d-unit-tests-erleben">Fixture Catalog (ipc-sim/rigid-ipc/fixtures/3D/unit-tests/erleben/)</a><ul>
+<li><a class="reference internal" href="#sliding-spike-json"><code class="docutils literal notranslate"><span class="pre">sliding-spike.json</span></code></a></li>
+<li><a class="reference internal" href="#sliding-wedge-json"><code class="docutils literal notranslate"><span class="pre">sliding-wedge.json</span></code></a></li>
+<li><a class="reference internal" href="#spikes-json"><code class="docutils literal notranslate"><span class="pre">spikes.json</span></code></a></li>
+<li><a class="reference internal" href="#spike-and-wedge-json"><code class="docutils literal notranslate"><span class="pre">spike-and-wedge.json</span></code></a></li>
+<li><a class="reference internal" href="#wedges-json"><code class="docutils literal notranslate"><span class="pre">wedges.json</span></code></a></li>
+<li><a class="reference internal" href="#spike-in-crack-json"><code class="docutils literal notranslate"><span class="pre">spike-in-crack.json</span></code></a></li>
+<li><a class="reference internal" href="#spike-in-hole-json"><code class="docutils literal notranslate"><span class="pre">spike-in-hole.json</span></code></a></li>
+<li><a class="reference internal" href="#wedge-in-crack-json"><code class="docutils literal notranslate"><span class="pre">wedge-in-crack.json</span></code></a></li>
+<li><a class="reference internal" href="#internal-edges-json"><code class="docutils literal notranslate"><span class="pre">internal-edges.json</span></code></a></li>
+<li><a class="reference internal" href="#cliff-edges-json"><code class="docutils literal notranslate"><span class="pre">cliff-edges.json</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#key-failure-modes-section-7-qualitative-results">Key Failure Modes (Section 7 — Qualitative Results)</a></li>
+<li><a class="reference internal" href="#notation-map">Notation Map</a></li>
+<li><a class="reference internal" href="#what-s-missing-notes-for-implementers">What’s Missing / Notes for Implementers</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

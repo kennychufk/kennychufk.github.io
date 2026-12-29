@@ -1,0 +1,637 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="C++: RigidCompoundSimulator" href="cpp-RigidCompoundSimulator.html"><link rel="prev" title="Reference" href="index.html">
+        <link rel="canonical" href="https://kennychufk.github.io/quiddel/reference/cpp-RigidBoxSimulator.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>C++: RigidBoxSimulator - Quiddel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/quiddel.css?v=0a2a5a8f" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Quiddel</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Quiddel</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">Start</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/rl-environments.html">Build a batched RL environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/joints-and-drives.html">Joints and drives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/deformable-scenes.html">Cloth, ropes and soft bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/path-planning.html">Plan and execute a robot path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/viewing.html">View and share a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/env-snapshots.html">Save and load envs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/tuning.html">Tune and debug a scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/use-from-cpp.html">Use quiddel from C++</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../concepts/index.html">Concepts</a><input aria-label="Toggle navigation of Concepts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/contacts.html">Contacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/deformables.html">Deformables</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">C++: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidCompoundSimulator.html">C++: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidSDFSimulator.html">C++: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-Simulator.html">C++: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidBoxSimulator.html">Python: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidCompoundSimulator.html">Python: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidSDFSimulator.html">Python: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-Simulator.html">Python: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-env-state.html">Python: env snapshots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-io.html">Python: mesh files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-planning.html">Python: path planning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-utils.html">Python: scene helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-vis.html">Python: viewer and recorder</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../internals/index.html">Internals</a><input aria-label="Toggle navigation of Internals" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../internals/narrow-phase.html">Narrow phase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/joint-rows.html">Joint rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/multi-env.html">Multi-env layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/articulation-solve.html">Joint residual and articulation solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/deformable-solver.html">Deformable solver</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../decisions/index.html">Decisions</a><input aria-label="Toggle navigation of Decisions" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0001-thread-per-pair.html">1. GJK and EPA use one thread per pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0002-hinge-lock.html">2. The hinge lock compares axes, not rotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0003-all-pairs-broad-phase.html">3. The compound broad phase tests all pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0004-no-general-n-body-row.html">4. No general n-body constraint row</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0005-hinge-angle-cache.html">5. Hinge angles are recomputed, not cached</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0006-maximal-coordinates.html">6. Robots use maximal coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0007-ogc-contact-filters.html">7. Cloth contacts use simple filters</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../literature/index.html">Literature</a><input aria-label="Toggle navigation of Literature" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../literature/AVBD.html">Augmented Vertex Block Descent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/VBD.html">Vertex Block Descent (VBD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/OGC.html">Offset Geometric Contact (OGC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/ERLEBEN_2018.html">A Methodology for Assessing Mesh-Based Contact Point Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/IPC.html">Incremental Potential Contact (IPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/GIPC.html">GPU Incremental Potential Contact (GIPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/RIGID_IPC.html">Intersection-free Rigid Body Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/paper_summaries.html">Physics Simulation Papers Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../agents.html">Quiddel for coding agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Writing documentation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="c-rigidboxsimulator">
+<h1>C++: RigidBoxSimulator<a class="headerlink" href="#c-rigidboxsimulator" title="Link to this heading">¶</a></h1>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv417RigidBoxSimulator">
+<span id="_CPPv317RigidBoxSimulator"></span><span id="_CPPv217RigidBoxSimulator"></span><span id="RigidBoxSimulator"></span><span class="target" id="classRigidBoxSimulator"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">RigidBoxSimulator</span></span></span><a class="headerlink" href="#_CPPv417RigidBoxSimulator" title="Link to this definition">¶</a><br /></dt>
+<dd><p>AVBD simulator for boxes, in a single env. </p>
+<p>Contacts come from an oriented-box SAT test on the CPU, so every step copies body state to the host. For many envs or other shapes use RigidCompoundSimulator. Usage: <code class="docutils literal notranslate"><span class="pre">add_*</span></code>, then finalize(), then step().</p>
+<p>Conventions, unless a member says otherwise:<ul class="simple">
+<li><p>Units are SI. Quaternions are (x, y, z, w).</p></li>
+<li><p>Tensor getters return zero-copy CUDA views of the current state. clear() and shoot_box() invalidate them.</p></li>
+<li><p>Body ids are indices in add order; -1 is the world.</p></li>
+</ul>
+</p>
+<p>Contact rows: docs/concepts/contacts.md. </p>
+<p>Subclassed by <a class="reference internal" href="#classBoxContactDetector"><span class="std std-ref">BoxContactDetector</span></a></p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-scene-construction-(before-finalize)">Scene construction (before finalize)</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator7add_boxERKNSt5arrayIfXL3EEEEffRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL4EEEERKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEb">
+<span id="_CPPv3N17RigidBoxSimulator7add_boxERKNSt5arrayIfXL3EEEEffRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL4EEEERKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEb"></span><span id="_CPPv2N17RigidBoxSimulator7add_boxERKNSt5arrayIfX3EEEffRKNSt5arrayIfX3EEERKNSt5arrayIfX4EEERKNSt5arrayIfX3EEERKNSt5arrayIfX3EEEb"></span><span id="RigidBoxSimulator::add_box__std::array:float.3:CR.float.float.std::array:float.3:CR.std::array:float.4:CR.std::array:float.3:CR.std::array:float.3:CR.b"></span><span class="target" id="classRigidBoxSimulator_1add5e4a1f6e37f7128e18d26b61c88751"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_box</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">size</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">density</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">friction</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.5f</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">position</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">rotation</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">}</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">velocity_lin</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">velocity_ang</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="p"><span class="pre">{</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">}</span></span>, <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">pinned</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="k"><span class="pre">false</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator7add_boxERKNSt5arrayIfXL3EEEEffRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL4EEEERKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEb" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Adds a box with full edge lengths <code class="docutils literal notranslate"><span class="pre">size</span></code>; returns its id. Zero density pins it. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator9add_jointEiiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEfff">
+<span id="_CPPv3N17RigidBoxSimulator9add_jointEiiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEfff"></span><span id="_CPPv2N17RigidBoxSimulator9add_jointEiiRKNSt5arrayIfX3EEERKNSt5arrayIfX3EEEfff"></span><span id="RigidBoxSimulator::add_joint__i.i.std::array:float.3:CR.std::array:float.3:CR.float.float.float"></span><span class="target" id="classRigidBoxSimulator_1a855223609d5d7797c9287f4aa902fd1f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_joint</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">body_a</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">body_b</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">anchor_a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">anchor_b</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">stiffness_lin</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1e30f</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">stiffness_ang</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.0f</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">fracture_force</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">1e30f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator9add_jointEiiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEfff" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Adds a ball joint (<code class="docutils literal notranslate"><span class="pre">stiffness_ang</span> <span class="pre">==</span> <span class="pre">0</span></code>) or a weld (<code class="docutils literal notranslate"><span class="pre">stiffness_ang</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>). </p>
+<p>Anchors are body-local. Jointed bodies do not collide until the joint breaks, which it does above <code class="docutils literal notranslate"><span class="pre">fracture_force</span></code> [N]. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator10add_springEiiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEff">
+<span id="_CPPv3N17RigidBoxSimulator10add_springEiiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEff"></span><span id="_CPPv2N17RigidBoxSimulator10add_springEiiRKNSt5arrayIfX3EEERKNSt5arrayIfX3EEEff"></span><span id="RigidBoxSimulator::add_spring__i.i.std::array:float.3:CR.std::array:float.3:CR.float.float"></span><span class="target" id="classRigidBoxSimulator_1a91cc48d12f7f85b7f9ec42a4743d9a91"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add_spring</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">body_a</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">body_b</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">anchor_a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">anchor_b</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">stiffness</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">rest_length</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="o"><span class="pre">-</span></span><span class="m"><span class="pre">1.0f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator10add_springEiiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEff" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Adds a spring; a negative <code class="docutils literal notranslate"><span class="pre">rest_length</span></code> uses the staged distance. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator16ignore_collisionEii">
+<span id="_CPPv3N17RigidBoxSimulator16ignore_collisionEii"></span><span id="_CPPv2N17RigidBoxSimulator16ignore_collisionEii"></span><span id="RigidBoxSimulator::ignore_collision__i.i"></span><span class="target" id="classRigidBoxSimulator_1a61fd27471456c8c8a168f6a50649e5fb"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ignore_collision</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">body_a</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">body_b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator16ignore_collisionEii" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Disables contacts between two bodies. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator8finalizeEv">
+<span id="_CPPv3N17RigidBoxSimulator8finalizeEv"></span><span id="_CPPv2N17RigidBoxSimulator8finalizeEv"></span><span id="RigidBoxSimulator::finalize"></span><span class="target" id="classRigidBoxSimulator_1ad4ab15c919aadee9ef049a2bf08abc38"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">finalize</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator8finalizeEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Uploads the scene to the GPU; required before stepping. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator5clearEv">
+<span id="_CPPv3N17RigidBoxSimulator5clearEv"></span><span id="_CPPv2N17RigidBoxSimulator5clearEv"></span><span id="RigidBoxSimulator::clear"></span><span class="target" id="classRigidBoxSimulator_1ade0089b5ea19d68c60be76ca1d888553"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator5clearEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Removes every body and constraint. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-stepping">Stepping</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator4stepEfi">
+<span id="_CPPv3N17RigidBoxSimulator4stepEfi"></span><span id="_CPPv2N17RigidBoxSimulator4stepEfi"></span><span id="RigidBoxSimulator::step__float.i"></span><span class="target" id="classRigidBoxSimulator_1ac2bed513e92d3bd499671bc6fd6c4f02"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">step</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dt</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">num_iterations</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">10</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator4stepEfi" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Advances by <code class="docutils literal notranslate"><span class="pre">dt</span></code> seconds with <code class="docutils literal notranslate"><span class="pre">num_iterations</span></code> AVBD iterations. </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-interaction">Interaction</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator4pickERKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEE">
+<span id="_CPPv3N17RigidBoxSimulator4pickERKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEE"></span><span id="_CPPv2N17RigidBoxSimulator4pickERKNSt5arrayIfX3EEERKNSt5arrayIfX3EEE"></span><span id="RigidBoxSimulator::pick__std::array:float.3:CR.std::array:float.3:CR"></span><span class="target" id="classRigidBoxSimulator_1a4e21db2e065ccd7b86f1a26e08f27961"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">pair</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">int</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">pick</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">origin</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">direction</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator4pickERKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Returns the first non-pinned body hit by a ray and the hit point in that body’s frame; the id is -1 on a miss. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator9shoot_boxERKNSt5arrayIfXL3EEEEffRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEE">
+<span id="_CPPv3N17RigidBoxSimulator9shoot_boxERKNSt5arrayIfXL3EEEEffRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEE"></span><span id="_CPPv2N17RigidBoxSimulator9shoot_boxERKNSt5arrayIfX3EEEffRKNSt5arrayIfX3EEERKNSt5arrayIfX3EEE"></span><span id="RigidBoxSimulator::shoot_box__std::array:float.3:CR.float.float.std::array:float.3:CR.std::array:float.3:CR"></span><span class="target" id="classRigidBoxSimulator_1a735db9076d4f9edbf3ff22a793638f8d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">shoot_box</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">size</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">density</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">friction</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">position</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">velocity</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator9shoot_boxERKNSt5arrayIfXL3EEEEffRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Adds a moving box to a finalized scene and returns its id. </p>
+<p>Rebuilds all device state. Zero density pins the box. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator8set_dragEiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEf">
+<span id="_CPPv3N17RigidBoxSimulator8set_dragEiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEf"></span><span id="_CPPv2N17RigidBoxSimulator8set_dragEiRKNSt5arrayIfX3EEERKNSt5arrayIfX3EEEf"></span><span id="RigidBoxSimulator::set_drag__i.std::array:float.3:CR.std::array:float.3:CR.float"></span><span class="target" id="classRigidBoxSimulator_1a242649fc13b422454955c6ce3ca11ea8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_drag</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">body_idx</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">local_anchor</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">array</span></span><span class="p"><span class="pre">&lt;</span></span><span class="kt"><span class="pre">float</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">world_target</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">stiffness</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">5000.0f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator8set_dragEiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEf" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Pulls a body-local anchor toward a world target with a spring. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator10clear_dragEv">
+<span id="_CPPv3N17RigidBoxSimulator10clear_dragEv"></span><span id="_CPPv2N17RigidBoxSimulator10clear_dragEv"></span><span id="RigidBoxSimulator::clear_drag"></span><span class="target" id="classRigidBoxSimulator_1a70419d3c48e53acb4669a657d3d01a77"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">clear_drag</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator10clear_dragEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>ends the pull of set_drag() </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-solver-parameters">Solver parameters</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator11set_gravityEfff">
+<span id="_CPPv3N17RigidBoxSimulator11set_gravityEfff"></span><span id="_CPPv2N17RigidBoxSimulator11set_gravityEfff"></span><span id="RigidBoxSimulator::set_gravity__float.float.float"></span><span class="target" id="classRigidBoxSimulator_1a5e48a93f936365717ba25f6b4cea2716"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_gravity</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">gx</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">gy</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">gz</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator11set_gravityEfff" title="Link to this definition">¶</a><br /></dt>
+<dd><p>[m/s²], default (0, -9.81, 0) </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator11set_dampingEf">
+<span id="_CPPv3N17RigidBoxSimulator11set_dampingEf"></span><span id="_CPPv2N17RigidBoxSimulator11set_dampingEf"></span><span id="RigidBoxSimulator::set_damping__float"></span><span class="target" id="classRigidBoxSimulator_1a5559fb927c52d7bbbf466c86dea57bd3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_damping</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">damping</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator11set_dampingEf" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Share of the velocity removed each step (default 0). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator9set_alphaEf">
+<span id="_CPPv3N17RigidBoxSimulator9set_alphaEf"></span><span id="_CPPv2N17RigidBoxSimulator9set_alphaEf"></span><span id="RigidBoxSimulator::set_alpha__float"></span><span class="target" id="classRigidBoxSimulator_1a64d6e6fed31eb00c0d8a8450375e9a34"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_alpha</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">alpha</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator9set_alphaEf" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Stabilization α (AVBD Eq. 18): the share of the initial error left in place. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator8set_betaEff">
+<span id="_CPPv3N17RigidBoxSimulator8set_betaEff"></span><span id="_CPPv2N17RigidBoxSimulator8set_betaEff"></span><span id="RigidBoxSimulator::set_beta__float.float"></span><span class="target" id="classRigidBoxSimulator_1a2689df4e1bda5d9a93fd1fcc669335a5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_beta</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">beta_lin</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">beta_ang</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator8set_betaEff" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Penalty ramps β (AVBD Eq. 12) of linear and angular rows. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator9set_gammaEf">
+<span id="_CPPv3N17RigidBoxSimulator9set_gammaEf"></span><span id="_CPPv2N17RigidBoxSimulator9set_gammaEf"></span><span id="RigidBoxSimulator::set_gamma__float"></span><span class="target" id="classRigidBoxSimulator_1a51c1a39c1c3c40e4bf7d04650e209c84"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_gamma</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">gamma</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator9set_gammaEf" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Warm-start decay γ (AVBD Eq. 19). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator20set_sequential_solveEb">
+<span id="_CPPv3N17RigidBoxSimulator20set_sequential_solveEb"></span><span id="_CPPv2N17RigidBoxSimulator20set_sequential_solveEb"></span><span id="RigidBoxSimulator::set_sequential_solve__b"></span><span class="target" id="classRigidBoxSimulator_1a2d348580444129003fb3f5b1655b0b80"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_sequential_solve</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">enable</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator20set_sequential_solveEb" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Solves one body at a time, last added first, instead of one color at a time. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator15set_fused_solveEb">
+<span id="_CPPv3N17RigidBoxSimulator15set_fused_solveEb"></span><span id="_CPPv2N17RigidBoxSimulator15set_fused_solveEb"></span><span id="RigidBoxSimulator::set_fused_solve__b"></span><span class="target" id="classRigidBoxSimulator_1aa244d0ac0d104bf29788f2b0c0849015"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">set_fused_solve</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">enable</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator15set_fused_solveEb" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Runs all iterations in one launch per step (default on). </p>
+<p>Off uses one launch per color, bit-identical (tests/test_fused_solve.py). </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator19enable_profuse_saveERKNSt6stringE">
+<span id="_CPPv3N17RigidBoxSimulator19enable_profuse_saveERKNSt6stringE"></span><span id="_CPPv2N17RigidBoxSimulator19enable_profuse_saveERKNSt6stringE"></span><span id="RigidBoxSimulator::enable_profuse_save__ssCR"></span><span class="target" id="classRigidBoxSimulator_1a94149247b1bc43292cdab50686e939c3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">enable_profuse_save</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">output_dir</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator19enable_profuse_saveERKNSt6stringE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Dumps solver state at every stage to <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> for scripts/compare_states.py. </p>
+<p>Uses the per-color launches. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator20disable_profuse_saveEv">
+<span id="_CPPv3N17RigidBoxSimulator20disable_profuse_saveEv"></span><span id="_CPPv2N17RigidBoxSimulator20disable_profuse_saveEv"></span><span id="RigidBoxSimulator::disable_profuse_save"></span><span class="target" id="classRigidBoxSimulator_1a89b499fb5b192d624869a47608c5fecb"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">disable_profuse_save</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator20disable_profuse_saveEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>ends the dumps of enable_profuse_save() </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-body-state">Body state</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator13get_positionsEv">
+<span id="_CPPv3N17RigidBoxSimulator13get_positionsEv"></span><span id="_CPPv2N17RigidBoxSimulator13get_positionsEv"></span><span id="RigidBoxSimulator::get_positions"></span><span class="target" id="classRigidBoxSimulator_1ad97ee3a65050c5b1aa80913b09fe0e74"></span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_positions</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator13get_positionsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[B*8,</span> <span class="pre">3]</span></code> world vertices, updated by step() </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator16get_translationsEv">
+<span id="_CPPv3N17RigidBoxSimulator16get_translationsEv"></span><span id="_CPPv2N17RigidBoxSimulator16get_translationsEv"></span><span id="RigidBoxSimulator::get_translations"></span><span class="target" id="classRigidBoxSimulator_1a49e09461ed65e35fa4b0091f5bafa481"></span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_translations</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator16get_translationsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">3]</span></code> COM positions, writable </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator13get_rotationsEv">
+<span id="_CPPv3N17RigidBoxSimulator13get_rotationsEv"></span><span id="_CPPv2N17RigidBoxSimulator13get_rotationsEv"></span><span id="RigidBoxSimulator::get_rotations"></span><span class="target" id="classRigidBoxSimulator_1a09714467173687fe0a94b8352e49106f"></span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_rotations</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator13get_rotationsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">4]</span></code> quaternions, writable </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator18get_velocities_linEv">
+<span id="_CPPv3N17RigidBoxSimulator18get_velocities_linEv"></span><span id="_CPPv2N17RigidBoxSimulator18get_velocities_linEv"></span><span id="RigidBoxSimulator::get_velocities_lin"></span><span class="target" id="classRigidBoxSimulator_1a7f22ab1d0cfcbff8a5e45f73a50f1b1e"></span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_velocities_lin</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator18get_velocities_linEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">3]</span></code> writable </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator18get_velocities_angEv">
+<span id="_CPPv3N17RigidBoxSimulator18get_velocities_angEv"></span><span id="_CPPv2N17RigidBoxSimulator18get_velocities_angEv"></span><span id="RigidBoxSimulator::get_velocities_ang"></span><span class="target" id="classRigidBoxSimulator_1a941b2ee4edeaad9b6ffcde78cc8f2604"></span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_velocities_ang</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator18get_velocities_angEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">3]</span></code> world frame, writable </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator20get_triangle_indicesEv">
+<span id="_CPPv3N17RigidBoxSimulator20get_triangle_indicesEv"></span><span id="_CPPv2N17RigidBoxSimulator20get_triangle_indicesEv"></span><span id="RigidBoxSimulator::get_triangle_indices"></span><span class="target" id="classRigidBoxSimulator_1a177fff04009b310b170706608dcaf458"></span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_triangle_indices</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator20get_triangle_indicesEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[B*12,</span> <span class="pre">3]</span></code> int32, global vertex ids </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator16get_half_extentsEv">
+<span id="_CPPv3N17RigidBoxSimulator16get_half_extentsEv"></span><span id="_CPPv2N17RigidBoxSimulator16get_half_extentsEv"></span><span id="RigidBoxSimulator::get_half_extents"></span><span class="target" id="classRigidBoxSimulator_1a204fa3d6e5107cad99aa617d958c250b"></span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_half_extents</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator16get_half_extentsEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[B,</span> <span class="pre">3]</span></code> half edge lengths </p>
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-contacts-of-the-last-step">Contacts of the last step</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator20get_contact_data_cpuEv">
+<span id="_CPPv3N17RigidBoxSimulator20get_contact_data_cpuEv"></span><span id="_CPPv2N17RigidBoxSimulator20get_contact_data_cpuEv"></span><span id="RigidBoxSimulator::get_contact_data_cpu"></span><span class="target" id="classRigidBoxSimulator_1af4b43cf949eb611b4e35c01fd540f1f4"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">tuple</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_contact_data_cpu</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator20get_contact_data_cpuEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Contacts as CPU tensors: body a and body b <code class="docutils literal notranslate"><span class="pre">[C]</span></code> int32, their body-local anchors <code class="docutils literal notranslate"><span class="pre">[C,</span> <span class="pre">3]</span></code>, and the world normal from b to a <code class="docutils literal notranslate"><span class="pre">[C,</span> <span class="pre">3]</span></code>. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N17RigidBoxSimulator25get_contact_data_full_cpuEv">
+<span id="_CPPv3N17RigidBoxSimulator25get_contact_data_full_cpuEv"></span><span id="_CPPv2N17RigidBoxSimulator25get_contact_data_full_cpuEv"></span><span id="RigidBoxSimulator::get_contact_data_full_cpu"></span><span class="target" id="classRigidBoxSimulator_1a06ee8190c1b20905acadca5a246fabec"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">tuple</span></span><span class="p"><span class="pre">&lt;</span></span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">torch</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Tensor</span></span><span class="p"><span class="pre">&gt;</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">get_contact_data_full_cpu</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N17RigidBoxSimulator25get_contact_data_full_cpuEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>The same contacts with their solver state, as CPU tensors. </p>
+<p>Adds to the five tensors above: tangents t1 and t2 <code class="docutils literal notranslate"><span class="pre">[C,</span> <span class="pre">3]</span></code>; λ, penalty and C0 <code class="docutils literal notranslate"><span class="pre">[C,</span> <span class="pre">3]</span></code> in the order (n, t1, t2); stick <code class="docutils literal notranslate"><span class="pre">[C]</span></code> uint8; feature key <code class="docutils literal notranslate"><span class="pre">[C]</span></code> int32; friction coefficient <code class="docutils literal notranslate"><span class="pre">[C]</span></code>. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv418BoxContactDetector">
+<span id="_CPPv318BoxContactDetector"></span><span id="_CPPv218BoxContactDetector"></span><span id="BoxContactDetector"></span><span class="target" id="classBoxContactDetector"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">BoxContactDetector</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv417RigidBoxSimulator" title="RigidBoxSimulator"><span class="n"><span class="pre">RigidBoxSimulator</span></span></a><a class="headerlink" href="#_CPPv418BoxContactDetector" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Finds the contacts of a RigidBoxSimulator scene without moving any body. </p>
+<p>For inspecting contacts and comparing dumps (enable_profuse_save()). Use detect() instead of step(), which is hidden. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N18BoxContactDetector6detectEf">
+<span id="_CPPv3N18BoxContactDetector6detectEf"></span><span id="_CPPv2N18BoxContactDetector6detectEf"></span><span id="BoxContactDetector::detect__float"></span><span class="target" id="classBoxContactDetector_1a7d635eedf93992ccf3b288cab73441ec"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">detect</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">dt</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="m"><span class="pre">0.01f</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N18BoxContactDetector6detectEf" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Runs SAT detection, then a fixed number of dual iterations. </p>
+<p>Ignores the previous call, so the same poses give the same contacts. <code class="docutils literal notranslate"><span class="pre">dt</span></code> only matters for joints. </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="cpp-RigidCompoundSimulator.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">C++: RigidCompoundSimulator</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Reference</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">C++: RigidBoxSimulator</a><ul>
+<li><a class="reference internal" href="#_CPPv417RigidBoxSimulator"><code class="docutils literal notranslate"><span class="pre">RigidBoxSimulator</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator7add_boxERKNSt5arrayIfXL3EEEEffRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL4EEEERKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEb"><code class="docutils literal notranslate"><span class="pre">add_box()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator9add_jointEiiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEfff"><code class="docutils literal notranslate"><span class="pre">add_joint()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator10add_springEiiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEff"><code class="docutils literal notranslate"><span class="pre">add_spring()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator16ignore_collisionEii"><code class="docutils literal notranslate"><span class="pre">ignore_collision()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator8finalizeEv"><code class="docutils literal notranslate"><span class="pre">finalize()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator5clearEv"><code class="docutils literal notranslate"><span class="pre">clear()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator4stepEfi"><code class="docutils literal notranslate"><span class="pre">step()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator4pickERKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEE"><code class="docutils literal notranslate"><span class="pre">pick()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator9shoot_boxERKNSt5arrayIfXL3EEEEffRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEE"><code class="docutils literal notranslate"><span class="pre">shoot_box()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator8set_dragEiRKNSt5arrayIfXL3EEEERKNSt5arrayIfXL3EEEEf"><code class="docutils literal notranslate"><span class="pre">set_drag()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator10clear_dragEv"><code class="docutils literal notranslate"><span class="pre">clear_drag()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator11set_gravityEfff"><code class="docutils literal notranslate"><span class="pre">set_gravity()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator11set_dampingEf"><code class="docutils literal notranslate"><span class="pre">set_damping()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator9set_alphaEf"><code class="docutils literal notranslate"><span class="pre">set_alpha()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator8set_betaEff"><code class="docutils literal notranslate"><span class="pre">set_beta()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator9set_gammaEf"><code class="docutils literal notranslate"><span class="pre">set_gamma()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator20set_sequential_solveEb"><code class="docutils literal notranslate"><span class="pre">set_sequential_solve()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator15set_fused_solveEb"><code class="docutils literal notranslate"><span class="pre">set_fused_solve()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator19enable_profuse_saveERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">enable_profuse_save()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator20disable_profuse_saveEv"><code class="docutils literal notranslate"><span class="pre">disable_profuse_save()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator13get_positionsEv"><code class="docutils literal notranslate"><span class="pre">get_positions()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator16get_translationsEv"><code class="docutils literal notranslate"><span class="pre">get_translations()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator13get_rotationsEv"><code class="docutils literal notranslate"><span class="pre">get_rotations()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator18get_velocities_linEv"><code class="docutils literal notranslate"><span class="pre">get_velocities_lin()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator18get_velocities_angEv"><code class="docutils literal notranslate"><span class="pre">get_velocities_ang()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator20get_triangle_indicesEv"><code class="docutils literal notranslate"><span class="pre">get_triangle_indices()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator16get_half_extentsEv"><code class="docutils literal notranslate"><span class="pre">get_half_extents()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator20get_contact_data_cpuEv"><code class="docutils literal notranslate"><span class="pre">get_contact_data_cpu()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N17RigidBoxSimulator25get_contact_data_full_cpuEv"><code class="docutils literal notranslate"><span class="pre">get_contact_data_full_cpu()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#_CPPv418BoxContactDetector"><code class="docutils literal notranslate"><span class="pre">BoxContactDetector</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N18BoxContactDetector6detectEf"><code class="docutils literal notranslate"><span class="pre">detect()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

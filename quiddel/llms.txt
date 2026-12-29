@@ -1,0 +1,37 @@
+# Quiddel
+
+> Quiddel is a CUDA physics engine for reinforcement learning. It steps thousands of small, approximate worlds side by side on one GPU, with state and actions in PyTorch tensors.
+
+Agents: read the first page below. The package has it too: `python -m quiddel.guide`.
+All pages in one file: https://kennychufk.github.io/quiddel/llms-full.txt
+
+- [Quiddel for coding agents](https://kennychufk.github.io/quiddel/agents.md): How to use quiddel from code - which simulator, recipes to paste, conventions, and what usually goes wrong.
+- [Start](https://kennychufk.github.io/quiddel/start/index.md): Install quiddel, step a first scene, and choose a simulator.
+- [Build a batched RL environment](https://kennychufk.github.io/quiddel/guides/rl-environments.md): Step thousands of envs with RigidCompoundSimulator - observations, actions, resets, randomization, contact readouts and speed.
+- [Joints and drives](https://kennychufk.github.io/quiddel/guides/joints-and-drives.md): Connect rigid bodies with ball, weld and hinge joints; motors, limits, gears, tendons and joint friction; how to keep arms stiff.
+- [Cloth, ropes and soft bodies](https://kennychufk.github.io/quiddel/guides/deformable-scenes.md): Build cloth, rope and soft body scenes with Simulator - materials, contacts, moving obstacles, wind and rigid bodies.
+- [Plan and execute a robot path](https://kennychufk.github.io/quiddel/guides/path-planning.md): Find a collision-free joint path, time it, and run it on a real arm.
+- [View and share a simulation](https://kennychufk.github.io/quiddel/guides/viewing.md): Watch a simulation in a window, save it as an interactive web page or a picture, and add scenes to the demos.
+- [Save and load envs](https://kennychufk.github.io/quiddel/guides/env-snapshots.md): Save complete envs and load them into any env slot, to restart episodes in the middle of a task.
+- [Tune and debug a scene](https://kennychufk.github.io/quiddel/guides/tuning.md): What to change when a scene sinks, sags, shakes or runs slowly, and how to find the step where two runs part.
+- [Use quiddel from C++](https://kennychufk.github.io/quiddel/guides/use-from-cpp.md): Link the simulators and the path planner into a C++ program, without Python.
+- [Contacts](https://kennychufk.github.io/quiddel/concepts/contacts.md): How rigid contacts work - rows, warm start, why bodies overlap at rest, friction, and what to tune.
+- [Deformables](https://kennychufk.github.io/quiddel/concepts/deformables.md): How cloth, ropes and soft bodies work - elements and materials, the vertex solver, contacts that do not pass through, and moving obstacles.
+- [C++: RigidBoxSimulator](https://kennychufk.github.io/quiddel/reference/cpp-RigidBoxSimulator.html): RigidBoxSimulator, every call - boxes only, one env (C++).
+- [C++: RigidCompoundSimulator](https://kennychufk.github.io/quiddel/reference/cpp-RigidCompoundSimulator.html): RigidCompoundSimulator, every call - rigid bodies, joints and drives in many envs (C++).
+- [C++: RigidSDFSimulator](https://kennychufk.github.io/quiddel/reference/cpp-RigidSDFSimulator.html): RigidSDFSimulator, every call - watertight rigid meshes, one env (C++).
+- [C++: Simulator](https://kennychufk.github.io/quiddel/reference/cpp-Simulator.html): Simulator, every call - cloth, ropes, soft bodies (C++).
+- [Python: RigidBoxSimulator](https://kennychufk.github.io/quiddel/reference/python-RigidBoxSimulator.html): RigidBoxSimulator, every call - boxes only, one env.
+- [Python: RigidCompoundSimulator](https://kennychufk.github.io/quiddel/reference/python-RigidCompoundSimulator.html): RigidCompoundSimulator, every call - rigid bodies, joints and drives in many envs.
+- [Python: RigidSDFSimulator](https://kennychufk.github.io/quiddel/reference/python-RigidSDFSimulator.html): RigidSDFSimulator, every call - watertight rigid meshes, one env.
+- [Python: Simulator](https://kennychufk.github.io/quiddel/reference/python-Simulator.html): Simulator, every call - cloth, ropes, soft bodies.
+- [Python: env snapshots](https://kennychufk.github.io/quiddel/reference/python-env-state.html): quiddel.env_state: select, join and move saved envs.
+- [Python: mesh files](https://kennychufk.github.io/quiddel/reference/python-io.html): quiddel.io: read and write OBJ, PLY and STL, and read convex decompositions.
+- [Python: path planning](https://kennychufk.github.io/quiddel/reference/python-planning.html): quiddel.planning: planner world, clearance checks and timing.
+- [Python: scene helpers](https://kennychufk.github.io/quiddel/reference/python-utils.html): quiddel.utils: meshes, ropes, wind, penetration checks and animation.
+- [Python: viewer and recorder](https://kennychufk.github.io/quiddel/reference/python-vis.html): quiddel.vis: the runner of the demos, views, and recordings as web pages.
+- [Narrow phase](https://kennychufk.github.io/quiddel/internals/narrow-phase.md): How RigidCompoundSimulator finds contacts, and how a step is recorded and replayed.
+- [Joint rows](https://kennychufk.github.io/quiddel/internals/joint-rows.md): The constraint rows behind hinges, drives, limits, gears and tendons.
+- [Multi-env layout](https://kennychufk.github.io/quiddel/internals/multi-env.md): How arrays are laid out over envs, and the rules for code in the step.
+- [Joint residual and articulation solve](https://kennychufk.github.io/quiddel/internals/articulation-solve.md): The joint residual and the settings that remove it, and the opt-in solve that treats a jointed tree as one system.
+- [Deformable solver](https://kennychufk.github.io/quiddel/internals/deformable-solver.md): Kernels and data behind Simulator - contact detection, storage, filters, motion bounds, recoloring and substeps.

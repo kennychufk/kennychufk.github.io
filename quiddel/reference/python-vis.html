@@ -1,0 +1,1196 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Internals" href="../internals/index.html"><link rel="prev" title="Python: scene helpers" href="python-utils.html">
+        <link rel="canonical" href="https://kennychufk.github.io/quiddel/reference/python-vis.html">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Python: viewer and recorder - Quiddel</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/quiddel.css?v=0a2a5a8f" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Quiddel</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Quiddel</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">Start</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../guides/index.html">Guides</a><input aria-label="Toggle navigation of Guides" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../guides/rl-environments.html">Build a batched RL environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/joints-and-drives.html">Joints and drives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/deformable-scenes.html">Cloth, ropes and soft bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/path-planning.html">Plan and execute a robot path</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/viewing.html">View and share a simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/env-snapshots.html">Save and load envs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/tuning.html">Tune and debug a scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/use-from-cpp.html">Use quiddel from C++</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../concepts/index.html">Concepts</a><input aria-label="Toggle navigation of Concepts" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/contacts.html">Contacts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/deformables.html">Deformables</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">Reference</a><input aria-label="Toggle navigation of Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidBoxSimulator.html">C++: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidCompoundSimulator.html">C++: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-RigidSDFSimulator.html">C++: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpp-Simulator.html">C++: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidBoxSimulator.html">Python: RigidBoxSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidCompoundSimulator.html">Python: RigidCompoundSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-RigidSDFSimulator.html">Python: RigidSDFSimulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-Simulator.html">Python: Simulator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-env-state.html">Python: env snapshots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-io.html">Python: mesh files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-planning.html">Python: path planning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-utils.html">Python: scene helpers</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Python: viewer and recorder</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../internals/index.html">Internals</a><input aria-label="Toggle navigation of Internals" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../internals/narrow-phase.html">Narrow phase</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/joint-rows.html">Joint rows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/multi-env.html">Multi-env layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/articulation-solve.html">Joint residual and articulation solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../internals/deformable-solver.html">Deformable solver</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../decisions/index.html">Decisions</a><input aria-label="Toggle navigation of Decisions" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0001-thread-per-pair.html">1. GJK and EPA use one thread per pair</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0002-hinge-lock.html">2. The hinge lock compares axes, not rotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0003-all-pairs-broad-phase.html">3. The compound broad phase tests all pairs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0004-no-general-n-body-row.html">4. No general n-body constraint row</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0005-hinge-angle-cache.html">5. Hinge angles are recomputed, not cached</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0006-maximal-coordinates.html">6. Robots use maximal coordinates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../decisions/0007-ogc-contact-filters.html">7. Cloth contacts use simple filters</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../literature/index.html">Literature</a><input aria-label="Toggle navigation of Literature" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../literature/AVBD.html">Augmented Vertex Block Descent</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/VBD.html">Vertex Block Descent (VBD)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/OGC.html">Offset Geometric Contact (OGC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/ERLEBEN_2018.html">A Methodology for Assessing Mesh-Based Contact Point Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/IPC.html">Incremental Potential Contact (IPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/GIPC.html">GPU Incremental Potential Contact (GIPC)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/RIGID_IPC.html">Intersection-free Rigid Body Dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../literature/paper_summaries.html">Physics Simulation Papers Summary</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../agents.html">Quiddel for coding agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Writing documentation</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="module-quiddel.vis">
+<span id="python-viewer-and-recorder"></span><h1>Python: viewer and recorder<a class="headerlink" href="#module-quiddel.vis" title="Link to this heading">¶</a></h1>
+<p>Show and record simulations with rillfacet (<a class="reference external" href="https://github.com/kennychufk/rillfacet">https://github.com/kennychufk/rillfacet</a>).</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">app</span></code>: scene runner of the <code class="docutils literal notranslate"><span class="pre">Simulator</span></code> demos, with a window or headless</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rigid</span></code>: the same for the rigid simulators</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">record</span></code>: a run as an HTML page or a clip for a web page</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">views</span></code>: what is shown of a <code class="docutils literal notranslate"><span class="pre">Simulator</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">drag</span></code>: pulling <code class="docutils literal notranslate"><span class="pre">Simulator</span></code> vertices with the mouse</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">multienv_grid</span></code>: envs side by side, and scripted differences between them</p></li>
+</ul>
+<p>Running headless needs no rillfacet. Guide: docs/guides/viewing.md.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.is_available">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.</span></span><span class="sig-name descname"><span class="pre">is_available</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quiddel.vis.is_available" title="Link to this definition">¶</a></dt>
+<dd><p>True when rillfacet can be imported.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.load_viz">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.</span></span><span class="sig-name descname"><span class="pre">load_viz</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.load_viz" title="Link to this definition">¶</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">rillfacet</span></code> module, imported on first use. Raises ImportError without it.</p>
+</dd></dl>
+
+<p id="module-quiddel.vis.record">Simulations as files that people can look at from every side.</p>
+<p><code class="docutils literal notranslate"><span class="pre">write(path,</span> <span class="pre">...)</span></code> saves a finished recording by its suffix:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.html</span></code> is one page with the 3D viewer inside. It opens with a double-click and
+needs no server, no network and no GPU.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.rfclip</span></code> is the same recording for a <code class="docutils literal notranslate"><span class="pre">&lt;rillfacet-clip&gt;</span></code> in a web page, such as
+those of the docs (<code class="docutils literal notranslate"><span class="pre">scripts/docs_media.py</span></code>).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">SimulatorRecorder</span></code> and <code class="docutils literal notranslate"><span class="pre">BodyRecorder</span></code> are the demo runners (<a class="reference internal" href="#module-quiddel.vis.app" title="quiddel.vis.app"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quiddel.vis.app</span></code></a>,
+<a class="reference internal" href="#module-quiddel.vis.rigid" title="quiddel.vis.rigid"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quiddel.vis.rigid</span></code></a>) with a recording attached: step them as usual, then call
+<code class="docutils literal notranslate"><span class="pre">save</span></code>. They keep at most <code class="docutils literal notranslate"><span class="pre">RATE</span></code> samples a second and draw nothing, so they
+need no Vulkan driver.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.record.BodyRecorder">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.record.</span></span><span class="sig-name descname"><span class="pre">BodyRecorder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">camera</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.BodyRecorder" title="Link to this definition">¶</a></dt>
+<dd><p>Runs and records the scenes of a rigid demo, one env or a grid of them.
+<code class="docutils literal notranslate"><span class="pre">camera</span></code>: see <code class="docutils literal notranslate"><span class="pre">SimulatorRecorder</span></code>. Contacts and labels are not recorded.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.record.BodyRecorder.load_scene">
+<span class="sig-name descname"><span class="pre">load_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.BodyRecorder.load_scene" title="Link to this definition">¶</a></dt>
+<dd><p>Load a scene by index and start its recording.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.record.BodyRecorder.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">caption</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.BodyRecorder.save" title="Link to this definition">¶</a></dt>
+<dd><p>Write the run so far. <code class="docutils literal notranslate"><span class="pre">title</span></code> is the scene’s name unless given.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.record.BodyRecorder.step">
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.BodyRecorder.step" title="Link to this definition">¶</a></dt>
+<dd><p>One simulation step, with the scene’s scripted forces.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.record.SimulatorRecorder">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.record.</span></span><span class="sig-name descname"><span class="pre">SimulatorRecorder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">camera</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.SimulatorRecorder" title="Link to this definition">¶</a></dt>
+<dd><p>Runs and records the <code class="docutils literal notranslate"><span class="pre">Simulator</span></code> scenes of a demo. <code class="docutils literal notranslate"><span class="pre">camera</span></code> is <code class="docutils literal notranslate"><span class="pre">(eye,</span>
+<span class="pre">target)</span></code> in the scene’s coordinates; without one the viewer frames everything.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.record.SimulatorRecorder.after_step">
+<span class="sig-name descname"><span class="pre">after_step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.SimulatorRecorder.after_step" title="Link to this definition">¶</a></dt>
+<dd><p>Hook: called after every step.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.record.SimulatorRecorder.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.SimulatorRecorder.load" title="Link to this definition">¶</a></dt>
+<dd><p>Load a scene by index and start its recording.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.record.SimulatorRecorder.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">caption</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.SimulatorRecorder.save" title="Link to this definition">¶</a></dt>
+<dd><p>Write the run so far. <code class="docutils literal notranslate"><span class="pre">title</span></code> is the scene’s name unless given.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.record.is_recording">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.record.</span></span><span class="sig-name descname"><span class="pre">is_recording</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.is_recording" title="Link to this definition">¶</a></dt>
+<dd><p>True when <code class="docutils literal notranslate"><span class="pre">path</span></code> names a file that <code class="docutils literal notranslate"><span class="pre">write</span></code> makes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.record.write">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.record.</span></span><span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tick_seconds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">caption</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.record.write" title="Link to this definition">¶</a></dt>
+<dd><p>Save a rillfacet <code class="docutils literal notranslate"><span class="pre">Record</span></code> as <code class="docutils literal notranslate"><span class="pre">.html</span></code> or <code class="docutils literal notranslate"><span class="pre">.rfclip</span></code>.</p>
+</dd></dl>
+
+<p id="module-quiddel.vis.app">Scene runner shared by the <code class="docutils literal notranslate"><span class="pre">Simulator</span></code> demos (cloth, soft body, rope).</p>
+<p>A demo is a list of <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">builder)</span></code> pairs; each builder returns a
+<code class="docutils literal notranslate"><span class="pre">Scene</span></code>. <code class="docutils literal notranslate"><span class="pre">main(scenes,</span> <span class="pre">...)</span></code> gives every demo the same CLI:</p>
+<blockquote>
+<div><p>demo.py                                   window, first scene
+demo.py –scene Curtain                   by name or index
+demo.py –headless –scene 2 –steps 500  step without a viewer, report
+demo.py –headless –steps 400 –out x.png    … and render the end state
+demo.py –headless –steps 400 –out x.html   … or save an interactive page</p>
+</div></blockquote>
+<p>rillfacet is imported only for a window or –out.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.app.App">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.app.</span></span><span class="sig-name descname"><span class="pre">App</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.App" title="Link to this definition">¶</a></dt>
+<dd><p>The viewer side: panel, keys, dragging, per-frame view refresh.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.app.App.advance">
+<span class="sig-name descname"><span class="pre">advance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">steps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.App.advance" title="Link to this definition">¶</a></dt>
+<dd><p>Step, then log the kinetic energy and refresh the views.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.app.App.before_step">
+<span class="sig-name descname"><span class="pre">before_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.App.before_step" title="Link to this definition">¶</a></dt>
+<dd><p>Hook: called before step <code class="docutils literal notranslate"><span class="pre">k</span></code> of the <code class="docutils literal notranslate"><span class="pre">n</span></code> that <code class="docutils literal notranslate"><span class="pre">advance</span></code> takes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.app.App.callback">
+<span class="sig-name descname"><span class="pre">callback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.App.callback" title="Link to this definition">¶</a></dt>
+<dd><p>The viewer’s frame callback: keys, panel, dragging, stepping.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.app.App.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.App.load" title="Link to this definition">¶</a></dt>
+<dd><p>Replace the scene and its views, and frame the camera.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.app.App.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.App.refresh" title="Link to this definition">¶</a></dt>
+<dd><p>Copy the simulator’s state into the views.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.app.Runner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.app.</span></span><span class="sig-name descname"><span class="pre">Runner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.Runner" title="Link to this definition">¶</a></dt>
+<dd><p>Loads and steps the scenes of a demo, without a viewer. <code class="docutils literal notranslate"><span class="pre">sc</span></code> is the current
+<a class="reference internal" href="#quiddel.vis.app.Scene" title="quiddel.vis.app.Scene"><code class="xref py py-class docutils literal notranslate"><span class="pre">Scene</span></code></a>, <code class="docutils literal notranslate"><span class="pre">step_ms</span></code> the mean wall time per step of the last <code class="docutils literal notranslate"><span class="pre">advance</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.app.Runner.advance">
+<span class="sig-name descname"><span class="pre">advance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">steps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.Runner.advance" title="Link to this definition">¶</a></dt>
+<dd><p>Take <code class="docutils literal notranslate"><span class="pre">steps</span></code> steps.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.app.Runner.after_step">
+<span class="sig-name descname"><span class="pre">after_step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.Runner.after_step" title="Link to this definition">¶</a></dt>
+<dd><p>Hook: called after every step.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.app.Runner.before_step">
+<span class="sig-name descname"><span class="pre">before_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.Runner.before_step" title="Link to this definition">¶</a></dt>
+<dd><p>Hook: called before step <code class="docutils literal notranslate"><span class="pre">k</span></code> of the <code class="docutils literal notranslate"><span class="pre">n</span></code> that <code class="docutils literal notranslate"><span class="pre">advance</span></code> takes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.app.Runner.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.Runner.load" title="Link to this definition">¶</a></dt>
+<dd><p>Build scene <code class="docutils literal notranslate"><span class="pre">idx</span></code> afresh, at time 0.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.app.Scene">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.app.</span></span><span class="sig-name descname"><span class="pre">Scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps_per_frame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">views</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pre_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gui</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ground_height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.Scene" title="Link to this definition">¶</a></dt>
+<dd><p>What a scene builder returns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sim</strong> – Finalized <code class="docutils literal notranslate"><span class="pre">Simulator</span></code>.</p></li>
+<li><p><strong>dt</strong> – Step size [s].</p></li>
+<li><p><strong>iters</strong> – Solver iterations per step.</p></li>
+<li><p><strong>steps_per_frame</strong> – Steps per viewer frame.</p></li>
+<li><p><strong>views</strong> – <code class="docutils literal notranslate"><span class="pre">views(v)</span></code> returns the scene’s <a class="reference internal" href="#module-quiddel.vis.views" title="quiddel.vis.views"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quiddel.vis.views</span></code></a>, built with
+<code class="docutils literal notranslate"><span class="pre">v</span></code>: a viewer, or None for a recording.</p></li>
+<li><p><strong>pre_step</strong> – Optional <code class="docutils literal notranslate"><span class="pre">pre_step(t)</span></code>, called before each step with the time at
+its end [s]. Moves pinned vertices or sets forces.</p></li>
+<li><p><strong>gui</strong> – Optional <code class="docutils literal notranslate"><span class="pre">gui(imgui)</span></code>, widgets of the scene in the panel.</p></li>
+<li><p><strong>report</strong> – Optional <code class="docutils literal notranslate"><span class="pre">report()</span></code>, extra text for the headless progress line.</p></li>
+<li><p><strong>ground_height</strong> – Height of the viewer’s floor [m]; z is up.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.app.contact_text">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.app.</span></span><span class="sig-name descname"><span class="pre">contact_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.contact_text" title="Link to this definition">¶</a></dt>
+<dd><p>Contact counts of the last detection, by kind.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.app.main">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.app.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.main" title="Link to this definition">¶</a></dt>
+<dd><p>The command line of a demo: a window, or <code class="docutils literal notranslate"><span class="pre">--headless</span></code> with an optional <code class="docutils literal notranslate"><span class="pre">--out</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scenes</strong> – <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">builder)</span></code> pairs.</p></li>
+<li><p><strong>title</strong> – Shown in the window and the help.</p></li>
+<li><p><strong>doc</strong> – Text under the help, normally the demo’s docstring.</p></li>
+<li><p><strong>default_steps</strong> – Default of <code class="docutils literal notranslate"><span class="pre">--steps</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.app.run_headless">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.app.</span></span><span class="sig-name descname"><span class="pre">run_headless</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">runner</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_interval</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.run_headless" title="Link to this definition">¶</a></dt>
+<dd><p>Step a loaded runner and print its progress. Exits if a position stops being finite.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.app.scene_index">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.app.</span></span><span class="sig-name descname"><span class="pre">scene_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.scene_index" title="Link to this definition">¶</a></dt>
+<dd><p>Index of the scene with this name (any case) or number. Exits if there is none.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.app.solver_text">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.app.</span></span><span class="sig-name descname"><span class="pre">solver_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iters</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.app.solver_text" title="Link to this definition">¶</a></dt>
+<dd><p>How far the last step’s solver iterations converged.</p>
+</dd></dl>
+
+<p id="module-quiddel.vis.rigid">Runner and rillfacet viewer shared by the rigid simulator demos
+(RigidBoxSimulator, RigidSDFSimulator, RigidCompoundSimulator).</p>
+<p>Scenes are <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">fn)</span></code> pairs where <code class="docutils literal notranslate"><span class="pre">fn(sim)</span></code> clears, populates and
+finalizes the simulator. <code class="docutils literal notranslate"><span class="pre">add_args</span></code> / <code class="docutils literal notranslate"><span class="pre">run</span></code> give every rigid demo the same
+CLI:</p>
+<blockquote>
+<div><p>demo.py                                     window
+demo.py –scene Pyramid –num-envs 16       env grid (compound only)
+demo.py –headless –scene Stack –steps 200               progress only
+demo.py –headless –scene Stack –steps 50 –dump [DIR]   profuse dump
+demo.py –headless –scene Stack –steps 120 –out s.png   offscreen render
+demo.py –headless –scene Stack –steps 300 –out s.html  interactive page</p>
+</div></blockquote>
+<p>Headless runs without –out never import rillfacet. Bodies become one
+segmented mesh (one segment per body and env), so the viewer’s picking,
+inspector, hiding and measuring apply; the wide static ground slab, if any, is
+hidden and its top becomes the viewer’s floor.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.Layout">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.rigid.</span></span><span class="sig-name descname"><span class="pre">Layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vertex_offsets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triangle_offsets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ground</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">env_offsets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.Layout" title="Link to this definition">¶</a></dt>
+<dd><p>How the render mesh of a scene divides into bodies, and where its parts go.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidRunner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.rigid.</span></span><span class="sig-name descname"><span class="pre">RigidRunner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_envs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hetero</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scripted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_scripted</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on_load</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidRunner" title="Link to this definition">¶</a></dt>
+<dd><p>Scene loading and stepping, single env or an env grid; no viewer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sim</strong> – The simulator. Each scene clears and refills it.</p></li>
+<li><p><strong>scenes</strong> – <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">fn)</span></code> pairs, see the module.</p></li>
+<li><p><strong>num_envs</strong> – Envs of <code class="docutils literal notranslate"><span class="pre">sim</span></code>. Above 1 is a grid (compound only).</p></li>
+<li><p><strong>hetero</strong> – Randomize the envs of a grid (<code class="xref py py-func docutils literal notranslate"><span class="pre">multienv_grid.randomize_envs()</span></code>).</p></li>
+<li><p><strong>seed</strong> – Seed of that randomization.</p></li>
+<li><p><strong>dt</strong> – Step size [s].</p></li>
+<li><p><strong>iters</strong> – Solver iterations per step.</p></li>
+<li><p><strong>scripted</strong> – Optional <code class="docutils literal notranslate"><span class="pre">scripted(sim,</span> <span class="pre">scene_name,</span> <span class="pre">step)</span></code>, called before each step
+of a single env.</p></li>
+<li><p><strong>grid_scripted</strong> – Optional <code class="docutils literal notranslate"><span class="pre">grid_scripted(sim,</span> <span class="pre">scene_name,</span> <span class="pre">step,</span> <span class="pre">base_f,</span> <span class="pre">base_t,</span>
+<span class="pre">target_jitter)</span></code>, the same for a grid. Returns True if it wrote the wrench
+of this step.</p></li>
+<li><p><strong>on_load</strong> – Optional <code class="docutils literal notranslate"><span class="pre">on_load(sim,</span> <span class="pre">scene_name)</span></code>, called after a scene is built.</p></li>
+<li><p><strong>report</strong> – Optional <code class="docutils literal notranslate"><span class="pre">report(sim)</span></code>, extra text for the headless progress line.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidRunner.layout">
+<span class="sig-name descname"><span class="pre">layout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidRunner.layout" title="Link to this definition">¶</a></dt>
+<dd><p>The <a class="reference internal" href="#quiddel.vis.rigid.Layout" title="quiddel.vis.rigid.Layout"><code class="xref py py-class docutils literal notranslate"><span class="pre">Layout</span></code></a> of the finalized scene, at its current poses.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidRunner.load_scene">
+<span class="sig-name descname"><span class="pre">load_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidRunner.load_scene" title="Link to this definition">¶</a></dt>
+<dd><p>Build scene <code class="docutils literal notranslate"><span class="pre">idx</span></code> in the simulator, at step 0.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidRunner.step">
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidRunner.step" title="Link to this definition">¶</a></dt>
+<dd><p>One simulation step, with the scene’s scripted forces.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidRunner.compound">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">compound</span></span><a class="headerlink" href="#quiddel.vis.rigid.RigidRunner.compound" title="Link to this definition">¶</a></dt>
+<dd><p>True for <code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator</span></code>, which has per-body readouts.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidRunner.scene_name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">scene_name</span></span><a class="headerlink" href="#quiddel.vis.rigid.RigidRunner.scene_name" title="Link to this definition">¶</a></dt>
+<dd><p>Name of the loaded scene.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.rigid.</span></span><span class="sig-name descname"><span class="pre">RigidViewer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">viewer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer" title="Link to this definition">¶</a></dt>
+<dd><p>RigidRunner in the rillfacet viewer: panel, keys (Space shoot, P pause,
+Right step), Ctrl+LMB body drag, contacts, labels, history plot.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer.frame">
+<span class="sig-name descname"><span class="pre">frame</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer.frame" title="Link to this definition">¶</a></dt>
+<dd><p>The viewer callback, once per frame.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer.handle_input">
+<span class="sig-name descname"><span class="pre">handle_input</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer.handle_input" title="Link to this definition">¶</a></dt>
+<dd><p>Keys, and dragging a body with Ctrl+LMB.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer.load_scene">
+<span class="sig-name descname"><span class="pre">load_scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer.load_scene" title="Link to this definition">¶</a></dt>
+<dd><p>Build the scene, its render mesh and the starting view.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer.panel">
+<span class="sig-name descname"><span class="pre">panel</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer.panel" title="Link to this definition">¶</a></dt>
+<dd><p>Draw the control panel.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer.positions">
+<span class="sig-name descname"><span class="pre">positions</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer.positions" title="Link to this definition">¶</a></dt>
+<dd><p>Render vertices of all envs <code class="docutils literal notranslate"><span class="pre">[E*V,</span> <span class="pre">3]</span></code>, each env at its place in the grid.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer.quantities">
+<span class="sig-name descname"><span class="pre">quantities</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer.quantities" title="Link to this definition">¶</a></dt>
+<dd><p>Names of the scalars that the bodies can be colored by.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer.rebuild_mesh">
+<span class="sig-name descname"><span class="pre">rebuild_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">same_scene</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer.rebuild_mesh" title="Link to this definition">¶</a></dt>
+<dd><p>Re-registers the render mesh after a topology change. A new scene gets
+a fresh mesh; a shot box (appended body) updates it in place, so the
+selection and the bodies the user hid survive.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer.select_body">
+<span class="sig-name descname"><span class="pre">select_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer.select_body" title="Link to this definition">¶</a></dt>
+<dd><p>Select segment <code class="docutils literal notranslate"><span class="pre">b</span></code> in the viewer.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.RigidViewer.sync">
+<span class="sig-name descname"><span class="pre">sync</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.RigidViewer.sync" title="Link to this definition">¶</a></dt>
+<dd><p>Copies simulator state into the viewer: vertex positions plus the
+per-body / per-vertex quantities shown in the inspector and colormaps.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.add_args">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.rigid.</span></span><span class="sig-name descname"><span class="pre">add_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ap</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_scene</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.add_args" title="Link to this definition">¶</a></dt>
+<dd><p>Add the options that all rigid demos share to an <code class="docutils literal notranslate"><span class="pre">ArgumentParser</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.cpu">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.rigid.</span></span><span class="sig-name descname"><span class="pre">cpu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.cpu" title="Link to this definition">¶</a></dt>
+<dd><p>A tensor as a numpy array.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.quat_rotate">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.rigid.</span></span><span class="sig-name descname"><span class="pre">quat_rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.quat_rotate" title="Link to this definition">¶</a></dt>
+<dd><p>Rotate vectors v <code class="docutils literal notranslate"><span class="pre">[N,</span> <span class="pre">3]</span></code> by quaternions q <code class="docutils literal notranslate"><span class="pre">[N,</span> <span class="pre">4]</span></code> (xyzw).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.run">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.rigid.</span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">make_sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_dump_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">viewer_cls</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">runner_kw</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.run" title="Link to this definition">¶</a></dt>
+<dd><p>Run a demo from its parsed arguments. Returns the exit code.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> – From a parser with <a class="reference internal" href="#quiddel.vis.rigid.add_args" title="quiddel.vis.rigid.add_args"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_args()</span></code></a>.</p></li>
+<li><p><strong>make_sim</strong> – <code class="docutils literal notranslate"><span class="pre">make_sim(num_envs)</span></code> returns a fresh simulator with gravity set.</p></li>
+<li><p><strong>scenes</strong> – <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">fn)</span></code> pairs, see the module.</p></li>
+<li><p><strong>title</strong> – Shown in the window.</p></li>
+<li><p><strong>default_dump_dir</strong> – Where <code class="docutils literal notranslate"><span class="pre">--dump</span></code> without a directory writes.</p></li>
+<li><p><strong>viewer_cls</strong> – A <a class="reference internal" href="#quiddel.vis.rigid.RigidViewer" title="quiddel.vis.rigid.RigidViewer"><code class="xref py py-class docutils literal notranslate"><span class="pre">RigidViewer</span></code></a> subclass that draws extra structures.</p></li>
+<li><p><strong>**runner_kw</strong> – Passed to <a class="reference internal" href="#quiddel.vis.rigid.RigidRunner" title="quiddel.vis.rigid.RigidRunner"><code class="xref py py-class docutils literal notranslate"><span class="pre">RigidRunner</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.run_headless">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.rigid.</span></span><span class="sig-name descname"><span class="pre">run_headless</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">runner</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dump</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_dump_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.run_headless" title="Link to this definition">¶</a></dt>
+<dd><p>Steps a loaded runner; with dump (a dir, or ‘’ for the default) every
+solver stage is profuse-saved for scripts/compare_states.py.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.rigid.scene_index">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.rigid.</span></span><span class="sig-name descname"><span class="pre">scene_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scenes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.rigid.scene_index" title="Link to this definition">¶</a></dt>
+<dd><p>Index of the scene with this name or number. Exits if there is none.</p>
+</dd></dl>
+
+<p id="module-quiddel.vis.views">What the viewer shows of a <code class="docutils literal notranslate"><span class="pre">Simulator</span></code>: one view per cloth, rope, soft body or obstacle.</p>
+<p>Each view covers a vertex range <code class="docutils literal notranslate"><span class="pre">[lo,</span> <span class="pre">hi)</span></code> of the simulator’s global vertex
+array, and is drawn in one of two ways:</p>
+<ul class="simple">
+<li><p><strong>In the native viewer.</strong> Built with a <code class="docutils literal notranslate"><span class="pre">rillfacet.Viewer</span></code>, a view owns one
+structure, and <code class="docutils literal notranslate"><span class="pre">update(pos,</span> <span class="pre">vel)</span></code> refreshes it with all its quantities. Views
+with a <code class="docutils literal notranslate"><span class="pre">structure</span></code> can be dragged (<code class="xref py py-mod docutils literal notranslate"><span class="pre">quiddel.vis.drag</span></code>); markers and
+static meshes set <code class="docutils literal notranslate"><span class="pre">draggable</span> <span class="pre">=</span> <span class="pre">False</span></code>.</p></li>
+<li><p><strong>In a recording.</strong> Built with <code class="docutils literal notranslate"><span class="pre">None</span></code>, it draws nothing until <code class="docutils literal notranslate"><span class="pre">add_to(scene)</span></code>
+puts it into a <code class="docutils literal notranslate"><span class="pre">rillfacet.scene_api.Scene</span></code>. <code class="docutils literal notranslate"><span class="pre">record(pos,</span> <span class="pre">vel)</span></code> then sends the
+vertices and the one quantity chosen with <code class="docutils literal notranslate"><span class="pre">color_by</span></code> (<a class="reference internal" href="#module-quiddel.vis.record" title="quiddel.vis.record"><code class="xref py py-mod docutils literal notranslate"><span class="pre">quiddel.vis.record</span></code></a>).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">pos</span></code> and <code class="docutils literal notranslate"><span class="pre">vel</span></code> are the simulator’s full <code class="docutils literal notranslate"><span class="pre">[N,</span> <span class="pre">3]</span></code> CUDA tensors.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.views.ClothView">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.views.</span></span><span class="sig-name descname"><span class="pre">ClothView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tris</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.ClothView" title="Link to this definition">¶</a></dt>
+<dd><p>Cloth as a surface mesh, with speed, edge stretch (0 at rest), area ratio
+(1 at rest) and velocity. A recording shows the stretch averaged at the vertices.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.ClothView.add_to">
+<span class="sig-name descname"><span class="pre">add_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.ClothView.add_to" title="Link to this definition">¶</a></dt>
+<dd><p>Add the view to a recorded scene, lowered so that <code class="docutils literal notranslate"><span class="pre">floor</span></code> lies at z = 0.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.ClothView.measure">
+<span class="sig-name descname"><span class="pre">measure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.ClothView.measure" title="Link to this definition">¶</a></dt>
+<dd><p>Values of a quantity for the view’s own positions <code class="docutils literal notranslate"><span class="pre">x</span></code> and velocities
+<code class="docutils literal notranslate"><span class="pre">u</span></code>, one per element.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.ClothView.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.ClothView.update" title="Link to this definition">¶</a></dt>
+<dd><p>Refresh the native structure.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.views.PinView">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.views.</span></span><span class="sig-name descname"><span class="pre">PinView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">indices</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.PinView" title="Link to this definition">¶</a></dt>
+<dd><p>Pinned vertices (global indices) as small red spheres.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.PinView.add_to">
+<span class="sig-name descname"><span class="pre">add_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.PinView.add_to" title="Link to this definition">¶</a></dt>
+<dd><p>Add the view to a recorded scene, lowered so that <code class="docutils literal notranslate"><span class="pre">floor</span></code> lies at z = 0.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.PinView.record">
+<span class="sig-name descname"><span class="pre">record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.PinView.record" title="Link to this definition">¶</a></dt>
+<dd><p>Send the state to the recorded scene.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.PinView.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.PinView.update" title="Link to this definition">¶</a></dt>
+<dd><p>Refresh the native structure.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.views.RopeView">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.views.</span></span><span class="sig-name descname"><span class="pre">RopeView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">edges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.RopeView" title="Link to this definition">¶</a></dt>
+<dd><p>Rope or rod as a tube, with node speed, edge strain (0 at rest) and velocity.
+<code class="docutils literal notranslate"><span class="pre">edges</span></code> index the view’s own vertices, from 0.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.RopeView.add_to">
+<span class="sig-name descname"><span class="pre">add_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.RopeView.add_to" title="Link to this definition">¶</a></dt>
+<dd><p>Add the view to a recorded scene, lowered so that <code class="docutils literal notranslate"><span class="pre">floor</span></code> lies at z = 0.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.RopeView.measure">
+<span class="sig-name descname"><span class="pre">measure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.RopeView.measure" title="Link to this definition">¶</a></dt>
+<dd><p>Values of a quantity for the view’s own positions <code class="docutils literal notranslate"><span class="pre">x</span></code> and velocities
+<code class="docutils literal notranslate"><span class="pre">u</span></code>, one per element.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.RopeView.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.RopeView.update" title="Link to this definition">¶</a></dt>
+<dd><p>Refresh the native structure.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.views.StaticView">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.views.</span></span><span class="sig-name descname"><span class="pre">StaticView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tris</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opacity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.StaticView" title="Link to this definition">¶</a></dt>
+<dd><p>Static obstacle, drawn once.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.StaticView.add_to">
+<span class="sig-name descname"><span class="pre">add_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.StaticView.add_to" title="Link to this definition">¶</a></dt>
+<dd><p>Add the view to a recorded scene, lowered so that <code class="docutils literal notranslate"><span class="pre">floor</span></code> lies at z = 0.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.views.TetView">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.views.</span></span><span class="sig-name descname"><span class="pre">TetView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.TetView" title="Link to this definition">¶</a></dt>
+<dd><p>Soft body as a volume mesh, with speed, volume ratio (1 at rest) and velocity.
+The viewer’s slice plane shows the inside. A recording keeps only the surface.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.TetView.add_to">
+<span class="sig-name descname"><span class="pre">add_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.TetView.add_to" title="Link to this definition">¶</a></dt>
+<dd><p>Add the view to a recorded scene, lowered so that <code class="docutils literal notranslate"><span class="pre">floor</span></code> lies at z = 0.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.TetView.measure">
+<span class="sig-name descname"><span class="pre">measure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.TetView.measure" title="Link to this definition">¶</a></dt>
+<dd><p>Values of a quantity for the view’s own positions <code class="docutils literal notranslate"><span class="pre">x</span></code> and velocities
+<code class="docutils literal notranslate"><span class="pre">u</span></code>, one per element.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.TetView.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.TetView.update" title="Link to this definition">¶</a></dt>
+<dd><p>Refresh the native structure.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quiddel.vis.views.View">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">quiddel.vis.views.</span></span><span class="sig-name descname"><span class="pre">View</span></span><a class="headerlink" href="#quiddel.vis.views.View" title="Link to this definition">¶</a></dt>
+<dd><p>Base of all views. <code class="docutils literal notranslate"><span class="pre">ELEMENTS</span></code> names the quantities and what they are given on.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.View.add_to">
+<span class="sig-name descname"><span class="pre">add_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">floor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.View.add_to" title="Link to this definition">¶</a></dt>
+<dd><p>Add the view to a recorded scene, lowered so that <code class="docutils literal notranslate"><span class="pre">floor</span></code> lies at z = 0.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.View.color_by">
+<span class="sig-name descname"><span class="pre">color_by</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colormap</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.View.color_by" title="Link to this definition">¶</a></dt>
+<dd><p>Color by one of the view’s quantities. Give <code class="docutils literal notranslate"><span class="pre">lo</span></code> and <code class="docutils literal notranslate"><span class="pre">hi</span></code>, or the
+colors span the values of each frame. Returns the view.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.View.measure">
+<span class="sig-name descname"><span class="pre">measure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quantity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.View.measure" title="Link to this definition">¶</a></dt>
+<dd><p>Values of a quantity for the view’s own positions <code class="docutils literal notranslate"><span class="pre">x</span></code> and velocities
+<code class="docutils literal notranslate"><span class="pre">u</span></code>, one per element.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.View.record">
+<span class="sig-name descname"><span class="pre">record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.View.record" title="Link to this definition">¶</a></dt>
+<dd><p>Send the state to the recorded scene.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quiddel.vis.views.View.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.views.View.update" title="Link to this definition">¶</a></dt>
+<dd><p>Refresh the native structure.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-quiddel.vis.multienv_grid">Envs of a batched simulator side by side on screen, and scripted differences between them.</p>
+<p><code class="docutils literal notranslate"><span class="pre">env_offsets</span></code> lays the envs out on a square grid. The offsets are for display only: in the
+simulator every env has the same origin.</p>
+<p><code class="docutils literal notranslate"><span class="pre">randomize_envs</span></code> gives each env its own start poses, friction, density, stiffnesses and
+constant push. <code class="docutils literal notranslate"><span class="pre">drag_action</span></code> pulls a body of every env toward a target through
+<code class="docutils literal notranslate"><span class="pre">external_force</span></code>: the drag joint of <code class="docutils literal notranslate"><span class="pre">set_drag</span></code> exists in one env only.</p>
+<p>The layout functions need only numpy; the others take a finalized
+<code class="docutils literal notranslate"><span class="pre">RigidCompoundSimulator</span></code>.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.auto_spacing">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">auto_spacing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env0_positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.4</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quiddel.vis.multienv_grid.auto_spacing" title="Link to this definition">¶</a></dt>
+<dd><p>Grid spacing from one env’s vertex AABB xy footprint. <code class="docutils literal notranslate"><span class="pre">env0_positions</span></code>
+is <code class="docutils literal notranslate"><span class="pre">[V,</span> <span class="pre">3]</span></code>; returns <code class="docutils literal notranslate"><span class="pre">max(x_extent,</span> <span class="pre">y_extent)</span> <span class="pre">*</span> <span class="pre">margin</span></code> with a small
+floor so degenerate/empty scenes still separate.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.drag_action">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">drag_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">body</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_anchor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">targets</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_torque</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.vis.multienv_grid.drag_action" title="Link to this definition">¶</a></dt>
+<dd><p>Pull a point of <code class="docutils literal notranslate"><span class="pre">body</span></code> toward a target in every env, with a spring.</p>
+<p>Call it before each step. Writes the spring force and its torque about the center of
+mass into <code class="docutils literal notranslate"><span class="pre">external_force</span></code> and <code class="docutils literal notranslate"><span class="pre">external_torque</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>local_anchor</strong> – <code class="docutils literal notranslate"><span class="pre">[3]</span></code> the point, in the body’s frame.</p></li>
+<li><p><strong>targets</strong> – <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">3]</span></code>, or <code class="docutils literal notranslate"><span class="pre">[3]</span></code> for all envs, in the env’s own coordinates.</p></li>
+<li><p><strong>stiffness</strong> – [N/m].</p></li>
+<li><p><strong>base_force</strong> – <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B,</span> <span class="pre">3]</span></code> wrench of the other bodies, such as that of
+<code class="docutils literal notranslate"><span class="pre">randomize_envs</span></code>; zero if not given.</p></li>
+<li><p><strong>base_torque</strong> – <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B,</span> <span class="pre">3]</span></code> wrench of the other bodies, such as that of
+<code class="docutils literal notranslate"><span class="pre">randomize_envs</span></code>; zero if not given.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.dynamic_mask">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">dynamic_mask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.vis.multienv_grid.dynamic_mask" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">[B]</span></code> bool, True for bodies that can move: pinned ones have mass 0.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.env_offsets">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">env_offsets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_envs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.vis.multienv_grid.env_offsets" title="Link to this definition">¶</a></dt>
+<dd><p>Per-env display offsets <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">3]</span></code> on the xy ground grid, centred at the
+origin (z = 0 — the offset is purely lateral). Env <code class="docutils literal notranslate"><span class="pre">e</span></code> lands in cell
+<code class="docutils literal notranslate"><span class="pre">(e</span> <span class="pre">//</span> <span class="pre">cols,</span> <span class="pre">e</span> <span class="pre">%</span> <span class="pre">cols)</span></code> of the square grid.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.grid_dims">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">grid_dims</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_envs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.multienv_grid.grid_dims" title="Link to this definition">¶</a></dt>
+<dd><p>Square-ish <code class="docutils literal notranslate"><span class="pre">(rows,</span> <span class="pre">cols)</span></code> covering <code class="docutils literal notranslate"><span class="pre">num_envs</span></code> (<code class="docutils literal notranslate"><span class="pre">cols</span> <span class="pre">&gt;=</span> <span class="pre">rows</span></code>).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.quat_rotate_xyzw">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">quat_rotate_xyzw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">v</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.vis.multienv_grid.quat_rotate_xyzw" title="Link to this definition">¶</a></dt>
+<dd><p>Rotate vectors <code class="docutils literal notranslate"><span class="pre">v</span></code> <code class="docutils literal notranslate"><span class="pre">[N,</span> <span class="pre">3]</span></code> by quaternions <code class="docutils literal notranslate"><span class="pre">q</span></code> <code class="docutils literal notranslate"><span class="pre">[N,</span> <span class="pre">4]</span></code> (xyzw).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.randomize_envs">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">randomize_envs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">pose_xy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pose_z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">friction_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.2,</span> <span class="pre">0.9)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">density_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.5,</span> <span class="pre">2.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stiffness_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.5,</span> <span class="pre">2.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrench_force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrench_torque</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quiddel.vis.multienv_grid.randomize_envs" title="Link to this definition">¶</a></dt>
+<dd><p>Give each env its own scene parameters, drawn with <code class="docutils literal notranslate"><span class="pre">seed</span></code>.</p>
+<p>Call it after <code class="docutils literal notranslate"><span class="pre">finalize()</span></code> and before the first step. Writes start positions (pinned
+bodies stay), friction, density scale and joint and spring stiffnesses in place.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pose_xy</strong> – largest shift of a start position along x and y [m].</p></li>
+<li><p><strong>pose_z</strong> – largest lift of a start position [m].</p></li>
+<li><p><strong>friction_range</strong> – bounds of the new values.</p></li>
+<li><p><strong>density_range</strong> – bounds of the new values.</p></li>
+<li><p><strong>stiffness_factor</strong> – bounds of the factor on joint and spring stiffnesses.</p></li>
+<li><p><strong>wrench_force</strong> – largest component of the constant push [N], [N m].</p></li>
+<li><p><strong>wrench_torque</strong> – largest component of the constant push [N], [N m].</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a constant push on every dynamic body.
+It is not applied: pass it to <code class="docutils literal notranslate"><span class="pre">set_wrench</span></code> or <code class="docutils literal notranslate"><span class="pre">drag_action</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">(force,</span> <span class="pre">torque)</span></code>, float32 <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B,</span> <span class="pre">3]</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.render_vertices">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">render_vertices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env_positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offsets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.vis.multienv_grid.render_vertices" title="Link to this definition">¶</a></dt>
+<dd><p>Concatenated render vertices <code class="docutils literal notranslate"><span class="pre">[E*V,</span> <span class="pre">3]</span></code> = per-env physics positions
+<code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">V,</span> <span class="pre">3]</span></code> + per-env display offset <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">3]</span></code> (broadcast over verts).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.reshape_positions">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">reshape_positions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flat_positions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_envs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.vis.multienv_grid.reshape_positions" title="Link to this definition">¶</a></dt>
+<dd><p>Reshape the sim’s flat <code class="docutils literal notranslate"><span class="pre">[E*V,</span> <span class="pre">3]</span></code> world positions to <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">V,</span> <span class="pre">3]</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.set_wrench">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">set_wrench</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">torque</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quiddel.vis.multienv_grid.set_wrench" title="Link to this definition">¶</a></dt>
+<dd><p>Write a force [N] and a torque [N m] <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">B,</span> <span class="pre">3]</span></code> on every body, world frame. They
+act in every step until they are overwritten.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quiddel.vis.multienv_grid.tile_triangles">
+<span class="sig-prename descclassname"><span class="pre">quiddel.vis.multienv_grid.</span></span><span class="sig-name descname"><span class="pre">tile_triangles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">env0_tris</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_envs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verts_per_env</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="headerlink" href="#quiddel.vis.multienv_grid.tile_triangles" title="Link to this definition">¶</a></dt>
+<dd><p>Tile a single env’s <code class="docutils literal notranslate"><span class="pre">[T,</span> <span class="pre">3]</span></code> triangle block into the concatenated
+<code class="docutils literal notranslate"><span class="pre">[E*T,</span> <span class="pre">3]</span></code> index buffer: env <code class="docutils literal notranslate"><span class="pre">e</span></code>’s copy is <code class="docutils literal notranslate"><span class="pre">env0_tris</span> <span class="pre">+</span> <span class="pre">e</span> <span class="pre">*</span> <span class="pre">V</span></code>.</p>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../internals/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Internals</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="python-utils.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Python: scene helpers</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Python: viewer and recorder</a><ul>
+<li><a class="reference internal" href="#quiddel.vis.is_available"><code class="docutils literal notranslate"><span class="pre">is_available()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.load_viz"><code class="docutils literal notranslate"><span class="pre">load_viz()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.record.BodyRecorder"><code class="docutils literal notranslate"><span class="pre">BodyRecorder</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.record.BodyRecorder.load_scene"><code class="docutils literal notranslate"><span class="pre">BodyRecorder.load_scene()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.record.BodyRecorder.save"><code class="docutils literal notranslate"><span class="pre">BodyRecorder.save()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.record.BodyRecorder.step"><code class="docutils literal notranslate"><span class="pre">BodyRecorder.step()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.record.SimulatorRecorder"><code class="docutils literal notranslate"><span class="pre">SimulatorRecorder</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.record.SimulatorRecorder.after_step"><code class="docutils literal notranslate"><span class="pre">SimulatorRecorder.after_step()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.record.SimulatorRecorder.load"><code class="docutils literal notranslate"><span class="pre">SimulatorRecorder.load()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.record.SimulatorRecorder.save"><code class="docutils literal notranslate"><span class="pre">SimulatorRecorder.save()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.record.is_recording"><code class="docutils literal notranslate"><span class="pre">is_recording()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.record.write"><code class="docutils literal notranslate"><span class="pre">write()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.App"><code class="docutils literal notranslate"><span class="pre">App</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.app.App.advance"><code class="docutils literal notranslate"><span class="pre">App.advance()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.App.before_step"><code class="docutils literal notranslate"><span class="pre">App.before_step()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.App.callback"><code class="docutils literal notranslate"><span class="pre">App.callback()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.App.load"><code class="docutils literal notranslate"><span class="pre">App.load()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.App.refresh"><code class="docutils literal notranslate"><span class="pre">App.refresh()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.app.Runner"><code class="docutils literal notranslate"><span class="pre">Runner</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.app.Runner.advance"><code class="docutils literal notranslate"><span class="pre">Runner.advance()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.Runner.after_step"><code class="docutils literal notranslate"><span class="pre">Runner.after_step()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.Runner.before_step"><code class="docutils literal notranslate"><span class="pre">Runner.before_step()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.Runner.load"><code class="docutils literal notranslate"><span class="pre">Runner.load()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.app.Scene"><code class="docutils literal notranslate"><span class="pre">Scene</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.contact_text"><code class="docutils literal notranslate"><span class="pre">contact_text()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.run_headless"><code class="docutils literal notranslate"><span class="pre">run_headless()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.scene_index"><code class="docutils literal notranslate"><span class="pre">scene_index()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.app.solver_text"><code class="docutils literal notranslate"><span class="pre">solver_text()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.Layout"><code class="docutils literal notranslate"><span class="pre">Layout</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidRunner"><code class="docutils literal notranslate"><span class="pre">RigidRunner</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidRunner.layout"><code class="docutils literal notranslate"><span class="pre">RigidRunner.layout()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidRunner.load_scene"><code class="docutils literal notranslate"><span class="pre">RigidRunner.load_scene()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidRunner.step"><code class="docutils literal notranslate"><span class="pre">RigidRunner.step()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidRunner.compound"><code class="docutils literal notranslate"><span class="pre">RigidRunner.compound</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidRunner.scene_name"><code class="docutils literal notranslate"><span class="pre">RigidRunner.scene_name</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer"><code class="docutils literal notranslate"><span class="pre">RigidViewer</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer.frame"><code class="docutils literal notranslate"><span class="pre">RigidViewer.frame()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer.handle_input"><code class="docutils literal notranslate"><span class="pre">RigidViewer.handle_input()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer.load_scene"><code class="docutils literal notranslate"><span class="pre">RigidViewer.load_scene()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer.panel"><code class="docutils literal notranslate"><span class="pre">RigidViewer.panel()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer.positions"><code class="docutils literal notranslate"><span class="pre">RigidViewer.positions()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer.quantities"><code class="docutils literal notranslate"><span class="pre">RigidViewer.quantities()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer.rebuild_mesh"><code class="docutils literal notranslate"><span class="pre">RigidViewer.rebuild_mesh()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer.select_body"><code class="docutils literal notranslate"><span class="pre">RigidViewer.select_body()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.RigidViewer.sync"><code class="docutils literal notranslate"><span class="pre">RigidViewer.sync()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.add_args"><code class="docutils literal notranslate"><span class="pre">add_args()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.cpu"><code class="docutils literal notranslate"><span class="pre">cpu()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.quat_rotate"><code class="docutils literal notranslate"><span class="pre">quat_rotate()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.run"><code class="docutils literal notranslate"><span class="pre">run()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.run_headless"><code class="docutils literal notranslate"><span class="pre">run_headless()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.rigid.scene_index"><code class="docutils literal notranslate"><span class="pre">scene_index()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.ClothView"><code class="docutils literal notranslate"><span class="pre">ClothView</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.views.ClothView.add_to"><code class="docutils literal notranslate"><span class="pre">ClothView.add_to()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.ClothView.measure"><code class="docutils literal notranslate"><span class="pre">ClothView.measure()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.ClothView.update"><code class="docutils literal notranslate"><span class="pre">ClothView.update()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.views.PinView"><code class="docutils literal notranslate"><span class="pre">PinView</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.views.PinView.add_to"><code class="docutils literal notranslate"><span class="pre">PinView.add_to()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.PinView.record"><code class="docutils literal notranslate"><span class="pre">PinView.record()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.PinView.update"><code class="docutils literal notranslate"><span class="pre">PinView.update()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.views.RopeView"><code class="docutils literal notranslate"><span class="pre">RopeView</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.views.RopeView.add_to"><code class="docutils literal notranslate"><span class="pre">RopeView.add_to()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.RopeView.measure"><code class="docutils literal notranslate"><span class="pre">RopeView.measure()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.RopeView.update"><code class="docutils literal notranslate"><span class="pre">RopeView.update()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.views.StaticView"><code class="docutils literal notranslate"><span class="pre">StaticView</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.views.StaticView.add_to"><code class="docutils literal notranslate"><span class="pre">StaticView.add_to()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.views.TetView"><code class="docutils literal notranslate"><span class="pre">TetView</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.views.TetView.add_to"><code class="docutils literal notranslate"><span class="pre">TetView.add_to()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.TetView.measure"><code class="docutils literal notranslate"><span class="pre">TetView.measure()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.TetView.update"><code class="docutils literal notranslate"><span class="pre">TetView.update()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.views.View"><code class="docutils literal notranslate"><span class="pre">View</span></code></a><ul>
+<li><a class="reference internal" href="#quiddel.vis.views.View.add_to"><code class="docutils literal notranslate"><span class="pre">View.add_to()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.View.color_by"><code class="docutils literal notranslate"><span class="pre">View.color_by()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.View.measure"><code class="docutils literal notranslate"><span class="pre">View.measure()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.View.record"><code class="docutils literal notranslate"><span class="pre">View.record()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.views.View.update"><code class="docutils literal notranslate"><span class="pre">View.update()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.auto_spacing"><code class="docutils literal notranslate"><span class="pre">auto_spacing()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.drag_action"><code class="docutils literal notranslate"><span class="pre">drag_action()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.dynamic_mask"><code class="docutils literal notranslate"><span class="pre">dynamic_mask()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.env_offsets"><code class="docutils literal notranslate"><span class="pre">env_offsets()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.grid_dims"><code class="docutils literal notranslate"><span class="pre">grid_dims()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.quat_rotate_xyzw"><code class="docutils literal notranslate"><span class="pre">quat_rotate_xyzw()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.randomize_envs"><code class="docutils literal notranslate"><span class="pre">randomize_envs()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.render_vertices"><code class="docutils literal notranslate"><span class="pre">render_vertices()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.reshape_positions"><code class="docutils literal notranslate"><span class="pre">reshape_positions()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.set_wrench"><code class="docutils literal notranslate"><span class="pre">set_wrench()</span></code></a></li>
+<li><a class="reference internal" href="#quiddel.vis.multienv_grid.tile_triangles"><code class="docutils literal notranslate"><span class="pre">tile_triangles()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>
